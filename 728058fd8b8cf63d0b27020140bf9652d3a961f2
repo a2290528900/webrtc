@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ccfac86_bacc9a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2024-12-18T19:22:35Z",
+      "side": 1,
+      "message": "needs the other change to stick. This related to the whole EXTERNAL_AUTH stuff and I am not sure that what it returns makes sense...\n\nTested by writing the unit test against the old code, then making the change and it still passes.",
+      "revId": "728058fd8b8cf63d0b27020140bf9652d3a961f2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
