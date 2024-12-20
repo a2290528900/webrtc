@@ -23,12 +23,13 @@ EchoCanceller3Factory::EchoCanceller3Factory() {}
 EchoCanceller3Factory::EchoCanceller3Factory(const EchoCanceller3Config& config)
     : config_(config) {}
 
-std::unique_ptr<EchoControl> EchoCanceller3Factory::Create(
+absl::Nonnull<std::unique_ptr<EchoControl>> EchoCanceller3Factory::Create(
+    const Environment& env,
     int sample_rate_hz,
     int num_render_channels,
     int num_capture_channels) {
   return std::make_unique<EchoCanceller3>(
-      config_, /*multichannel_config=*/std::nullopt, sample_rate_hz,
+      env, config_, /*multichannel_config=*/std::nullopt, sample_rate_hz,
       num_render_channels, num_capture_channels);
 }
 
