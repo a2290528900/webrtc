@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1bc7eb1_ef64e381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2025-01-06T16:22:27Z",
+      "side": 1,
+      "message": "I verified that this change fixes the problem. If you wish to test this, you can format `api/audio/audio_device.h` and see",
+      "revId": "d05ccc1f5f73f9196bcbde73bde28d3e621be31d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
