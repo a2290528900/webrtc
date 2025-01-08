@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd2c4773_cf61f580",
+        "filename": "sdk/objc/native/src/objc_audio_device_delegate.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-01-08T14:28:40Z",
+      "side": 0,
+      "message": "This part was moved below. Was that required by the formatting?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 72
+      },
+      "revId": "3e8e4784ac50bf5f5d7b2b43352a2adba2eb8235",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

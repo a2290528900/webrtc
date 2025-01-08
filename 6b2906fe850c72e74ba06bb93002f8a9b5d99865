@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b49717c_9fa2a825",
+        "filename": "sdk/objc/native/src/audio/audio_device_module_ios.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-01-08T14:28:40Z",
+      "side": 1,
+      "message": "This file is hard to review because the diff is kind of broken. Do you know why?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "6b2906fe850c72e74ba06bb93002f8a9b5d99865",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
