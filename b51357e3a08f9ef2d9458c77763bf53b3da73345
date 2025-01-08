@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bebf6b68_179b6fe4",
+        "filename": "rtc_base/untyped_function.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 21539
+      },
+      "writtenOn": "2025-01-08T19:40:20Z",
+      "side": 1,
+      "message": "Actually let me double check with c++ experts first, I think this is changing behavior. Before, this used the default alignment (second template parameter to aligned_storage omitted). Now it\u0027s using a custom one",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5ae64028_cab6bb1e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/untyped_function.h",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "  char inline_storage[kInlineStorageWords * sizeof(uintptr_t)];\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b51357e3a08f9ef2d9458c77763bf53b3da73345",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
