@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c41ba5a1_955f29bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-08T23:26:29Z",
+      "side": 1,
+      "message": "I can split e.g. by video + pc/stats changes and add a rollout flag.\nIt will need a bit more work and a bump of OpenH264 as dependency.\n\nA bummer I ran into was that libvpx and libaom do not support per-frame flags but I got it to work at least for VP8 that turned out to be reasonable.",
+      "parentUuid": "46e712ca_f2807130",
+      "revId": "fc8e757a39e541e9746ec4e27c557de149cb39b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "212b704e_2a961322",
         "filename": "api/stats/rtcstats_objects.h",
         "patchSetId": 9
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-08T12:15:43Z",
       "side": 1,
       "message": "Did we arrive at if all of y, u and v are needed, or just y?\nDo codecs generally support generating just one channel? Otherwise it would make more sense to do all three anyway...",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 37
+      },
+      "revId": "fc8e757a39e541e9746ec4e27c557de149cb39b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db413c77_ea307e94",
+        "filename": "api/stats/rtcstats_objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-08T23:26:29Z",
+      "side": 1,
+      "message": "codecs expose Y, U, V (some also Y+U+V) and that lets you do the sum weighted how you like it.",
+      "parentUuid": "212b704e_2a961322",
       "range": {
         "startLine": 364,
         "startChar": 0,
