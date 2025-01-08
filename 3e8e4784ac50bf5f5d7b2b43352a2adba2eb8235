@@ -46,6 +46,30 @@
       },
       "revId": "3e8e4784ac50bf5f5d7b2b43352a2adba2eb8235",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "800f6a6c_2b4021e0",
+        "filename": "sdk/objc/native/src/objc_audio_device_delegate.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-08T16:45:07Z",
+      "side": 0,
+      "message": "with repetetive code diff sometimes match wrong block, and thus diff doesn\u0027t look accurate.\n\nspecially when indentation changes, diff tool prefers line with the same indentation.\n\nusing hightlighing with mouse over helps as that highlight all the same named tokens - I\u0027ve checked there is  indeed no changes other than formatting here.",
+      "parentUuid": "49386041_4271ae19",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 72
+      },
+      "revId": "3e8e4784ac50bf5f5d7b2b43352a2adba2eb8235",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

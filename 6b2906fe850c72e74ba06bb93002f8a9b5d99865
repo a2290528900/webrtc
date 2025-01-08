@@ -70,6 +70,76 @@
       },
       "revId": "6b2906fe850c72e74ba06bb93002f8a9b5d99865",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4a869c_121f8730",
+        "filename": "sdk/objc/native/src/audio/audio_device_module_ios.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-08T16:45:07Z",
+      "side": 1,
+      "message": "all functions are shifted to the left here, thus it is harder for the diff tool to anchor to the funciton names.\n\nand diff tool prefers to anchor to \u0027return -1; with the same indentation rather than to the closest one.\n\n(Anyway, checked using two windows all this look like pure formating changes)",
+      "parentUuid": "68873666_9a60453d",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "6b2906fe850c72e74ba06bb93002f8a9b5d99865",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485f7315_72c6bdf5",
+        "filename": "sdk/objc/unittests/frame_buffer_helpers.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-08T16:45:07Z",
+      "side": 1,
+      "message": "any chance this could be kept more compact?\ne.g. by removing last comma.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "6b2906fe850c72e74ba06bb93002f8a9b5d99865",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d84d09_7ba0348e",
+        "filename": "sdk/objc/unittests/nalu_rewriter_xctest.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-01-08T16:45:07Z",
+      "side": 1,
+      "message": "ditto, would this work?\n```suggestion\n      0x00, 0x00, 0x00, 0x03, 0xAA, 0xBB, 0xCC\n```",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 11
+      },
+      "revId": "6b2906fe850c72e74ba06bb93002f8a9b5d99865",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
