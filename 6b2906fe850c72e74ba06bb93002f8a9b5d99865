@@ -22,6 +22,30 @@
       },
       "revId": "6b2906fe850c72e74ba06bb93002f8a9b5d99865",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b6ad96_3017d722",
+        "filename": "sdk/objc/native/src/audio/audio_device_module_ios.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2025-01-08T14:36:48Z",
+      "side": 1,
+      "message": "No idea but I noticed this also while working in the Meta codebase. Back then I compared it by hand method by method.. seemed the quickest",
+      "parentUuid": "5b49717c_9fa2a825",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "6b2906fe850c72e74ba06bb93002f8a9b5d99865",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
