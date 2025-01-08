@@ -46,6 +46,30 @@
       },
       "revId": "6b2906fe850c72e74ba06bb93002f8a9b5d99865",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68873666_9a60453d",
+        "filename": "sdk/objc/native/src/audio/audio_device_module_ios.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2025-01-08T14:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5b6ad96_3017d722",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "6b2906fe850c72e74ba06bb93002f8a9b5d99865",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
