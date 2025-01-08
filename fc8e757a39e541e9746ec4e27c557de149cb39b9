@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e712ca_f2807130",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-08T12:15:43Z",
+      "side": 1,
+      "message": "I\u0027m assuming this is a \"big picture\" overview CL and it will be split into smaller parts for landing?\n\nIn general looks reasonable to me, but as said oob I think we don\u0027t really need that boolean to enable psnr. I\u0027d rather each implementation just decide on it\u0027s own when/if to produce PSNR values.\n\nIn general would be good to add functionality to select which frames PSNR is produced for.",
+      "revId": "fc8e757a39e541e9746ec4e27c557de149cb39b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212b704e_2a961322",
+        "filename": "api/stats/rtcstats_objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-08T12:15:43Z",
+      "side": 1,
+      "message": "Did we arrive at if all of y, u and v are needed, or just y?\nDo codecs generally support generating just one channel? Otherwise it would make more sense to do all three anyway...",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 366,
+        "endChar": 37
+      },
+      "revId": "fc8e757a39e541e9746ec4e27c557de149cb39b9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
