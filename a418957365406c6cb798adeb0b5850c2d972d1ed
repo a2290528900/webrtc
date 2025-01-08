@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db00056_7dd5b661",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-08T23:11:17Z",
+      "side": 1,
+      "message": "here (and in similar places): reset psnr_ + co when not doing PSNR on every frame.",
+      "revId": "a418957365406c6cb798adeb0b5850c2d972d1ed",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
