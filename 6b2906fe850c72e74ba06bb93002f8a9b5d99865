@@ -119,6 +119,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4951080f_1708cb33",
+        "filename": "sdk/objc/unittests/frame_buffer_helpers.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2025-01-09T09:44:37Z",
+      "side": 1,
+      "message": "Nope, tried 3-4-5 per line and it didn\u0027t bite, removing the last comma will only make the closing bracket adjacent to the last number",
+      "parentUuid": "485f7315_72c6bdf5",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "6b2906fe850c72e74ba06bb93002f8a9b5d99865",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38d84d09_7ba0348e",
@@ -132,6 +156,30 @@
       "writtenOn": "2025-01-08T16:45:07Z",
       "side": 1,
       "message": "ditto, would this work?\n```suggestion\n      0x00, 0x00, 0x00, 0x03, 0xAA, 0xBB, 0xCC\n```",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 11
+      },
+      "revId": "6b2906fe850c72e74ba06bb93002f8a9b5d99865",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adea8338_b47e7807",
+        "filename": "sdk/objc/unittests/nalu_rewriter_xctest.mm",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 19700
+      },
+      "writtenOn": "2025-01-09T09:44:37Z",
+      "side": 1,
+      "message": "Yes, it did the trick",
+      "parentUuid": "38d84d09_7ba0348e",
       "range": {
         "startLine": 177,
         "startChar": 0,
