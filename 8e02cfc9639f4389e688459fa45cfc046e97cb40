@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1bdf36_4b4f8dbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22359
+      },
+      "writtenOn": "2025-01-18T11:01:13Z",
+      "side": 1,
+      "message": "I have combined the following two CLs into one and rebased it onto the master branch.\nhttps://webrtc-review.googlesource.com/c/src/+/365300\nhttps://webrtc-review.googlesource.com/c/src/+/372020\n\nI have fixed the suspicious parts, but I cannot verify them myself, so I would appreciate it if you could run the internal tests.",
+      "revId": "8e02cfc9639f4389e688459fa45cfc046e97cb40",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
