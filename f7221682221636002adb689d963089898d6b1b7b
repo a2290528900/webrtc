@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7309713_7b14017d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-01-21T09:16:28Z",
+      "side": 1,
+      "message": "Comparing to https://webrtc-review.googlesource.com/c/src/+/370707 (the reverted one), the main diff is that we removed change in webrtc_video_engine.cc in CL:370707.",
+      "revId": "f7221682221636002adb689d963089898d6b1b7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
