@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5111cf3_34739db6",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2572,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-22T11:43:31Z",
+      "side": 1,
+      "message": "I think we can get test coverage that the crash that cause the reverting does not occur if we after this line calls WebRtcVideoSendChannel::SetVideoSend() with a non-null source here (after advancing time). Original CL would crash because stream does not exist, this CL would not crash since the send stream still exists.\n\nI\u0027d also expect codec to be nullopt if we\u0027re unable to initialize another encoder?",
+      "revId": "f7221682221636002adb689d963089898d6b1b7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11d23153_9e47584f",
         "filename": "video/video_stream_encoder.cc",
         "patchSetId": 1
