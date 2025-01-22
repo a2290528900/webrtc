@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3361112_821fa89b",
+        "filename": "media/engine/webrtc_video_engine_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2572,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-01-22T11:47:53Z",
+      "side": 1,
+      "message": "Acked. Will investigate more and add appropriate tests.",
+      "parentUuid": "e5111cf3_34739db6",
+      "revId": "f7221682221636002adb689d963089898d6b1b7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11d23153_9e47584f",
         "filename": "video/video_stream_encoder.cc",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Correction: \"run out of codecs\"",
       "parentUuid": "11d23153_9e47584f",
+      "revId": "f7221682221636002adb689d963089898d6b1b7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ff6777_ab75c7ed",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-01-22T11:47:53Z",
+      "side": 1,
+      "message": "Acknowledged. Will update the comment as we\u0027re not destroying the send streams.",
+      "parentUuid": "e741f588_5e9481a5",
       "revId": "f7221682221636002adb689d963089898d6b1b7b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
