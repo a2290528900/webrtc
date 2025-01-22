@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eac0539_ce1039e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-22T17:57:52Z",
+      "side": 1,
+      "message": "https://webrtc-review.googlesource.com/c/src/+/368960/13..14 reverts the stats changes, I will do those as a separate CL. This compiles locally, we need the deps bumps for the bots to tell though.",
+      "revId": "6e437996b5f305742dc286a95359e1a73709a50d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
