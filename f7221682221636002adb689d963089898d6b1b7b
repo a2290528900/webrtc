@@ -16,6 +16,23 @@
       "message": "Comparing to https://webrtc-review.googlesource.com/c/src/+/370707 (the reverted one), the main diff is that we removed change in webrtc_video_engine.cc in CL:370707.",
       "revId": "f7221682221636002adb689d963089898d6b1b7b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d23153_9e47584f",
+        "filename": "video/video_stream_encoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-22T11:39:41Z",
+      "side": 1,
+      "message": "IIUC the only difference between this re-land and the original CL[1] is that we no longer destroy the send stream.\n\nIf I understand correctly, when we run out of encoders we would simply end up with `encoder_initialized_` being permanently false and we would fail every EncodeVideoFrame call, is that correct?\n\nThat makes sense to me however I think the above comment here is no longer accurate, it ways WebRtcVideoEngine will destroy the VideoSendStream and we don\u0027t do that?\n\n[1] https://webrtc-review.googlesource.com/c/src/+/370707",
+      "revId": "f7221682221636002adb689d963089898d6b1b7b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
