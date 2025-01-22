@@ -68,6 +68,23 @@
       "message": "Replacing Magnus with Ilya since he\u0027s OOO",
       "revId": "aa0c70f45d1aec134a55a73db6d02ab599d36cc3",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "560dab51_bdce2e72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-01-22T15:08:54Z",
+      "side": 1,
+      "message": "LGTM from me but removing my own +1 to avoid confusion with gerrit and me being listed as the CL uploader (even though I\u0027m not the author)",
+      "revId": "aa0c70f45d1aec134a55a73db6d02ab599d36cc3",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
