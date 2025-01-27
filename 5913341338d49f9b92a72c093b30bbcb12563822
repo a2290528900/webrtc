@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2649663_fc468d0b",
+        "filename": "call/video_send_stream.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-27T15:27:25Z",
+      "side": 1,
+      "message": "Does this need to be optional?",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 27
+      },
+      "revId": "5913341338d49f9b92a72c093b30bbcb12563822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "034f1694_23723a97",
+        "filename": "call/video_send_stream.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-27T15:27:25Z",
+      "side": 1,
+      "message": "Thinking some more about this, I think it would be better with a struct to contain the values for the three channels and then wrap those in a single optional.\nIf \"some frames only have the Y component set\" is a valid use case, then we\u0027d need separate counters per channel too.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 46
+      },
+      "revId": "5913341338d49f9b92a72c093b30bbcb12563822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0acdf3_84c72f77",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-27T15:27:25Z",
+      "side": 1,
+      "message": "By this do you mean S-modes, or are there really inter-layer dependencies on keyframse?",
+      "range": {
+        "startLine": 1756,
+        "startChar": 39,
+        "endLine": 1757,
+        "endChar": 22
+      },
+      "revId": "5913341338d49f9b92a72c093b30bbcb12563822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8305a0a_e299e877",
+        "filename": "modules/video_coding/utility/frame_sampler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-27T15:27:25Z",
+      "side": 1,
+      "message": "A little bit of unit testing would be nice",
+      "revId": "5913341338d49f9b92a72c093b30bbcb12563822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88174280_02e44996",
+        "filename": "modules/video_coding/utility/frame_sampler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-01-27T15:27:25Z",
+      "side": 1,
+      "message": "I wonder if we should pass the `VideoFrame` object instead, so that we can look at other aspects than rtp_timestamp if needed without requiring code changes.. I guess temporal_id won\u0027t be available anyway but perhaps things like resolution could become a factor...",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "revId": "5913341338d49f9b92a72c093b30bbcb12563822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
