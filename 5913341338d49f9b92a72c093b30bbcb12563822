@@ -49,6 +49,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06212d9a_cbaf5023",
+        "filename": "call/video_send_stream.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-27T19:30:22Z",
+      "side": 1,
+      "message": "Soft yes, in order not to expose it unless there are also counters.",
+      "parentUuid": "e2649663_fc468d0b",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 27
+      },
+      "revId": "5913341338d49f9b92a72c093b30bbcb12563822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21971816_c3a835dd",
+        "filename": "call/video_send_stream.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-27T19:30:22Z",
+      "side": 1,
+      "message": "the std::optional\u003cstd::array\u003cuint64_t, 3\u003e\u003e turned out to be a bit ugly.\n\nWe do have qualityLimitationDurations which is similar in stats so I think we can do it as an array (or struct with names in IDL but array here)\n\nPS18, will need to rebase the other CL.",
+      "parentUuid": "034f1694_23723a97",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 46
+      },
+      "revId": "5913341338d49f9b92a72c093b30bbcb12563822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d0acdf3_84c72f77",
         "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
         "patchSetId": 16
@@ -60,6 +108,30 @@
       "writtenOn": "2025-01-27T15:27:25Z",
       "side": 1,
       "message": "By this do you mean S-modes, or are there really inter-layer dependencies on keyframse?",
+      "range": {
+        "startLine": 1756,
+        "startChar": 39,
+        "endLine": 1757,
+        "endChar": 22
+      },
+      "revId": "5913341338d49f9b92a72c093b30bbcb12563822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7d32b1_3b39d5bc",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-27T19:30:22Z",
+      "side": 1,
+      "message": "I will need to do a full build again to see how to reproduce it on\n  https://fippo.github.io/simulcast-playground/rid-as-mid?codec\u003dvp9\n(the slides from the meeting have a pointer to where in libvpx it happens IIRC).\n\nLanding with a TODO and then look when it is trivial to repro on a stock Chromium build might be easiest.",
+      "parentUuid": "8d0acdf3_84c72f77",
       "range": {
         "startLine": 1756,
         "startChar": 39,
@@ -87,6 +159,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a4cddf_6d16e5da",
+        "filename": "modules/video_coding/utility/frame_sampler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-27T19:30:22Z",
+      "side": 1,
+      "message": "You are starting to sound like hta@! ;-)\nDone in PS17.",
+      "parentUuid": "b8305a0a_e299e877",
+      "revId": "5913341338d49f9b92a72c093b30bbcb12563822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88174280_02e44996",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-01-27T15:27:25Z",
       "side": 1,
       "message": "I wonder if we should pass the `VideoFrame` object instead, so that we can look at other aspects than rtp_timestamp if needed without requiring code changes.. I guess temporal_id won\u0027t be available anyway but perhaps things like resolution could become a factor...",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "revId": "5913341338d49f9b92a72c093b30bbcb12563822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab38ea6_9844629b",
+        "filename": "modules/video_coding/utility/frame_sampler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-01-27T19:30:22Z",
+      "side": 1,
+      "message": "\"Should this frame be sampled\" is better indeed, done in PS17.\n\nShould we also sample every key frame, no matter the timestamp? Gets trivial to implement this way!",
+      "parentUuid": "88174280_02e44996",
       "range": {
         "startLine": 23,
         "startChar": 0,
