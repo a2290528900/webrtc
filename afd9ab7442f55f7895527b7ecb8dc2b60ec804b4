@@ -16,6 +16,264 @@
       "message": "Overall looks good to me.\n+danilchap@ would you mind casting an eye one this too?",
       "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d21e886a_d32f9062",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-03T14:08:41Z",
+      "side": 1,
+      "message": "when variable and comment do not fit the same line, personally I prefer to put comment before the code\n```suggestion\n  // Peak signal to noise ratio, Y/U/V components.\n  std::optional\u003cstd::array\u003cdouble, 3\u003e\u003e psnr_;\n```",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 62
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bbeb05d_23fceb4e",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-03T14:08:41Z",
+      "side": 1,
+      "message": "Please add new member in this class in the private section,\nand expose it through accessors.",
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e959c8_127bfb89",
+        "filename": "call/video_send_stream.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-03T14:08:41Z",
+      "side": 1,
+      "message": "does it need to be wrapped into optional?\nmay be it can be {0, 0, 0} by default, and psnr_measurements \u003d\u003d 0 can be be used to detect if psnr metrics are there.",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 17
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f055b468_ebae766a",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-03T14:08:41Z",
+      "side": 1,
+      "message": "I see this std::array is used multiple times.\nMay be it deserves a dedicate small struct.\nhttps://testing.googleblog.com/2017/11/\n\n```\nstruct Psnr {\n  double y \u003d 0;\n  double u \u003d 0;\n  double v \u003d 0;\n};\n```\nAt the very least such struct would avoid \u0027unitialized\u0027 variable mistakes.\n\n\nAnd, since this would be in api, it would be good idea to do next step, and turn it into a class to simplify potential future refactoring (e.g. may you want to use not a doulbe, but some other type in the future.\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/api/README.md\n“Avoid defining api with structs as it makes harder for the api to evolve.”",
+      "range": {
+        "startLine": 610,
+        "startChar": 16,
+        "endLine": 610,
+        "endChar": 37
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e17737e_b1a35ab3",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-03T14:08:41Z",
+      "side": 1,
+      "message": "is it number of measurments? or measurments themself?\n\nMay be\n`size_t num_psnr_measurments \u003d 0;`\n(fixed sized unsidgned integer doesn\u0027t look motivated)",
+      "range": {
+        "startLine": 611,
+        "startChar": 26,
+        "endLine": 611,
+        "endChar": 43
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0757397_c80b38d1",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-03T14:08:41Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/141\n\n“Test container emptiness with boolean functions like std::optional\u003cT\u003e::has_value()”\n\n\n```suggestion\n    if (stream_stats.psnr_sum.has_value()) {\n```",
+      "range": {
+        "startLine": 2551,
+        "startChar": 8,
+        "endLine": 2551,
+        "endChar": 29
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "620d2f09_646fa2bb",
+        "filename": "modules/video_coding/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-03T14:08:41Z",
+      "side": 1,
+      "message": "prefer to introduce new .h/.cc pair as an own build target when possible.\nIs it possible here? or would adding it as new build target would create circular dependencies?",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 30
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3af2edc8_a1cfc61f",
+        "filename": "modules/video_coding/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-03T14:08:41Z",
+      "side": 1,
+      "message": "for unit tests I think it\u0027s ok to bundle them together in the same large build target/ large binary.\ni.e., comment above related own build target applies just to the prod code for frame_sampler.",
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2022d461_b6b6ddd8",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-03T14:08:41Z",
+      "side": 1,
+      "message": "Any plans to use any other frequence for the psnr_frame_sampler_?\nOr does it suppose to represent time between samples?\nIn latter case it might be cleaner to take TimeDelta as input parameter, and convert it into rtp_timestamp_delta inside the FrameSampler. (in theory a bit more costly, but if constructor would be inlined, then hopefully compiler can optimize such calculation away)",
+      "range": {
+        "startLine": 192,
+        "startChar": 26,
+        "endLine": 192,
+        "endChar": 52
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "297a293e_03c1f4cb",
+        "filename": "modules/video_coding/utility/frame_sampler.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-03T14:08:41Z",
+      "side": 1,
+      "message": "I thinks this class deserves a comment\n\nhttps://google.github.io/styleguide/cppguide.html#Class_Comments",
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2269090e_cc35beb3",
+        "filename": "modules/video_coding/utility/frame_sampler_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-03T14:08:41Z",
+      "side": 1,
+      "message": "please use thousand separators\n```suggestion\n  FrameSampler sampler(90\u0027000);\n```",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a798576_b4e88b14",
+        "filename": "modules/video_coding/utility/frame_sampler_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-03T14:08:41Z",
+      "side": 1,
+      "message": "scoped_refptr is in webrtc namespace, so namespace is not needed,\nprefer maker function over raw new\n\n\n```suggestion\n  auto buffer \u003d make_ref_counted\u003cI420Buffer\u003e(320, 240);\n```",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 63
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
