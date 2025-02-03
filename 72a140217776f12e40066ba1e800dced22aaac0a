@@ -33,6 +33,47 @@
       "message": "Mirko - can you take a look as well?",
       "revId": "72a140217776f12e40066ba1e800dced22aaac0a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d7237f_ffef73df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-02-03T10:13:46Z",
+      "side": 1,
+      "message": "Yes, this looks good to me as well. I just added a comment about the possibility to add a comment (not mandatory, but I think it is a good idea).",
+      "parentUuid": "24dc22f0_0fb46409",
+      "revId": "72a140217776f12e40066ba1e800dced22aaac0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be337086_f1ff7285",
+        "filename": "rtc_base/untyped_function.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-02-03T10:13:46Z",
+      "side": 1,
+      "message": "Consider adding a comment here or on line 27 (probably better) to capture the \"Len \u003d\nkInlineStorageWords * sizeof(uintptr_t) \u003d 32 \u003e 16 (std::max_align_t on linux x86_64) \u003e 8 (std::max_align_t on mac arm64)\".\n\nMainly as an FYI for future folks that come here to make this dependency more explicit. While it is unlikely to cause problems, I think it is good to make it more explicit.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "72a140217776f12e40066ba1e800dced22aaac0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
