@@ -74,6 +74,30 @@
       },
       "revId": "72a140217776f12e40066ba1e800dced22aaac0a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad70227_73287b5a",
+        "filename": "rtc_base/untyped_function.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 21539
+      },
+      "writtenOn": "2025-02-03T10:43:53Z",
+      "side": 1,
+      "message": "We\u0027re not relying on that inequality for the code to work, that\u0027s just an argument for why behavior doesn\u0027t change after this CL (at least in some platforms). Instead I now added a comment saying that std::max_align_t is enough to store any kind of data.",
+      "parentUuid": "be337086_f1ff7285",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "72a140217776f12e40066ba1e800dced22aaac0a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
