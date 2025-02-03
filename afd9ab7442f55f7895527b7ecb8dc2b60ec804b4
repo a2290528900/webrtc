@@ -60,6 +60,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "48ddc10a_812c27c3",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-03T23:41:54Z",
+      "side": 1,
+      "message": "PS23",
+      "parentUuid": "1bbeb05d_23fceb4e",
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "36e959c8_127bfb89",
         "filename": "call/video_send_stream.h",
         "patchSetId": 21
@@ -71,6 +89,30 @@
       "writtenOn": "2025-02-03T14:08:41Z",
       "side": 1,
       "message": "does it need to be wrapped into optional?\nmay be it can be {0, 0, 0} by default, and psnr_measurements \u003d\u003d 0 can be be used to detect if psnr metrics are there.",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 17
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b8b76f5_245938cc",
+        "filename": "call/video_send_stream.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-03T23:41:54Z",
+      "side": 1,
+      "message": "Better indeed!",
+      "parentUuid": "36e959c8_127bfb89",
       "range": {
         "startLine": 95,
         "startChar": 4,
@@ -106,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b103a2a_24b8cf76",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-03T23:41:54Z",
+      "side": 1,
+      "message": "done, defined as a class in encoded image. Which compiled without much further trouble because the array constructor was compatible but I did the better style you suggested a while back anyway :-)\n\nI ended up using that class both for the image psnr and the psnr sum bu I think the semantics is clear enough.\n\nSplit to PS23 to make it easier to follow.",
+      "parentUuid": "f055b468_ebae766a",
+      "range": {
+        "startLine": 610,
+        "startChar": 16,
+        "endLine": 610,
+        "endChar": 37
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e17737e_b1a35ab3",
         "filename": "media/base/media_channel.h",
         "patchSetId": 21
@@ -117,6 +183,30 @@
       "writtenOn": "2025-02-03T14:08:41Z",
       "side": 1,
       "message": "is it number of measurments? or measurments themself?\n\nMay be\n`size_t num_psnr_measurments \u003d 0;`\n(fixed sized unsidgned integer doesn\u0027t look motivated)",
+      "range": {
+        "startLine": 611,
+        "startChar": 26,
+        "endLine": 611,
+        "endChar": 43
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "429fda2d_4cf70d35",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-03T23:41:54Z",
+      "side": 1,
+      "message": "It is the number of psnr measurements. We don\u0027t say num_ for similar things like frames_sent which is where the uint32_t comes from.",
+      "parentUuid": "8e17737e_b1a35ab3",
       "range": {
         "startLine": 611,
         "startChar": 26,
@@ -152,6 +242,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8a7d340d_00ef12f0",
+        "filename": "media/engine/webrtc_video_engine.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2551,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-03T23:41:54Z",
+      "side": 1,
+      "message": "overtaken by events but we really need a linter for this! (just fixed it in another pending CL)",
+      "parentUuid": "a0757397_c80b38d1",
+      "range": {
+        "startLine": 2551,
+        "startChar": 8,
+        "endLine": 2551,
+        "endChar": 29
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "620d2f09_646fa2bb",
         "filename": "modules/video_coding/BUILD.gn",
         "patchSetId": 21
@@ -163,6 +277,30 @@
       "writtenOn": "2025-02-03T14:08:41Z",
       "side": 1,
       "message": "prefer to introduce new .h/.cc pair as an own build target when possible.\nIs it possible here? or would adding it as new build target would create circular dependencies?",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 30
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d62353e6_5499d017",
+        "filename": "modules/video_coding/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-03T23:41:54Z",
+      "side": 1,
+      "message": "Done!",
+      "parentUuid": "620d2f09_646fa2bb",
       "range": {
         "startLine": 392,
         "startChar": 0,
@@ -213,6 +351,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80095bb_0db1ac30",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-03T23:41:54Z",
+      "side": 1,
+      "message": "It is time between samples expressed in RTP timestamp units.\n\nThis may require tuning on mobile platforms but IIRC we do it more frequently than that in our production code so I do not expect much tuning.\n\nMoved it inside the class, couldn\u0027t reuse the constant because it is an int while the rtp timestamp is a uint32.",
+      "parentUuid": "2022d461_b6b6ddd8",
+      "range": {
+        "startLine": 192,
+        "startChar": 26,
+        "endLine": 192,
+        "endChar": 52
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "297a293e_03c1f4cb",
@@ -226,6 +388,24 @@
       "writtenOn": "2025-02-03T14:08:41Z",
       "side": 1,
       "message": "I thinks this class deserves a comment\n\nhttps://google.github.io/styleguide/cppguide.html#Class_Comments",
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d73511_0102b83c",
+        "filename": "modules/video_coding/utility/frame_sampler.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-03T23:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "297a293e_03c1f4cb",
       "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -253,6 +433,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ee5856_0c7c590f",
+        "filename": "modules/video_coding/utility/frame_sampler_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-03T23:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2269090e_cc35beb3",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a798576_b4e88b14",
@@ -266,6 +470,30 @@
       "writtenOn": "2025-02-03T14:08:41Z",
       "side": 1,
       "message": "scoped_refptr is in webrtc namespace, so namespace is not needed,\nprefer maker function over raw new\n\n\n```suggestion\n  auto buffer \u003d make_ref_counted\u003cI420Buffer\u003e(320, 240);\n```",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 63
+      },
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99674e0d_47e91ffa",
+        "filename": "modules/video_coding/utility/frame_sampler_unittest.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-03T23:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a798576_b4e88b14",
       "range": {
         "startLine": 22,
         "startChar": 0,
