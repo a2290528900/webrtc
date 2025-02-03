@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d423009_62013300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-02-03T13:29:17Z",
+      "side": 1,
+      "message": "Overall looks good to me.\n+danilchap@ would you mind casting an eye one this too?",
+      "revId": "afd9ab7442f55f7895527b7ecb8dc2b60ec804b4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

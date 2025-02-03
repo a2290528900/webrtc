@@ -95,6 +95,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf76c352_3a0ee359",
+        "filename": "call/video_send_stream.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-02-03T13:29:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "06212d9a_cbaf5023",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 27
+      },
+      "revId": "5913341338d49f9b92a72c093b30bbcb12563822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d0acdf3_84c72f77",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I will need to do a full build again to see how to reproduce it on\n  https://fippo.github.io/simulcast-playground/rid-as-mid?codec\u003dvp9\n(the slides from the meeting have a pointer to where in libvpx it happens IIRC).\n\nLanding with a TODO and then look when it is trivial to repro on a stock Chromium build might be easiest.",
       "parentUuid": "8d0acdf3_84c72f77",
+      "range": {
+        "startLine": 1756,
+        "startChar": 39,
+        "endLine": 1757,
+        "endChar": 22
+      },
+      "revId": "5913341338d49f9b92a72c093b30bbcb12563822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16e53f7_dd2f2fb3",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-02-03T13:29:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ce7d32b1_3b39d5bc",
       "range": {
         "startLine": 1756,
         "startChar": 39,
@@ -214,6 +262,30 @@
       "side": 1,
       "message": "\"Should this frame be sampled\" is better indeed, done in PS17.\n\nShould we also sample every key frame, no matter the timestamp? Gets trivial to implement this way!",
       "parentUuid": "88174280_02e44996",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "revId": "5913341338d49f9b92a72c093b30bbcb12563822",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c14c2c_8ba4b4fc",
+        "filename": "modules/video_coding/utility/frame_sampler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-02-03T13:29:17Z",
+      "side": 1,
+      "message": "I think sampling keyframes would be a good idea! Feel free to do in a follow-up if you don\u0027t want to add more complexity to this cl.",
+      "parentUuid": "1ab38ea6_9844629b",
       "range": {
         "startLine": 23,
         "startChar": 0,
