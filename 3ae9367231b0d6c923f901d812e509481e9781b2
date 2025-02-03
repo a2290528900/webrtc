@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "3ae9367231b0d6c923f901d812e509481e9781b2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b2762a3_bfa1ea84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21539
+      },
+      "writtenOn": "2025-02-03T10:45:00Z",
+      "side": 1,
+      "message": "Huh, it seems that, because I\u0027m not a webrtc committer, even trivial changes post CR+1 need to be re-stamped? Could either of you re-stamp?",
+      "revId": "3ae9367231b0d6c923f901d812e509481e9781b2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
