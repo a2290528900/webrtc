@@ -227,6 +227,30 @@
       },
       "revId": "15f632d690ecb08bbc2d52727df349e397b77b7e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636854d3_32f8cdc0",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-04T17:12:06Z",
+      "side": 1,
+      "message": "note there are double `{{`\nto make it work with optional parameter.",
+      "parentUuid": "ddab8b39_b0b22bef",
+      "range": {
+        "startLine": 755,
+        "startChar": 0,
+        "endLine": 758,
+        "endChar": 63
+      },
+      "revId": "15f632d690ecb08bbc2d52727df349e397b77b7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
