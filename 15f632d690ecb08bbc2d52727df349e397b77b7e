@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1636ffc_1de044f8",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-04T17:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ff3c0ca_2b33bded",
+      "revId": "15f632d690ecb08bbc2d52727df349e397b77b7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3e00886_45180d26",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-02-04T10:09:40Z",
       "side": 1,
       "message": "In class all members should be private and use accessors.\nIf you want to keep members public, declare it a struct.\n\nhttps://google.github.io/styleguide/cppguide.html#Structs_vs._Classes\nhttps://google.github.io/styleguide/cppguide.html#Access_Control\n```suggestion\n  struct Psnr {\n```",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 10
+      },
+      "revId": "15f632d690ecb08bbc2d52727df349e397b77b7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "275e8969_d389f9ef",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-04T17:05:28Z",
+      "side": 1,
+      "message": "Was torn between \"use a class\" and \"use a struct\". Lets do struct, the Chromium interface will be isolated from that decision. And changing it is a one line thing anyway",
+      "parentUuid": "b3e00886_45180d26",
       "range": {
         "startLine": 91,
         "startChar": 0,
@@ -83,6 +125,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a5cdce43_f471e7da",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-04T17:05:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c08eca80_88cf613b",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 13
+      },
+      "revId": "15f632d690ecb08bbc2d52727df349e397b77b7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "60bf1e67_51a42e30",
         "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
         "patchSetId": 23
@@ -100,6 +166,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2bb21203_bbb64919",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-04T17:05:28Z",
+      "side": 1,
+      "message": "this documents what libaom / libvpx does so is fine.",
+      "parentUuid": "60bf1e67_51a42e30",
+      "revId": "15f632d690ecb08bbc2d52727df349e397b77b7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8bb4a57a_b5af1a01",
         "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
         "patchSetId": 23
@@ -111,6 +195,30 @@
       "writtenOn": "2025-02-04T10:09:40Z",
       "side": 1,
       "message": "```suggestion{\n        encoded_image.set_psnr({{.y \u003d pkt-\u003edata.psnr.psnr[1],\n                                 .u \u003d pkt-\u003edata.psnr.psnr[2],\n                                 .v \u003d pkt-\u003edata.psnr.psnr[3]})};\n```",
+      "range": {
+        "startLine": 755,
+        "startChar": 0,
+        "endLine": 758,
+        "endChar": 63
+      },
+      "revId": "15f632d690ecb08bbc2d52727df349e397b77b7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddab8b39_b0b22bef",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-04T17:05:28Z",
+      "side": 1,
+      "message": "does not work since it needs to be an optional as some encoders have a member encoded_image_ which needs to be reset.",
+      "parentUuid": "8bb4a57a_b5af1a01",
       "range": {
         "startLine": 755,
         "startChar": 0,
