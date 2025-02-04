@@ -16,6 +16,109 @@
       "message": "\\o/ updated the stats CL too.\nPS22 is the first round of feedback,\nPS23 using a class instead of the array.",
       "revId": "15f632d690ecb08bbc2d52727df349e397b77b7e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff3c0ca_2b33bded",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-04T10:09:40Z",
+      "side": 1,
+      "message": "put child type before the constructors\nhttps://google.github.io/styleguide/cppguide.html#Declaration_Order",
+      "revId": "15f632d690ecb08bbc2d52727df349e397b77b7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3e00886_45180d26",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-04T10:09:40Z",
+      "side": 1,
+      "message": "In class all members should be private and use accessors.\nIf you want to keep members public, declare it a struct.\n\nhttps://google.github.io/styleguide/cppguide.html#Structs_vs._Classes\nhttps://google.github.io/styleguide/cppguide.html#Access_Control\n```suggestion\n  struct Psnr {\n```",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 10
+      },
+      "revId": "15f632d690ecb08bbc2d52727df349e397b77b7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08eca80_88cf613b",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-04T10:09:40Z",
+      "side": 1,
+      "message": "I would strongly recommend to add default initializion to avoid variables of Psnr type to use uninitialized memory\n```suggestion\n    double y \u003d 0;\n    double u \u003d 0;\n    double v \u003d 0;\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 13
+      },
+      "revId": "15f632d690ecb08bbc2d52727df349e397b77b7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60bf1e67_51a42e30",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-04T10:09:40Z",
+      "side": 1,
+      "message": "thanks to designated initializers this comment may no longer be needed.",
+      "revId": "15f632d690ecb08bbc2d52727df349e397b77b7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb4a57a_b5af1a01",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-02-04T10:09:40Z",
+      "side": 1,
+      "message": "```suggestion{\n        encoded_image.set_psnr({{.y \u003d pkt-\u003edata.psnr.psnr[1],\n                                 .u \u003d pkt-\u003edata.psnr.psnr[2],\n                                 .v \u003d pkt-\u003edata.psnr.psnr[3]})};\n```",
+      "range": {
+        "startLine": 755,
+        "startChar": 0,
+        "endLine": 758,
+        "endChar": 63
+      },
+      "revId": "15f632d690ecb08bbc2d52727df349e397b77b7e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
