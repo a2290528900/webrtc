@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3be8033_82352a59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2025-02-11T00:32:02Z",
+      "side": 1,
+      "message": "Friendly ping sprang@, PTAL. Thanks!",
+      "revId": "306b30d85403f57592f7ac087dd2c3c6e7afb353",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
