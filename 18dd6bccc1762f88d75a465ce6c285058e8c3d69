@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e62f6e1_62be4bcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-18T15:13:56Z",
+      "side": 1,
+      "message": "Just routine \"pick on a sore scab\" kind of CL.",
+      "revId": "18dd6bccc1762f88d75a465ce6c285058e8c3d69",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
