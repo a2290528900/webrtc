@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc6f0129_c6d882ed",
+        "filename": "pc/media_session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-21T15:48:15Z",
+      "side": 1,
+      "message": "Proposing to move the step that converts from \"codecs\" to \"payload_types\" into MediaDescriptionOptions and also moving the \"codecs\" there such that RidDescription will remain unchanged in this CL. That is less confusing than having multiple fields inside RidDescription, which still needs to have payload_types since it is used by serialize/deserialize steps",
+      "parentUuid": "93cc957a_9cfcef89",
+      "revId": "5cfc4793420e90bc389a93f977610070bcb3ad7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fff961dd_70b40271",
         "filename": "pc/sdp_offer_answer_unittest.cc",
         "patchSetId": 1
