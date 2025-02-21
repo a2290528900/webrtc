@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '4c325328c24b1ef1653013b8f87d6ef55ed34d0d',
+  'chromium_revision': 'caa69af19d7c4774846842b1160d8d093109c447',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -75,7 +75,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@1ca8c3838e164eceac36d2e941c75a3b246e0faa',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@442dfc862442a109bf42932ee6c4134c9d2a7984',
     'condition': 'checkout_ios',
   },
   'src/testing':
@@ -403,7 +403,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    'https://android.googlesource.com/platform/external/perfetto.git@072b48f0e00550ae76cde0d21b5e5793c2613443',
+    'https://android.googlesource.com/platform/external/perfetto.git@4f3bd25e0b0c840f886dfdbba4f3774448b82b13',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + '426b2e025aa59c23a1b6e19fbacd6b4a11bfad16',
   'src/third_party/libvpx/source/libvpx':
@@ -462,7 +462,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@d3bf3ce85b13bed5b9872ed5e98390173caf89d7',
+    'https://chromium.googlesource.com/chromium/src/tools@f008fa98e543b64914ced87f9dc59a9b3cf9e120',
 
   'src/third_party/espresso': {
       'packages': [
@@ -501,7 +501,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'YWxC2HrXYMJ-z9MhLuDUNY9AIJRxFedCXKQ5rmT0xX8C',
+          'version': 'vlOpffW_WgukDCnA36JYaup9VHeB8LAjB2ocBXGsMbYC',
       },
     ],
     'condition': 'checkout_android and non_git_source',
