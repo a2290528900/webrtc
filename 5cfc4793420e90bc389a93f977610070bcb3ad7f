@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a035ab32_6c8133b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-23T14:08:12Z",
+      "side": 1,
+      "message": "I think the Right Place is to modify simulcast_sdp_serializer.cc line 280 to take an additional argument that is a codec list. Then look up the matching codec in the codec list, and pick the PT from there.\nIt\u0027s called from BuildRtpContentAttributes, which already has the MediaContentDescription argument, from which you can get the codecs.\n\nI *think* that should work.",
+      "revId": "5cfc4793420e90bc389a93f977610070bcb3ad7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9a9000_7f11a53e",
+        "filename": "media/base/rid_description.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-23T14:08:12Z",
+      "side": 1,
+      "message": "Suggest just deleting the payload_types vector, and just leave the list of codecs. Either we update the codecs in the list with PT when assignment happens, or we lookup the codec in another codec list when we need the PT.",
+      "revId": "5cfc4793420e90bc389a93f977610070bcb3ad7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93cc957a_9cfcef89",
