@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8d3326_852b0280",
+        "filename": "media/base/rid_description.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-24T15:06:46Z",
+      "side": 1,
+      "message": "I\u0027ll see if it makes sense to do this in the same CL or if that should be a separate work item, no need to review the CL yet. I\u0027ll ping",
+      "revId": "4c9359e238ab407bb273a74ff298ace56c60fdaf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

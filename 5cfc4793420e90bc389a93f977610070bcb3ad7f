@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd16c10_37feaf46",
+        "filename": "media/base/rid_description.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-24T15:06:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b9a9000_7f11a53e",
+      "revId": "5cfc4793420e90bc389a93f977610070bcb3ad7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93cc957a_9cfcef89",
@@ -70,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83869c67_08bbceb8",
+        "filename": "pc/media_session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-24T15:06:46Z",
+      "side": 1,
+      "message": "Moved to serializer steps as suggested.",
+      "parentUuid": "cc6f0129_c6d882ed",
+      "revId": "5cfc4793420e90bc389a93f977610070bcb3ad7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fff961dd_70b40271",
@@ -83,6 +119,24 @@
       "writtenOn": "2025-02-21T15:35:51Z",
       "side": 1,
       "message": "Before my changes, this EXPECT line would fail because the SDP offer would assign VP9 the payload type 98 but the code in pc/sdp_offer_answer.cc would assume that the PT would be 97",
+      "revId": "5cfc4793420e90bc389a93f977610070bcb3ad7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad37a25_4a9c04fd",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-24T15:06:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fff961dd_70b40271",
       "revId": "5cfc4793420e90bc389a93f977610070bcb3ad7f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
