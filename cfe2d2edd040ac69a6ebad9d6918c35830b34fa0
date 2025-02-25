@@ -33,6 +33,24 @@
       "message": "Question: Do we know why this list of codecs have `id` values?\n\nThey\u0027re not consistent with what ends up being offered which was the bug - should we file a bug to make these codec IDs kIdNotSet?",
       "revId": "cfe2d2edd040ac69a6ebad9d6918c35830b34fa0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61f2d36_c4899094",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-02-25T11:31:18Z",
+      "side": 1,
+      "message": "They\u0027re set because I haven\u0027t dared to make them not-set :-)\nIf the field trial \"WebRTC-PayloadTypesInTransport\" is enabled, it SHOULD be kNotSet for audio, but I haven\u0027t made the corresponding change for video yet.\nSee go/webrtc-pt-redesign",
+      "parentUuid": "7fa82600_dfc29c68",
+      "revId": "cfe2d2edd040ac69a6ebad9d6918c35830b34fa0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
