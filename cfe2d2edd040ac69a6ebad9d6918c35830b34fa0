@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e556d4_bddbca14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-25T11:19:43Z",
+      "side": 1,
+      "message": "PTAL Harald",
+      "revId": "cfe2d2edd040ac69a6ebad9d6918c35830b34fa0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa82600_dfc29c68",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-02-25T11:19:43Z",
+      "side": 1,
+      "message": "Question: Do we know why this list of codecs have `id` values?\n\nThey\u0027re not consistent with what ends up being offered which was the bug - should we file a bug to make these codec IDs kIdNotSet?",
+      "revId": "cfe2d2edd040ac69a6ebad9d6918c35830b34fa0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
