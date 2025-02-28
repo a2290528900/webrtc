@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f46a9e_01856a2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-02-28T02:41:17Z",
+      "side": 1,
+      "message": "sometimes it is better to do entire directories in one go than mixing IWYU with other CLs :-)",
+      "revId": "097d7d1042ded345df5726f9c0cc4f1577a59aa5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
