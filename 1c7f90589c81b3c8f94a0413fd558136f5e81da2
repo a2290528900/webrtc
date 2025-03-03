@@ -16,6 +16,57 @@
       "message": "This is supposed to be a no-op. I started in on a larger change (generating RTX codecs at PT assignment time), and found that this should be done first.",
       "revId": "1c7f90589c81b3c8f94a0413fd558136f5e81da2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d0de1bb_0e630915",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-03T12:58:58Z",
+      "side": 1,
+      "message": "LGTM % log comments",
+      "revId": "1c7f90589c81b3c8f94a0413fd558136f5e81da2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8534b67_98c1c932",
+        "filename": "pc/codec_vendor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-03T12:58:58Z",
+      "side": 1,
+      "message": "What is even `codecs_to_include`? Unrelated to your refactoring, but it looks kind of scary to have a code path that ignores all the direction filtering and other logic that the \"normal\" code path (`codecs.to.include.empty() \u003d\u003d true`) takes.\n\nDid a quick code search and it looks like this value is never set outside of testing, can it be deleted from the MediaDescriptionOptions struct in a follow-up CL?",
+      "revId": "1c7f90589c81b3c8f94a0413fd558136f5e81da2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2e785a_475194cb",
+        "filename": "pc/peer_connection_media_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-03T12:58:58Z",
+      "side": 1,
+      "message": "Remove the \"DEBUG:\" logs before landing",
+      "revId": "1c7f90589c81b3c8f94a0413fd558136f5e81da2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
