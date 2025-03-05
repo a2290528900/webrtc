@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e81ba3_14de3b13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-05T08:46:44Z",
+      "side": 1,
+      "message": "For thread guarding, I yield to Tommi\u0027s expertise.",
+      "revId": "0ddf5dddcfb2be95a3d80b1e307adea224ddea39",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
