@@ -16,6 +16,23 @@
       "message": "For thread guarding, I yield to Tommi\u0027s expertise.",
       "revId": "0ddf5dddcfb2be95a3d80b1e307adea224ddea39",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6789cde9_5ffb876a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-03-05T10:49:17Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "0ddf5dddcfb2be95a3d80b1e307adea224ddea39",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
