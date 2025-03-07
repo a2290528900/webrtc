@@ -533,6 +533,19 @@ class DcSctpSocketInterface {
   // `DcSctpSocketCallbacks::OnConnected` will be called on success.
   virtual void Connect() = 0;
 
+  // Starts an out-of-bands connection sequence, and returns a blob that should
+  // be forwarded to the peer, and call `FinishOutOfBandConnect` on. Both sides
+  // must perform the same sequence.
+  virtual std::vector<uint8_t> StartOutOfBandConnect() { return {}; }
+
+  // Finishes the out-of-bands connection sequence and returns `true` if this
+  // was successful. This will also trigger
+  // `DcSctpSocketCallbacks::OnConnected`.
+  virtual bool FinishOutOfBandConnect(
+      rtc::ArrayView<const uint8_t> start_data) {
+    return false;
+  }
+
   // Puts this socket to the state in which the original socket was when its
   // `DcSctpSocketHandoverState` was captured by `GetHandoverStateAndClose`.
   // `RestoreFromState` is allowed only on the closed socket.

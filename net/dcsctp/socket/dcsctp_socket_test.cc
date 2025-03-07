@@ -3385,5 +3385,35 @@ TEST_P(DcSctpSocketParametrizedTest, LowCongestionWindowSetsIsackBit) {
                                  AnyDataChunk::ImmediateAckFlag(false))))))));
 }
 
+TEST_P(DcSctpSocketParametrizedTest, ConnectSocketOutOfBand) {
+  SocketUnderTest a("A");
+  auto z = std::make_unique<SocketUnderTest>("Z");
+
+  std::vector<uint8_t> socket_a_data = a.socket.StartOutOfBandConnect();
+  std::vector<uint8_t> socket_z_data = z->socket.StartOutOfBandConnect();
+
+  EXPECT_EQ(a.socket.state(), SocketState::kConnecting);
+  EXPECT_EQ(z->socket.state(), SocketState::kConnecting);
+
+  EXPECT_TRUE(a.socket.FinishOutOfBandConnect(socket_z_data));
+  EXPECT_TRUE(z->socket.FinishOutOfBandConnect(socket_a_data));
+
+  z = MaybeHandoverSocket(std::move(z));
+
+  EXPECT_EQ(a.socket.state(), SocketState::kConnected);
+  EXPECT_EQ(z->socket.state(), SocketState::kConnected);
+
+  std::vector<uint8_t> payload(kLargeMessageSize);
+  a.socket.Send(DcSctpMessage(StreamID(1), PPID(53), payload), kSendOptions);
+  ExchangeMessages(a, *z);
+
+  std::optional<DcSctpMessage> msg = z->cb.ConsumeReceivedMessage();
+  ASSERT_TRUE(msg.has_value());
+  EXPECT_EQ(msg->stream_id(), StreamID(1));
+  EXPECT_THAT(msg->payload(), testing::ElementsAreArray(payload));
+
+  MaybeHandoverSocketAndSendMessage(a, std::move(z));
+}
+
 }  // namespace
 }  // namespace dcsctp

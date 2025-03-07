@@ -86,6 +86,10 @@ class DcSctpSocket : public DcSctpSocketInterface {
   void ReceivePacket(rtc::ArrayView<const uint8_t> data) override;
   void HandleTimeout(TimeoutID timeout_id) override;
   void Connect() override;
+  std::vector<uint8_t> StartOutOfBandConnect() override;
+  bool FinishOutOfBandConnect(
+      rtc::ArrayView<const uint8_t> start_data) override;
+
   void RestoreFromState(const DcSctpSocketHandoverState& state) override;
   void Shutdown() override;
   void Close() override;
@@ -119,6 +123,7 @@ class DcSctpSocket : public DcSctpSocketInterface {
   struct ConnectParameters {
     TSN initial_tsn = TSN(0);
     VerificationTag verification_tag = VerificationTag(0);
+    bool is_out_of_bands_connect = false;
   };
 
   // Detailed state (separate from SocketState, which is the public state).
