@@ -31,9 +31,9 @@ namespace rtc {
 class SocketFactory;
 }
 
-namespace cricket {
+namespace webrtc {
 
-class TestUDPPort : public UDPPort {
+class TestUDPPort : public cricket::UDPPort {
  public:
   static TestUDPPort* Create(const PortParametersRef& args,
                              uint16_t min_port,
@@ -65,57 +65,51 @@ class TestUDPPort : public UDPPort {
               uint16_t min_port,
               uint16_t max_port,
               bool emit_localhost_for_anyaddress)
-      : UDPPort(args,
-                webrtc::IceCandidateType::kHost,
-                min_port,
-                max_port,
-                emit_localhost_for_anyaddress) {}
+      : cricket::UDPPort(args,
+                         webrtc::IceCandidateType::kHost,
+                         min_port,
+                         max_port,
+                         emit_localhost_for_anyaddress) {}
 
   TestUDPPort(const PortParametersRef& args,
               rtc::AsyncPacketSocket* socket,
               bool emit_localhost_for_anyaddress)
-      : UDPPort(args,
-                webrtc::IceCandidateType::kHost,
-                socket,
-                emit_localhost_for_anyaddress) {}
+      : cricket::UDPPort(args,
+                         webrtc::IceCandidateType::kHost,
+                         socket,
+                         emit_localhost_for_anyaddress) {}
 };
 
 // A FakePortAllocatorSession can be used with either a real or fake socket
 // factory. It gathers a single loopback port, using IPv6 if available and
 // not disabled.
-class FakePortAllocatorSession : public PortAllocatorSession {
+class FakePortAllocatorSession : public cricket::PortAllocatorSession {
  public:
-  FakePortAllocatorSession(PortAllocator* allocator,
+  FakePortAllocatorSession(cricket::PortAllocator* allocator,
                            rtc::Thread* network_thread,
                            rtc::PacketSocketFactory* factory,
                            absl::string_view content_name,
                            int component,
                            absl::string_view ice_ufrag,
                            absl::string_view ice_pwd,
-                           const webrtc::FieldTrialsView* field_trials)
-      : PortAllocatorSession(content_name,
-                             component,
-                             ice_ufrag,
-                             ice_pwd,
-                             allocator->flags()),
+                           const FieldTrialsView* field_trials)
+      : cricket::PortAllocatorSession(content_name,
+                                      component,
+                                      ice_ufrag,
+                                      ice_pwd,
+                                      allocator->flags()),
         allocator_(allocator),
         network_thread_(network_thread),
         factory_(factory),
-        ipv4_network_("network",
-                      "unittest",
-                      webrtc::IPAddress(INADDR_LOOPBACK),
-                      32),
-        ipv6_network_("network",
-                      "unittest",
-                      webrtc::IPAddress(in6addr_loopback),
-                      64),
+        ipv4_network_("network", "unittest", IPAddress(INADDR_LOOPBACK), 32),
+        ipv6_network_("network", "unittest", IPAddress(in6addr_loopback), 64),
         port_(),
         port_config_count_(0),
         stun_servers_(allocator->stun_servers()),
         turn_servers_(allocator->turn_servers()),
         field_trials_(field_trials) {
-    ipv4_network_.AddIP(webrtc::IPAddress(INADDR_LOOPBACK));
-    ipv6_network_.AddIP(webrtc::IPAddress(in6addr_loopback));
+    ipv4_network_.AddIP(IPAddress(INADDR_LOOPBACK));
+    ipv6_network_.AddIP(IPAddress(in6addr_loopback));
   }
 
   void SetCandidateFilter(uint32_t filter) override {
@@ -124,10 +118,10 @@ class FakePortAllocatorSession : public PortAllocatorSession {
 
   void StartGettingPorts() override {
     if (!port_) {
-      rtc::Network& network =
-          (rtc::HasIPv6Enabled() && (flags() & PORTALLOCATOR_ENABLE_IPV6))
-              ? ipv6_network_
-              : ipv4_network_;
+      rtc::Network& network = (rtc::HasIPv6Enabled() &&
+                               (flags() & cricket::PORTALLOCATOR_ENABLE_IPV6))
+                                  ? ipv6_network_
+                                  : ipv4_network_;
       port_.reset(TestUDPPort::Create({.network_thread = network_thread_,
                                        .socket_factory = factory_,
                                        .network = &network,
@@ -151,13 +145,13 @@ class FakePortAllocatorSession : public PortAllocatorSession {
   bool IsCleared() const override { return is_cleared; }
 
   void RegatherOnFailedNetworks() override {
-    SignalIceRegathering(this, IceRegatheringReason::NETWORK_FAILURE);
+    SignalIceRegathering(this, cricket::IceRegatheringReason::NETWORK_FAILURE);
   }
 
-  std::vector<webrtc::PortInterface*> ReadyPorts() const override {
+  std::vector<PortInterface*> ReadyPorts() const override {
     return ready_ports_;
   }
-  std::vector<Candidate> ReadyCandidates() const override {
+  std::vector<cricket::Candidate> ReadyCandidates() const override {
     return candidates_;
   }
   void PruneAllPorts() override { port_->Prune(); }
@@ -165,9 +159,9 @@ class FakePortAllocatorSession : public PortAllocatorSession {
 
   int port_config_count() { return port_config_count_; }
 
-  const ServerAddresses& stun_servers() const { return stun_servers_; }
+  const cricket::ServerAddresses& stun_servers() const { return stun_servers_; }
 
-  const std::vector<RelayServerConfig>& turn_servers() const {
+  const std::vector<cricket::RelayServerConfig>& turn_servers() const {
     return turn_servers_;
   }
 
@@ -196,47 +190,47 @@ class FakePortAllocatorSession : public PortAllocatorSession {
     port->KeepAliveUntilPruned();
   }
   void OnPortComplete(cricket::Port* port) {
-    const std::vector<Candidate>& candidates = port->Candidates();
+    const std::vector<cricket::Candidate>& candidates = port->Candidates();
     candidates_.insert(candidates_.end(), candidates.begin(), candidates.end());
     SignalCandidatesReady(this, candidates);
 
     allocation_done_ = true;
     SignalCandidatesAllocationDone(this);
   }
-  void OnPortDestroyed(webrtc::PortInterface* /* port */) {
+  void OnPortDestroyed(PortInterface* /* port */) {
     // Don't want to double-delete port if it deletes itself.
     port_.release();
   }
 
-  PortAllocator* allocator_;
+  cricket::PortAllocator* allocator_;
   rtc::Thread* network_thread_;
   rtc::PacketSocketFactory* factory_;
   rtc::Network ipv4_network_;
   rtc::Network ipv6_network_;
   std::unique_ptr<cricket::Port> port_;
   int port_config_count_;
-  std::vector<Candidate> candidates_;
-  std::vector<webrtc::PortInterface*> ready_ports_;
+  std::vector<cricket::Candidate> candidates_;
+  std::vector<PortInterface*> ready_ports_;
   bool allocation_done_ = false;
   bool is_cleared = false;
-  ServerAddresses stun_servers_;
-  std::vector<RelayServerConfig> turn_servers_;
-  uint32_t candidate_filter_ = CF_ALL;
+  cricket::ServerAddresses stun_servers_;
+  std::vector<cricket::RelayServerConfig> turn_servers_;
+  uint32_t candidate_filter_ = cricket::CF_ALL;
   int transport_info_update_count_ = 0;
   bool running_ = false;
-  const webrtc::FieldTrialsView* field_trials_;
+  const FieldTrialsView* field_trials_;
 };
 
 class FakePortAllocator : public cricket::PortAllocator {
  public:
   FakePortAllocator(rtc::Thread* network_thread,
                     rtc::PacketSocketFactory* factory,
-                    const webrtc::FieldTrialsView* field_trials)
+                    const FieldTrialsView* field_trials)
       : FakePortAllocator(network_thread, factory, nullptr, field_trials) {}
 
   FakePortAllocator(rtc::Thread* network_thread,
                     std::unique_ptr<rtc::PacketSocketFactory> factory,
-                    const webrtc::FieldTrialsView* field_trials)
+                    const FieldTrialsView* field_trials)
       : FakePortAllocator(network_thread,
                           nullptr,
                           std::move(factory),
@@ -268,7 +262,7 @@ class FakePortAllocator : public cricket::PortAllocator {
   FakePortAllocator(rtc::Thread* network_thread,
                     rtc::PacketSocketFactory* factory,
                     std::unique_ptr<rtc::PacketSocketFactory> owned_factory,
-                    const webrtc::FieldTrialsView* field_trials)
+                    const FieldTrialsView* field_trials)
       : network_thread_(network_thread),
         factory_(std::move(owned_factory), factory),
         field_trials_(field_trials) {
@@ -281,11 +275,19 @@ class FakePortAllocator : public cricket::PortAllocator {
   }
 
   rtc::Thread* network_thread_;
-  const webrtc::AlwaysValidPointerNoDefault<rtc::PacketSocketFactory> factory_;
-  const webrtc::FieldTrialsView* field_trials_;
+  const AlwaysValidPointerNoDefault<rtc::PacketSocketFactory> factory_;
+  const FieldTrialsView* field_trials_;
   bool mdns_obfuscation_enabled_ = false;
 };
 
+}  //  namespace webrtc
+
+// Re-export symbols from the webrtc namespace for backwards compatibility.
+// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
+namespace cricket {
+using ::webrtc::FakePortAllocator;
+using ::webrtc::FakePortAllocatorSession;
+using ::webrtc::TestUDPPort;
 }  // namespace cricket
 
 #endif  // P2P_TEST_FAKE_PORT_ALLOCATOR_H_

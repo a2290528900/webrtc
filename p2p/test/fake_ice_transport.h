@@ -46,14 +46,14 @@
 #include "rtc_base/thread_annotations.h"
 #include "rtc_base/time_utils.h"
 
-namespace cricket {
+namespace webrtc {
 using ::webrtc::SafeTask;
 using ::webrtc::TimeDelta;
 
 // All methods must be called on the network thread (which is either the thread
 // calling the constructor, or the separate thread explicitly passed to the
 // constructor).
-class FakeIceTransport : public IceTransportInternal {
+class FakeIceTransport : public cricket::IceTransportInternal {
  public:
   explicit FakeIceTransport(absl::string_view name,
                             int component,
@@ -137,8 +137,8 @@ class FakeIceTransport : public IceTransportInternal {
     dest_ = dest;
   }
 
-  void SetTransportState(webrtc::IceTransportState state,
-                         IceTransportState legacy_state) {
+  void SetTransportState(IceTransportState state,
+                         cricket::IceTransportState legacy_state) {
     RTC_DCHECK_RUN_ON(network_thread_);
     transport_state_ = state;
     legacy_transport_state_ = legacy_state;
@@ -161,8 +161,8 @@ class FakeIceTransport : public IceTransportInternal {
 
   void SetCandidatesGatheringComplete() {
     RTC_DCHECK_RUN_ON(network_thread_);
-    if (gathering_state_ != kIceGatheringComplete) {
-      gathering_state_ = kIceGatheringComplete;
+    if (gathering_state_ != cricket::kIceGatheringComplete) {
+      gathering_state_ = cricket::kIceGatheringComplete;
       SendGatheringStateEvent();
     }
   }
@@ -176,7 +176,7 @@ class FakeIceTransport : public IceTransportInternal {
     RTC_DCHECK_RUN_ON(network_thread_);
     return ice_config_.gather_continually();
   }
-  const Candidates& remote_candidates() const {
+  const cricket::Candidates& remote_candidates() const {
     RTC_DCHECK_RUN_ON(network_thread_);
     return remote_candidates_;
   }
@@ -184,7 +184,7 @@ class FakeIceTransport : public IceTransportInternal {
   // Fake IceTransportInternal implementation.
   const std::string& transport_name() const override { return name_; }
   int component() const override { return component_; }
-  IceMode remote_ice_mode() const {
+  cricket::IceMode remote_ice_mode() const {
     RTC_DCHECK_RUN_ON(network_thread_);
     return remote_ice_mode_;
   }
@@ -196,30 +196,32 @@ class FakeIceTransport : public IceTransportInternal {
   const std::string& remote_ice_pwd() const {
     return remote_ice_parameters_.pwd;
   }
-  const IceParameters& ice_parameters() const { return ice_parameters_; }
-  const IceParameters& remote_ice_parameters() const {
+  const cricket::IceParameters& ice_parameters() const {
+    return ice_parameters_;
+  }
+  const cricket::IceParameters& remote_ice_parameters() const {
     return remote_ice_parameters_;
   }
 
-  IceTransportState GetState() const override {
+  cricket::IceTransportState GetState() const override {
     RTC_DCHECK_RUN_ON(network_thread_);
     if (legacy_transport_state_) {
       return *legacy_transport_state_;
     }
 
     if (connection_count_ == 0) {
-      return had_connection_ ? IceTransportState::STATE_FAILED
-                             : IceTransportState::STATE_INIT;
+      return had_connection_ ? cricket::IceTransportState::STATE_FAILED
+                             : cricket::IceTransportState::STATE_INIT;
     }
 
     if (connection_count_ == 1) {
-      return IceTransportState::STATE_COMPLETED;
+      return cricket::IceTransportState::STATE_COMPLETED;
     }
 
-    return IceTransportState::STATE_CONNECTING;
+    return cricket::IceTransportState::STATE_CONNECTING;
   }
 
-  webrtc::IceTransportState GetIceTransportState() const override {
+  IceTransportState GetIceTransportState() const override {
     RTC_DCHECK_RUN_ON(network_thread_);
     if (transport_state_) {
       return *transport_state_;
@@ -237,53 +239,53 @@ class FakeIceTransport : public IceTransportInternal {
     return webrtc::IceTransportState::kConnected;
   }
 
-  void SetIceRole(IceRole role) override {
+  void SetIceRole(cricket::IceRole role) override {
     RTC_DCHECK_RUN_ON(network_thread_);
     role_ = role;
   }
-  IceRole GetIceRole() const override {
+  cricket::IceRole GetIceRole() const override {
     RTC_DCHECK_RUN_ON(network_thread_);
     return role_;
   }
-  void SetIceParameters(const IceParameters& ice_params) override {
+  void SetIceParameters(const cricket::IceParameters& ice_params) override {
     RTC_DCHECK_RUN_ON(network_thread_);
     ice_parameters_ = ice_params;
   }
-  void SetRemoteIceParameters(const IceParameters& params) override {
+  void SetRemoteIceParameters(const cricket::IceParameters& params) override {
     RTC_DCHECK_RUN_ON(network_thread_);
     remote_ice_parameters_ = params;
   }
 
-  void SetRemoteIceMode(IceMode mode) override {
+  void SetRemoteIceMode(cricket::IceMode mode) override {
     RTC_DCHECK_RUN_ON(network_thread_);
     remote_ice_mode_ = mode;
   }
 
   void MaybeStartGathering() override {
     RTC_DCHECK_RUN_ON(network_thread_);
-    if (gathering_state_ == kIceGatheringNew) {
-      gathering_state_ = kIceGatheringGathering;
+    if (gathering_state_ == cricket::kIceGatheringNew) {
+      gathering_state_ = cricket::kIceGatheringGathering;
       SendGatheringStateEvent();
     }
   }
 
-  IceGatheringState gathering_state() const override {
+  cricket::IceGatheringState gathering_state() const override {
     RTC_DCHECK_RUN_ON(network_thread_);
     return gathering_state_;
   }
 
-  void SetIceConfig(const IceConfig& config) override {
+  void SetIceConfig(const cricket::IceConfig& config) override {
     RTC_DCHECK_RUN_ON(network_thread_);
     ice_config_ = config;
   }
 
-  const IceConfig& config() const override { return ice_config_; }
+  const cricket::IceConfig& config() const override { return ice_config_; }
 
-  void AddRemoteCandidate(const Candidate& candidate) override {
+  void AddRemoteCandidate(const cricket::Candidate& candidate) override {
     RTC_DCHECK_RUN_ON(network_thread_);
     remote_candidates_.push_back(candidate);
   }
-  void RemoveRemoteCandidate(const Candidate& candidate) override {
+  void RemoveRemoteCandidate(const cricket::Candidate& candidate) override {
     RTC_DCHECK_RUN_ON(network_thread_);
     auto it = absl::c_find(remote_candidates_, candidate);
     if (it == remote_candidates_.end()) {
@@ -299,9 +301,9 @@ class FakeIceTransport : public IceTransportInternal {
     remote_candidates_.clear();
   }
 
-  bool GetStats(IceTransportStats* ice_transport_stats) override {
-    CandidateStats candidate_stats;
-    ConnectionInfo candidate_pair_stats;
+  bool GetStats(cricket::IceTransportStats* ice_transport_stats) override {
+    cricket::CandidateStats candidate_stats;
+    cricket::ConnectionInfo candidate_pair_stats;
     ice_transport_stats->candidate_stats_list.clear();
     ice_transport_stats->candidate_stats_list.push_back(candidate_stats);
     ice_transport_stats->connection_infos.clear();
@@ -311,8 +313,11 @@ class FakeIceTransport : public IceTransportInternal {
 
   std::optional<int> GetRttEstimate() override { return rtt_estimate_; }
 
-  const Connection* selected_connection() const override { return nullptr; }
-  std::optional<const CandidatePair> GetSelectedCandidatePair() const override {
+  const cricket::Connection* selected_connection() const override {
+    return nullptr;
+  }
+  std::optional<const cricket::CandidatePair> GetSelectedCandidatePair()
+      const override {
     return std::nullopt;
   }
 
@@ -342,7 +347,7 @@ class FakeIceTransport : public IceTransportInternal {
 
     send_packet_.AppendData(data, len);
     if (!combine_outgoing_packets_ || send_packet_.size() > len) {
-      rtc::CopyOnWriteBuffer packet(std::move(send_packet_));
+      CopyOnWriteBuffer packet(std::move(send_packet_));
       SendPacketInternal(packet, options, flags);
     }
 
@@ -369,7 +374,7 @@ class FakeIceTransport : public IceTransportInternal {
 
   int GetError() override { return 0; }
 
-  rtc::CopyOnWriteBuffer last_sent_packet() {
+  CopyOnWriteBuffer last_sent_packet() {
     RTC_DCHECK_RUN_ON(network_thread_);
     return last_sent_packet_;
   }
@@ -399,7 +404,7 @@ class FakeIceTransport : public IceTransportInternal {
 
   // If `func` return TRUE means that packet will be dropped.
   void set_packet_recv_filter(
-      absl::AnyInvocable<bool(const rtc::CopyOnWriteBuffer& packet,
+      absl::AnyInvocable<bool(const CopyOnWriteBuffer& packet,
                               uint32_t time_ms)> func) {
     RTC_DCHECK_RUN_ON(network_thread_);
     packet_recv_filter_func_ = std::move(func);
@@ -417,7 +422,7 @@ class FakeIceTransport : public IceTransportInternal {
     dtls_stun_piggyback_callbacks_.reset();
   }
   void SetDtlsStunPiggybackCallbacks(
-      DtlsStunPiggybackCallbacks&& callbacks) override {
+      cricket::DtlsStunPiggybackCallbacks&& callbacks) override {
     if (!callbacks.empty()) {
       RTC_LOG(LS_INFO) << name_ << ": SetDtlsStunPiggybackCallbacks";
     } else if (!dtls_stun_piggyback_callbacks_.empty()) {
@@ -429,7 +434,8 @@ class FakeIceTransport : public IceTransportInternal {
   bool SendIcePing() {
     RTC_DCHECK_RUN_ON(network_thread_);
     RTC_DLOG(LS_INFO) << name_ << ": SendIcePing()";
-    auto msg = std::make_unique<IceMessage>(STUN_BINDING_REQUEST);
+    auto msg =
+        std::make_unique<cricket::IceMessage>(cricket::STUN_BINDING_REQUEST);
     MaybeAddDtlsPiggybackingAttributes(msg.get());
     msg->AddFingerprint();
     rtc::ByteBufferWriter buf;
@@ -437,36 +443,37 @@ class FakeIceTransport : public IceTransportInternal {
     rtc::PacketOptions options;
     options.info_signaled_after_sent.packet_type =
         rtc::PacketType::kIceConnectivityCheck;
-    SendPacketInternal(rtc::CopyOnWriteBuffer(buf.DataView()), options, 0);
+    SendPacketInternal(CopyOnWriteBuffer(buf.DataView()), options, 0);
     return true;
   }
 
-  void MaybeAddDtlsPiggybackingAttributes(StunMessage* msg) {
+  void MaybeAddDtlsPiggybackingAttributes(cricket::StunMessage* msg) {
     if (dtls_stun_piggyback_callbacks_.empty()) {
       return;
     }
 
     const auto& [attr, ack] = dtls_stun_piggyback_callbacks_.send_data(
-        static_cast<StunMessageType>(msg->type()));
+        static_cast<cricket::StunMessageType>(msg->type()));
 
     RTC_DLOG(LS_INFO) << name_ << ": Adding attr: " << attr.has_value()
                       << " ack: " << ack.has_value() << " to stun message: "
-                      << StunMethodToString(msg->type());
+                      << cricket::StunMethodToString(msg->type());
 
     if (attr) {
-      msg->AddAttribute(std::make_unique<StunByteStringAttribute>(
-          STUN_ATTR_META_DTLS_IN_STUN, *attr));
+      msg->AddAttribute(std::make_unique<cricket::StunByteStringAttribute>(
+          cricket::STUN_ATTR_META_DTLS_IN_STUN, *attr));
     }
     if (ack) {
-      msg->AddAttribute(std::make_unique<StunByteStringAttribute>(
-          STUN_ATTR_META_DTLS_IN_STUN_ACK, *ack));
+      msg->AddAttribute(std::make_unique<cricket::StunByteStringAttribute>(
+          cricket::STUN_ATTR_META_DTLS_IN_STUN_ACK, *ack));
     }
   }
 
   bool SendIcePingConf() {
     RTC_DCHECK_RUN_ON(network_thread_);
     RTC_DLOG(LS_INFO) << name_ << ": SendIcePingConf()";
-    auto msg = std::make_unique<IceMessage>(STUN_BINDING_RESPONSE);
+    auto msg =
+        std::make_unique<cricket::IceMessage>(cricket::STUN_BINDING_RESPONSE);
     MaybeAddDtlsPiggybackingAttributes(msg.get());
     msg->AddFingerprint();
     rtc::ByteBufferWriter buf;
@@ -474,7 +481,7 @@ class FakeIceTransport : public IceTransportInternal {
     rtc::PacketOptions options;
     options.info_signaled_after_sent.packet_type =
         rtc::PacketType::kIceConnectivityCheckResponse;
-    SendPacketInternal(rtc::CopyOnWriteBuffer(buf.DataView()), options, 0);
+    SendPacketInternal(CopyOnWriteBuffer(buf.DataView()), options, 0);
     return true;
   }
 
@@ -505,7 +512,7 @@ class FakeIceTransport : public IceTransportInternal {
     SignalReceivingState(this);
   }
 
-  void SendPacketInternal(const rtc::CopyOnWriteBuffer& packet,
+  void SendPacketInternal(const CopyOnWriteBuffer& packet,
                           const rtc::PacketOptions& options,
                           int flags)
       RTC_EXCLUSIVE_LOCKS_REQUIRED(network_thread_) {
@@ -535,16 +542,16 @@ class FakeIceTransport : public IceTransportInternal {
     }
   }
 
-  void ReceivePacketInternal(const rtc::CopyOnWriteBuffer& packet) {
+  void ReceivePacketInternal(const CopyOnWriteBuffer& packet) {
     RTC_DCHECK_RUN_ON(network_thread_);
     auto now = rtc::TimeMicros();
     if (auto msg = GetStunMessage(packet)) {
       const auto* dtls_piggyback_attr =
-          msg->GetByteString(STUN_ATTR_META_DTLS_IN_STUN);
+          msg->GetByteString(cricket::STUN_ATTR_META_DTLS_IN_STUN);
       const auto* dtls_piggyback_ack =
-          msg->GetByteString(STUN_ATTR_META_DTLS_IN_STUN_ACK);
+          msg->GetByteString(cricket::STUN_ATTR_META_DTLS_IN_STUN_ACK);
       RTC_DLOG(LS_INFO) << name_ << ": Got STUN message: "
-                        << StunMethodToString(msg->type())
+                        << cricket::StunMethodToString(msg->type())
                         << " attr: " << (dtls_piggyback_attr != nullptr)
                         << " ack: " << (dtls_piggyback_ack != nullptr);
       if (!dtls_stun_piggyback_callbacks_.empty()) {
@@ -552,7 +559,7 @@ class FakeIceTransport : public IceTransportInternal {
                                                  dtls_piggyback_ack);
       }
 
-      if (msg->type() == STUN_BINDING_RESPONSE) {
+      if (msg->type() == cricket::STUN_BINDING_RESPONSE) {
         set_writable(true);
       }
 
@@ -571,13 +578,14 @@ class FakeIceTransport : public IceTransportInternal {
     }
   }
 
-  std::unique_ptr<IceMessage> GetStunMessage(
-      const rtc::CopyOnWriteBuffer& packet) {
-    if (!StunMessage::ValidateFingerprint(packet.data<char>(), packet.size())) {
+  std::unique_ptr<cricket::IceMessage> GetStunMessage(
+      const CopyOnWriteBuffer& packet) {
+    if (!cricket::StunMessage::ValidateFingerprint(packet.data<char>(),
+                                                   packet.size())) {
       return nullptr;
     }
 
-    std::unique_ptr<IceMessage> stun_msg(new IceMessage());
+    std::unique_ptr<cricket::IceMessage> stun_msg(new cricket::IceMessage());
     rtc::ByteBufferReader buf(rtc::MakeArrayView(packet.data(), packet.size()));
     RTC_CHECK(stun_msg->Read(&buf));
     return stun_msg;
@@ -588,54 +596,64 @@ class FakeIceTransport : public IceTransportInternal {
   FakeIceTransport* dest_ RTC_GUARDED_BY(network_thread_) = nullptr;
   bool async_ RTC_GUARDED_BY(network_thread_) = false;
   int async_delay_ms_ RTC_GUARDED_BY(network_thread_) = 0;
-  Candidates remote_candidates_ RTC_GUARDED_BY(network_thread_);
-  IceConfig ice_config_ RTC_GUARDED_BY(network_thread_);
-  IceRole role_ RTC_GUARDED_BY(network_thread_) = ICEROLE_UNKNOWN;
-  IceParameters ice_parameters_ RTC_GUARDED_BY(network_thread_);
-  IceParameters remote_ice_parameters_ RTC_GUARDED_BY(network_thread_);
-  IceMode remote_ice_mode_ RTC_GUARDED_BY(network_thread_) = ICEMODE_FULL;
+  cricket::Candidates remote_candidates_ RTC_GUARDED_BY(network_thread_);
+  cricket::IceConfig ice_config_ RTC_GUARDED_BY(network_thread_);
+  cricket::IceRole role_ RTC_GUARDED_BY(network_thread_) =
+      cricket::ICEROLE_UNKNOWN;
+  cricket::IceParameters ice_parameters_ RTC_GUARDED_BY(network_thread_);
+  cricket::IceParameters remote_ice_parameters_ RTC_GUARDED_BY(network_thread_);
+  cricket::IceMode remote_ice_mode_ RTC_GUARDED_BY(network_thread_) =
+      cricket::ICEMODE_FULL;
   size_t connection_count_ RTC_GUARDED_BY(network_thread_) = 0;
-  std::optional<webrtc::IceTransportState> transport_state_
+  std::optional<IceTransportState> transport_state_
       RTC_GUARDED_BY(network_thread_);
-  std::optional<IceTransportState> legacy_transport_state_
+  std::optional<cricket::IceTransportState> legacy_transport_state_
       RTC_GUARDED_BY(network_thread_);
-  IceGatheringState gathering_state_ RTC_GUARDED_BY(network_thread_) =
-      kIceGatheringNew;
+  cricket::IceGatheringState gathering_state_ RTC_GUARDED_BY(network_thread_) =
+      cricket::kIceGatheringNew;
   bool had_connection_ RTC_GUARDED_BY(network_thread_) = false;
   bool writable_ RTC_GUARDED_BY(network_thread_) = false;
   bool receiving_ RTC_GUARDED_BY(network_thread_) = false;
   bool combine_outgoing_packets_ RTC_GUARDED_BY(network_thread_) = false;
-  rtc::CopyOnWriteBuffer send_packet_ RTC_GUARDED_BY(network_thread_);
+  CopyOnWriteBuffer send_packet_ RTC_GUARDED_BY(network_thread_);
   std::optional<rtc::NetworkRoute> network_route_
       RTC_GUARDED_BY(network_thread_);
   std::map<rtc::Socket::Option, int> socket_options_
       RTC_GUARDED_BY(network_thread_);
-  rtc::CopyOnWriteBuffer last_sent_packet_ RTC_GUARDED_BY(network_thread_);
+  CopyOnWriteBuffer last_sent_packet_ RTC_GUARDED_BY(network_thread_);
   rtc::Thread* const network_thread_;
-  webrtc::ScopedTaskSafetyDetached task_safety_;
+  ScopedTaskSafetyDetached task_safety_;
   std::optional<int> rtt_estimate_;
 
   // If filter func return TRUE means that packet will be dropped.
   absl::AnyInvocable<bool(const char*, size_t, const rtc::PacketOptions&, int)>
       packet_send_filter_func_ RTC_GUARDED_BY(network_thread_) = nullptr;
-  absl::AnyInvocable<bool(const rtc::CopyOnWriteBuffer&, uint64_t)>
+  absl::AnyInvocable<bool(const CopyOnWriteBuffer&, uint64_t)>
       packet_recv_filter_func_ RTC_GUARDED_BY(network_thread_) = nullptr;
-  DtlsStunPiggybackCallbacks dtls_stun_piggyback_callbacks_;
+  cricket::DtlsStunPiggybackCallbacks dtls_stun_piggyback_callbacks_;
   std::map<int, int> received_stun_messages_per_type;
 };
 
-class FakeIceTransportWrapper : public webrtc::IceTransportInterface {
+class FakeIceTransportWrapper : public IceTransportInterface {
  public:
-  explicit FakeIceTransportWrapper(
-      std::unique_ptr<cricket::FakeIceTransport> internal)
+  explicit FakeIceTransportWrapper(std::unique_ptr<FakeIceTransport> internal)
       : internal_(std::move(internal)) {}
 
   cricket::IceTransportInternal* internal() override { return internal_.get(); }
 
  private:
-  std::unique_ptr<cricket::FakeIceTransport> internal_;
+  std::unique_ptr<FakeIceTransport> internal_;
 };
 
+}  //  namespace webrtc
+
+// Re-export symbols from the webrtc namespace for backwards compatibility.
+// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
+namespace cricket {
+using ::webrtc::FakeIceTransport;
+using ::webrtc::FakeIceTransportWrapper;
+using ::webrtc::SafeTask;
+using ::webrtc::TimeDelta;
 }  // namespace cricket
 
 #endif  // P2P_TEST_FAKE_ICE_TRANSPORT_H_

@@ -177,7 +177,7 @@ bool PeerConnectionTestWrapper::CreatePc(
     std::unique_ptr<webrtc::VideoDecoderFactory> video_decoder_factory,
     std::unique_ptr<webrtc::FieldTrialsView> field_trials) {
   std::unique_ptr<cricket::PortAllocator> port_allocator(
-      new cricket::FakePortAllocator(
+      new webrtc::FakePortAllocator(
           network_thread_,
           std::make_unique<rtc::BasicPacketSocketFactory>(socket_server_),
           field_trials.get()));

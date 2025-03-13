@@ -712,11 +712,10 @@ class PeerConnectionInterfaceBaseTest : public ::testing::Test {
       pc_->Close();
       pc_ = nullptr;
     }
-    std::unique_ptr<cricket::FakePortAllocator> port_allocator(
-        new cricket::FakePortAllocator(
-            rtc::Thread::Current(),
-            std::make_unique<rtc::BasicPacketSocketFactory>(vss_.get()),
-            field_trials_.get()));
+    std::unique_ptr<FakePortAllocator> port_allocator(new FakePortAllocator(
+        rtc::Thread::Current(),
+        std::make_unique<rtc::BasicPacketSocketFactory>(vss_.get()),
+        field_trials_.get()));
     port_allocator_ = port_allocator.get();
 
     // Create certificate generator unless DTLS constraint is explicitly set to
@@ -1264,7 +1263,7 @@ class PeerConnectionInterfaceBaseTest : public ::testing::Test {
   std::unique_ptr<rtc::VirtualSocketServer> vss_;
   rtc::AutoSocketServerThread main_;
   rtc::scoped_refptr<FakeAudioCaptureModule> fake_audio_capture_module_;
-  cricket::FakePortAllocator* port_allocator_ = nullptr;
+  FakePortAllocator* port_allocator_ = nullptr;
   FakeRTCCertificateGenerator* fake_certificate_generator_ = nullptr;
   rtc::scoped_refptr<PeerConnectionFactoryInterface> pc_factory_;
   rtc::scoped_refptr<PeerConnectionInterface> pc_;
@@ -1343,8 +1342,8 @@ TEST_P(PeerConnectionInterfaceTest, CreatePeerConnectionWithPooledCandidates) {
   config.ice_candidate_pool_size = 1;
   CreatePeerConnection(config);
 
-  const cricket::FakePortAllocatorSession* session =
-      static_cast<const cricket::FakePortAllocatorSession*>(
+  const FakePortAllocatorSession* session =
+      static_cast<const FakePortAllocatorSession*>(
           port_allocator_->GetPooledSession());
   ASSERT_NE(nullptr, session);
   EXPECT_EQ(1UL, session->stun_servers().size());
@@ -1368,11 +1367,10 @@ TEST_P(PeerConnectionInterfaceTest,
   // Create fake port allocator.
   std::unique_ptr<rtc::PacketSocketFactory> packet_socket_factory(
       new rtc::BasicPacketSocketFactory(socket_server()));
-  std::unique_ptr<cricket::FakePortAllocator> port_allocator(
-      new cricket::FakePortAllocator(rtc::Thread::Current(),
-                                     packet_socket_factory.get(),
-                                     field_trials_.get()));
-  cricket::FakePortAllocator* raw_port_allocator = port_allocator.get();
+  std::unique_ptr<FakePortAllocator> port_allocator(
+      new FakePortAllocator(rtc::Thread::Current(), packet_socket_factory.get(),
+                            field_trials_.get()));
+  FakePortAllocator* raw_port_allocator = port_allocator.get();
 
   // Create RTCConfiguration with some network-related fields relevant to
   // PortAllocator populated.
@@ -2299,8 +2297,8 @@ TEST_P(PeerConnectionInterfaceTest,
   config.type = PeerConnectionInterface::kRelay;
   EXPECT_TRUE(pc_->SetConfiguration(config).ok());
 
-  const cricket::FakePortAllocatorSession* session =
-      static_cast<const cricket::FakePortAllocatorSession*>(
+  const FakePortAllocatorSession* session =
+      static_cast<const FakePortAllocatorSession*>(
           port_allocator_->GetPooledSession());
   ASSERT_NE(nullptr, session);
   EXPECT_EQ(1UL, session->stun_servers().size());

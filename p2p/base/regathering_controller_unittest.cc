@@ -33,10 +33,10 @@ const int kOnlyLocalPorts = cricket::PORTALLOCATOR_DISABLE_STUN |
                             cricket::PORTALLOCATOR_DISABLE_RELAY |
                             cricket::PORTALLOCATOR_DISABLE_TCP;
 // The address of the public STUN server.
-const rtc::SocketAddress kStunAddr("99.99.99.1", cricket::STUN_SERVER_PORT);
+const rtc::SocketAddress kStunAddr("99.99.99.1", webrtc::STUN_SERVER_PORT);
 // The addresses for the public TURN server.
 const rtc::SocketAddress kTurnUdpIntAddr("99.99.99.3",
-                                         cricket::STUN_SERVER_PORT);
+                                         webrtc::STUN_SERVER_PORT);
 const cricket::RelayCredentials kRelayCredentials("test", "test");
 const char kIceUfrag[] = "UF00";
 const char kIcePwd[] = "TESTICEPWD00000000000000";
@@ -51,13 +51,13 @@ class RegatheringControllerTest : public ::testing::Test,
   RegatheringControllerTest()
       : vss_(std::make_unique<rtc::VirtualSocketServer>()),
         thread_(vss_.get()),
-        ice_transport_(std::make_unique<cricket::MockIceTransport>()),
+        ice_transport_(std::make_unique<MockIceTransport>()),
         packet_socket_factory_(
             std::make_unique<rtc::BasicPacketSocketFactory>(vss_.get())),
-        allocator_(std::make_unique<cricket::FakePortAllocator>(
-            rtc::Thread::Current(),
-            packet_socket_factory_.get(),
-            &field_trials_)) {
+        allocator_(
+            std::make_unique<FakePortAllocator>(rtc::Thread::Current(),
+                                                packet_socket_factory_.get(),
+                                                &field_trials_)) {
     BasicRegatheringController::Config regathering_config;
     regathering_config.regather_on_failed_networks_interval = 0;
     regathering_controller_.reset(new BasicRegatheringController(

@@ -36,11 +36,12 @@ class RTC_EXPORT ReceivedPacket {
 
   // Caller must keep memory pointed to by payload and address valid for the
   // lifetime of this ReceivedPacket.
-  ReceivedPacket(rtc::ArrayView<const uint8_t> payload,
-                 const SocketAddress& source_address,
-                 std::optional<webrtc::Timestamp> arrival_time = std::nullopt,
-                 EcnMarking ecn = EcnMarking::kNotEct,
-                 DecryptionInfo decryption = kNotDecrypted);
+  ReceivedPacket(
+      rtc::ArrayView<const uint8_t> payload,
+      const SocketAddress& source_address,
+      std::optional<webrtc::Timestamp> arrival_time = std::nullopt,
+      EcnMarking ecn = EcnMarking::kNotEct,
+      DecryptionInfo decryption = rtc::ReceivedPacket::kNotDecrypted);
 
   ReceivedPacket CopyAndSet(DecryptionInfo decryption_info) const;
 

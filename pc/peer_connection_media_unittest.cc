@@ -177,7 +177,7 @@ class PeerConnectionMediaBaseTest : public ::testing::Test {
     auto pc_factory =
         CreateModularPeerConnectionFactory(std::move(factory_dependencies));
 
-    auto fake_port_allocator = std::make_unique<cricket::FakePortAllocator>(
+    auto fake_port_allocator = std::make_unique<FakePortAllocator>(
         rtc::Thread::Current(),
         std::make_unique<rtc::BasicPacketSocketFactory>(vss_.get()), nullptr);
     auto observer = std::make_unique<MockPeerConnectionObserver>();

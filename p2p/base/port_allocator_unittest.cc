@@ -36,7 +36,7 @@ class PortAllocatorTest : public ::testing::Test, public sigslot::has_slots<> {
         main_(vss_.get()),
         packet_socket_factory_(
             std::make_unique<rtc::BasicPacketSocketFactory>(vss_.get())),
-        allocator_(std::make_unique<cricket::FakePortAllocator>(
+        allocator_(std::make_unique<webrtc::FakePortAllocator>(
             rtc::Thread::Current(),
             packet_socket_factory_.get(),
             &field_trials_)) {}
@@ -54,26 +54,26 @@ class PortAllocatorTest : public ::testing::Test, public sigslot::has_slots<> {
         candidate_pool_size, webrtc::NO_PRUNE));
   }
 
-  std::unique_ptr<cricket::FakePortAllocatorSession> CreateSession(
+  std::unique_ptr<webrtc::FakePortAllocatorSession> CreateSession(
       absl::string_view content_name,
       int component,
       absl::string_view ice_ufrag,
       absl::string_view ice_pwd) {
-    return std::unique_ptr<cricket::FakePortAllocatorSession>(
-        static_cast<cricket::FakePortAllocatorSession*>(
+    return std::unique_ptr<webrtc::FakePortAllocatorSession>(
+        static_cast<webrtc::FakePortAllocatorSession*>(
             allocator_
                 ->CreateSession(content_name, component, ice_ufrag, ice_pwd)
                 .release()));
   }
 
-  const cricket::FakePortAllocatorSession* GetPooledSession() const {
-    return static_cast<const cricket::FakePortAllocatorSession*>(
+  const webrtc::FakePortAllocatorSession* GetPooledSession() const {
+    return static_cast<const webrtc::FakePortAllocatorSession*>(
         allocator_->GetPooledSession());
   }
 
-  std::unique_ptr<cricket::FakePortAllocatorSession> TakePooledSession() {
-    return std::unique_ptr<cricket::FakePortAllocatorSession>(
-        static_cast<cricket::FakePortAllocatorSession*>(
+  std::unique_ptr<webrtc::FakePortAllocatorSession> TakePooledSession() {
+    return std::unique_ptr<webrtc::FakePortAllocatorSession>(
+        static_cast<webrtc::FakePortAllocatorSession*>(
             allocator_->TakePooledSession(kContentName, 0, kIceUfrag, kIcePwd)
                 .release()));
   }
@@ -90,7 +90,7 @@ class PortAllocatorTest : public ::testing::Test, public sigslot::has_slots<> {
   std::unique_ptr<rtc::VirtualSocketServer> vss_;
   rtc::AutoSocketServerThread main_;
   std::unique_ptr<rtc::PacketSocketFactory> packet_socket_factory_;
-  std::unique_ptr<cricket::FakePortAllocator> allocator_;
+  std::unique_ptr<webrtc::FakePortAllocator> allocator_;
   rtc::SocketAddress stun_server_1{"11.11.11.11", 3478};
   rtc::SocketAddress stun_server_2{"22.22.22.22", 3478};
   cricket::RelayServerConfig turn_server_1{"11.11.11.11",      3478,
@@ -225,8 +225,8 @@ TEST_F(PortAllocatorTest, TakePooledSessionUpdatesIceParameters) {
   auto peeked_session = GetPooledSession();
   ASSERT_NE(nullptr, peeked_session);
   EXPECT_EQ(0, peeked_session->transport_info_update_count());
-  std::unique_ptr<cricket::FakePortAllocatorSession> session(
-      static_cast<cricket::FakePortAllocatorSession*>(
+  std::unique_ptr<webrtc::FakePortAllocatorSession> session(
+      static_cast<webrtc::FakePortAllocatorSession*>(
           allocator_->TakePooledSession(kContentName, 1, kIceUfrag, kIcePwd)
               .release()));
   EXPECT_EQ(1, session->transport_info_update_count());

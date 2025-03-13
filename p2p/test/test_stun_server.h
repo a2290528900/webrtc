@@ -20,13 +20,14 @@
 #include "rtc_base/socket_server.h"
 #include "rtc_base/thread.h"
 
-namespace cricket {
+namespace webrtc {
 
 // A test STUN server. Useful for unit tests.
 class TestStunServer : StunServer {
  public:
   using StunServerPtr =
-      std::unique_ptr<TestStunServer, std::function<void(TestStunServer*)>>;
+      std::unique_ptr<TestStunServer,
+                      std::function<void(webrtc::TestStunServer*)>>;
   static StunServerPtr Create(rtc::SocketServer* ss,
                               const rtc::SocketAddress& addr,
                               rtc::Thread& network_thread);
@@ -42,7 +43,7 @@ class TestStunServer : StunServer {
   TestStunServer(rtc::AsyncUDPSocket* socket, rtc::Thread& network_thread)
       : StunServer(socket), network_thread_(network_thread) {}
 
-  void OnBindingRequest(StunMessage* msg,
+  void OnBindingRequest(cricket::StunMessage* msg,
                         const rtc::SocketAddress& remote_addr) override;
 
  private:
@@ -50,6 +51,12 @@ class TestStunServer : StunServer {
   rtc::Thread& network_thread_;
 };
 
+}  //  namespace webrtc
+
+// Re-export symbols from the webrtc namespace for backwards compatibility.
+// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
+namespace cricket {
+using ::webrtc::TestStunServer;
 }  // namespace cricket
 
 #endif  // P2P_TEST_TEST_STUN_SERVER_H_

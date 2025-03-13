@@ -1470,10 +1470,9 @@ class PeerConnectionIceConfigTest : public ::testing::Test {
   void CreatePeerConnection(const RTCConfiguration& config) {
     packet_socket_factory_.reset(
         new rtc::BasicPacketSocketFactory(socket_server_.get()));
-    std::unique_ptr<cricket::FakePortAllocator> port_allocator(
-        new cricket::FakePortAllocator(rtc::Thread::Current(),
-                                       packet_socket_factory_.get(),
-                                       field_trials_.get()));
+    std::unique_ptr<FakePortAllocator> port_allocator(new FakePortAllocator(
+        rtc::Thread::Current(), packet_socket_factory_.get(),
+        field_trials_.get()));
     port_allocator_ = port_allocator.get();
     PeerConnectionDependencies pc_dependencies(&observer_);
     pc_dependencies.allocator = std::move(port_allocator);
@@ -1489,7 +1488,7 @@ class PeerConnectionIceConfigTest : public ::testing::Test {
   rtc::scoped_refptr<PeerConnectionFactoryInterface> pc_factory_ = nullptr;
   rtc::scoped_refptr<PeerConnectionInterface> pc_ = nullptr;
   std::unique_ptr<rtc::PacketSocketFactory> packet_socket_factory_;
-  cricket::FakePortAllocator* port_allocator_ = nullptr;
+  FakePortAllocator* port_allocator_ = nullptr;
 
   MockPeerConnectionObserver observer_;
 };

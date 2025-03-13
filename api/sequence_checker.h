@@ -59,7 +59,8 @@ class RTC_LOCKABLE SequenceChecker
   //
   // But the problem with that is having the call to `Current()` exist for
   // `SequenceCheckerDoNothing`.
-  explicit SequenceChecker(InitialState initial_state = kAttached)
+  explicit SequenceChecker(
+      InitialState initial_state = SequenceChecker::kAttached)
       : Impl(initial_state) {}
   explicit SequenceChecker(TaskQueueBase* attached_queue)
       : Impl(attached_queue) {}

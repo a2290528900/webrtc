@@ -89,12 +89,13 @@ std::ostream& operator<<(std::ostream& os, const NegotiateRoleParams& param) {
 }
 
 rtc::scoped_refptr<webrtc::IceTransportInterface> CreateIceTransport(
-    std::unique_ptr<FakeIceTransport> internal) {
+    std::unique_ptr<webrtc::FakeIceTransport> internal) {
   if (!internal) {
     return nullptr;
   }
 
-  return rtc::make_ref_counted<FakeIceTransportWrapper>(std::move(internal));
+  return rtc::make_ref_counted<webrtc::FakeIceTransportWrapper>(
+      std::move(internal));
 }
 
 class JsepTransport2Test : public ::testing::Test, public sigslot::has_slots<> {
@@ -125,16 +126,16 @@ class JsepTransport2Test : public ::testing::Test, public sigslot::has_slots<> {
   // Create a new JsepTransport with a FakeDtlsTransport and a
   // FakeIceTransport.
   std::unique_ptr<JsepTransport> CreateJsepTransport2(bool rtcp_mux_enabled) {
-    auto ice_internal = std::make_unique<FakeIceTransport>(
+    auto ice_internal = std::make_unique<webrtc::FakeIceTransport>(
         kTransportName, ICE_CANDIDATE_COMPONENT_RTP);
     auto rtp_dtls_transport =
         std::make_unique<FakeDtlsTransport>(ice_internal.get());
     auto ice = CreateIceTransport(std::move(ice_internal));
 
-    std::unique_ptr<FakeIceTransport> rtcp_ice_internal;
+    std::unique_ptr<webrtc::FakeIceTransport> rtcp_ice_internal;
     std::unique_ptr<FakeDtlsTransport> rtcp_dtls_transport;
     if (!rtcp_mux_enabled) {
-      rtcp_ice_internal = std::make_unique<FakeIceTransport>(
+      rtcp_ice_internal = std::make_unique<webrtc::FakeIceTransport>(
           kTransportName, ICE_CANDIDATE_COMPONENT_RTCP);
       rtcp_dtls_transport =
           std::make_unique<FakeDtlsTransport>(rtcp_ice_internal.get());
@@ -218,13 +219,13 @@ TEST_P(JsepTransport2WithRtcpMux, SetIceParameters) {
       jsep_transport_
           ->SetLocalJsepTransportDescription(jsep_description, SdpType::kOffer)
           .ok());
-  auto fake_ice_transport = static_cast<FakeIceTransport*>(
+  auto fake_ice_transport = static_cast<webrtc::FakeIceTransport*>(
       jsep_transport_->rtp_dtls_transport()->ice_transport());
   EXPECT_EQ(ICEMODE_FULL, fake_ice_transport->remote_ice_mode());
   EXPECT_EQ(kIceUfrag1, fake_ice_transport->ice_ufrag());
   EXPECT_EQ(kIcePwd1, fake_ice_transport->ice_pwd());
   if (!rtcp_mux_enabled) {
-    fake_ice_transport = static_cast<FakeIceTransport*>(
+    fake_ice_transport = static_cast<webrtc::FakeIceTransport*>(
         jsep_transport_->rtcp_dtls_transport()->ice_transport());
     ASSERT_TRUE(fake_ice_transport);
     EXPECT_EQ(ICEMODE_FULL, fake_ice_transport->remote_ice_mode());
@@ -237,13 +238,13 @@ TEST_P(JsepTransport2WithRtcpMux, SetIceParameters) {
                   ->SetRemoteJsepTransportDescription(jsep_description,
                                                       SdpType::kAnswer)
                   .ok());
-  fake_ice_transport = static_cast<FakeIceTransport*>(
+  fake_ice_transport = static_cast<webrtc::FakeIceTransport*>(
       jsep_transport_->rtp_dtls_transport()->ice_transport());
   EXPECT_EQ(ICEMODE_FULL, fake_ice_transport->remote_ice_mode());
   EXPECT_EQ(kIceUfrag2, fake_ice_transport->remote_ice_ufrag());
   EXPECT_EQ(kIcePwd2, fake_ice_transport->remote_ice_pwd());
   if (!rtcp_mux_enabled) {
-    fake_ice_transport = static_cast<FakeIceTransport*>(
+    fake_ice_transport = static_cast<webrtc::FakeIceTransport*>(
         jsep_transport_->rtcp_dtls_transport()->ice_transport());
     ASSERT_TRUE(fake_ice_transport);
     EXPECT_EQ(ICEMODE_FULL, fake_ice_transport->remote_ice_mode());
@@ -1018,7 +1019,7 @@ TEST_F(JsepTransport2Test, RtcpMuxNegotiation) {
 // local and remote descriptions are set.
 TEST_F(JsepTransport2Test, AddRemoteCandidates) {
   jsep_transport_ = CreateJsepTransport2(/*rtcp_mux_enabled=*/true);
-  auto fake_ice_transport = static_cast<FakeIceTransport*>(
+  auto fake_ice_transport = static_cast<webrtc::FakeIceTransport*>(
       jsep_transport_->rtp_dtls_transport()->ice_transport());
 
   Candidates candidates;
@@ -1266,7 +1267,7 @@ TEST_F(JsepTransport2Test, SetIceParametersWithRenomination) {
       jsep_transport_
           ->SetLocalJsepTransportDescription(jsep_description, SdpType::kOffer)
           .ok());
-  auto fake_ice_transport = static_cast<FakeIceTransport*>(
+  auto fake_ice_transport = static_cast<webrtc::FakeIceTransport*>(
       jsep_transport_->rtp_dtls_transport()->ice_transport());
   EXPECT_EQ(ICEMODE_FULL, fake_ice_transport->remote_ice_mode());
   EXPECT_EQ(kIceUfrag1, fake_ice_transport->ice_ufrag());
@@ -1279,7 +1280,7 @@ TEST_F(JsepTransport2Test, SetIceParametersWithRenomination) {
                   ->SetRemoteJsepTransportDescription(jsep_description,
                                                       SdpType::kAnswer)
                   .ok());
-  fake_ice_transport = static_cast<FakeIceTransport*>(
+  fake_ice_transport = static_cast<webrtc::FakeIceTransport*>(
       jsep_transport_->rtp_dtls_transport()->ice_transport());
   EXPECT_EQ(ICEMODE_FULL, fake_ice_transport->remote_ice_mode());
   EXPECT_EQ(kIceUfrag2, fake_ice_transport->remote_ice_ufrag());

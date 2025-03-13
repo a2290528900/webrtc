@@ -38,8 +38,8 @@
 #include "test/scoped_key_value_config.h"
 
 using cricket::FakeDtlsTransport;
-using cricket::FakeIceTransport;
 using webrtc::DtlsSrtpTransport;
+using ::webrtc::FakeIceTransport;
 using webrtc::RtpTransport;
 using webrtc::SrtpTransport;
 

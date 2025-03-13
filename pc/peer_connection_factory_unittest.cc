@@ -170,9 +170,9 @@ class PeerConnectionFactoryTest : public ::testing::Test {
     ASSERT_TRUE(factory_.get() != NULL);
     packet_socket_factory_.reset(
         new rtc::BasicPacketSocketFactory(socket_server_.get()));
-    port_allocator_.reset(new cricket::FakePortAllocator(
-        rtc::Thread::Current(), packet_socket_factory_.get(),
-        field_trials_.get()));
+    port_allocator_.reset(new FakePortAllocator(rtc::Thread::Current(),
+                                                packet_socket_factory_.get(),
+                                                field_trials_.get()));
     raw_port_allocator_ = port_allocator_.get();
   }
 
@@ -273,10 +273,10 @@ class PeerConnectionFactoryTest : public ::testing::Test {
   rtc::scoped_refptr<PeerConnectionFactoryInterface> factory_;
   NullPeerConnectionObserver observer_;
   std::unique_ptr<rtc::PacketSocketFactory> packet_socket_factory_;
-  std::unique_ptr<cricket::FakePortAllocator> port_allocator_;
+  std::unique_ptr<FakePortAllocator> port_allocator_;
   // Since the PC owns the port allocator after it's been initialized,
   // this should only be used when known to be safe.
-  cricket::FakePortAllocator* raw_port_allocator_;
+  FakePortAllocator* raw_port_allocator_;
 };
 
 // Since there is no public PeerConnectionFactory API to control RTX usage, need

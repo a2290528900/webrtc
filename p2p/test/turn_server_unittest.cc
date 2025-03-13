@@ -23,7 +23,7 @@
 // NOTE: This is a work in progress. Currently this file only has tests for
 // TurnServerConnection, a primitive class used by TurnServer.
 
-namespace cricket {
+namespace webrtc {
 
 class TurnServerConnectionTest : public ::testing::Test {
  public:
@@ -68,4 +68,4 @@ TEST_F(TurnServerConnectionTest, ComparisonOperators) {
   ExpectNotEqual(connection1, connection4);
 }
 
-}  // namespace cricket
+}  // namespace webrtc

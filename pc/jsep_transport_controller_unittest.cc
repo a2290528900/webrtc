@@ -91,8 +91,8 @@ class FakeIceTransportFactory : public IceTransportFactory {
       const std::string& transport_name,
       int component,
       IceTransportInit init) override {
-    return rtc::make_ref_counted<cricket::FakeIceTransportWrapper>(
-        std::make_unique<cricket::FakeIceTransport>(transport_name, component));
+    return rtc::make_ref_counted<FakeIceTransportWrapper>(
+        std::make_unique<FakeIceTransport>(transport_name, component));
   }
 };
 
@@ -103,7 +103,7 @@ class FakeDtlsTransportFactory : public cricket::DtlsTransportFactory {
       const CryptoOptions& crypto_options,
       SSLProtocolVersion max_version) override {
     return std::make_unique<FakeDtlsTransport>(
-        static_cast<cricket::FakeIceTransport*>(ice));
+        static_cast<FakeIceTransport*>(ice));
   }
 };
 
@@ -711,7 +711,7 @@ TEST_F(JsepTransportControllerTest, SignalConnectionStateFailed) {
           ->SetLocalDescription(SdpType::kOffer, description.get(), nullptr)
           .ok());
 
-  auto fake_ice = static_cast<cricket::FakeIceTransport*>(
+  auto fake_ice = static_cast<FakeIceTransport*>(
       transport_controller_->GetDtlsTransport(kAudioMid1)->ice_transport());
   fake_ice->SetCandidatesGatheringComplete();
   fake_ice->SetConnectionCount(1);

@@ -21,7 +21,7 @@
 #include "rtc_base/async_udp_socket.h"
 #include "rtc_base/socket_address.h"
 
-namespace cricket {
+namespace webrtc {
 
 const int STUN_SERVER_PORT = 3478;
 
@@ -38,31 +38,41 @@ class StunServer {
                 const rtc::ReceivedPacket& packet);
 
   // Handlers for the different types of STUN/TURN requests:
-  virtual void OnBindingRequest(StunMessage* msg,
+  virtual void OnBindingRequest(cricket::StunMessage* msg,
                                 const rtc::SocketAddress& addr);
-  void OnAllocateRequest(StunMessage* msg, const rtc::SocketAddress& addr);
-  void OnSharedSecretRequest(StunMessage* msg, const rtc::SocketAddress& addr);
-  void OnSendRequest(StunMessage* msg, const rtc::SocketAddress& addr);
+  void OnAllocateRequest(cricket::StunMessage* msg,
+                         const rtc::SocketAddress& addr);
+  void OnSharedSecretRequest(cricket::StunMessage* msg,
+                             const rtc::SocketAddress& addr);
+  void OnSendRequest(cricket::StunMessage* msg, const rtc::SocketAddress& addr);
 
   // Sends an error response to the given message back to the user.
-  void SendErrorResponse(const StunMessage& msg,
+  void SendErrorResponse(const cricket::StunMessage& msg,
                          const rtc::SocketAddress& addr,
                          int error_code,
                          absl::string_view error_desc);
 
   // Sends the given message to the appropriate destination.
-  void SendResponse(const StunMessage& msg, const rtc::SocketAddress& addr);
+  void SendResponse(const cricket::StunMessage& msg,
+                    const rtc::SocketAddress& addr);
 
   // A helper method to compose a STUN binding response.
-  void GetStunBindResponse(StunMessage* message,
+  void GetStunBindResponse(cricket::StunMessage* message,
                            const rtc::SocketAddress& remote_addr,
-                           StunMessage* response) const;
+                           cricket::StunMessage* response) const;
 
  private:
-  webrtc::SequenceChecker sequence_checker_;
+  SequenceChecker sequence_checker_;
   std::unique_ptr<rtc::AsyncUDPSocket> socket_;
 };
 
+}  //  namespace webrtc
+
+// Re-export symbols from the webrtc namespace for backwards compatibility.
+// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
+namespace cricket {
+using ::webrtc::STUN_SERVER_PORT;
+using ::webrtc::StunServer;
 }  // namespace cricket
 
 #endif  // P2P_TEST_STUN_SERVER_H_

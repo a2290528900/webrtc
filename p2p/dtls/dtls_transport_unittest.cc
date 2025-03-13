@@ -117,7 +117,7 @@ class DtlsTestClient : public sigslot::has_slots<> {
     fake_ice_transport_ = nullptr;
 
     fake_ice_transport_.reset(
-        new FakeIceTransport(absl::StrCat("fake-", name_), 0));
+        new webrtc::FakeIceTransport(absl::StrCat("fake-", name_), 0));
     fake_ice_transport_->set_rtt_estimate(
         async_delay_ms_ ? std::optional<int>(async_delay_ms_) : std::nullopt,
         /* async= */ true);
@@ -145,8 +145,9 @@ class DtlsTestClient : public sigslot::has_slots<> {
         this, &DtlsTestClient::OnTransportSentPacket);
   }
 
-  FakeIceTransport* fake_ice_transport() {
-    return static_cast<FakeIceTransport*>(dtls_transport_->ice_transport());
+  webrtc::FakeIceTransport* fake_ice_transport() {
+    return static_cast<webrtc::FakeIceTransport*>(
+        dtls_transport_->ice_transport());
   }
 
   DtlsTransport* dtls_transport() { return dtls_transport_.get(); }
@@ -361,7 +362,7 @@ class DtlsTestClient : public sigslot::has_slots<> {
  private:
   std::string name_;
   rtc::scoped_refptr<rtc::RTCCertificate> certificate_;
-  std::unique_ptr<FakeIceTransport> fake_ice_transport_;
+  std::unique_ptr<webrtc::FakeIceTransport> fake_ice_transport_;
   std::unique_ptr<DtlsTransport> dtls_transport_;
   size_t packet_size_ = 0u;
   std::set<int> received_;
@@ -587,7 +588,7 @@ TEST_F(DtlsTransportTest, TestTransferDtlsCombineRecords) {
   // an endpoint that sends multiple records per packet, we configure the fake
   // ICE transport to combine every two consecutive packets into a single
   // packet.
-  FakeIceTransport* transport = client1_.fake_ice_transport();
+  webrtc::FakeIceTransport* transport = client1_.fake_ice_transport();
   transport->combine_outgoing_packets(true);
   TestTransfer(500, 100, /*srtp=*/false);
 }

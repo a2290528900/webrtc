@@ -26,7 +26,7 @@
 #include "rtc_base/ssl_identity.h"
 #include "rtc_base/thread.h"
 
-namespace cricket {
+namespace webrtc {
 
 static const char kTestRealm[] = "example.org";
 static const char kTestSoftware[] = "TestTurnServer";
@@ -57,7 +57,7 @@ class TestTurnServer : public TurnAuthInterface {
                  rtc::SocketFactory* socket_factory,
                  const rtc::SocketAddress& int_addr,
                  const rtc::SocketAddress& udp_ext_addr,
-                 webrtc::ProtocolType int_protocol = webrtc::PROTO_UDP,
+                 ProtocolType int_protocol = webrtc::PROTO_UDP,
                  bool ignore_bad_cert = true,
                  absl::string_view common_name = "test turn server")
       : server_(thread), socket_factory_(socket_factory) {
@@ -92,7 +92,7 @@ class TestTurnServer : public TurnAuthInterface {
   }
 
   void AddInternalSocket(const rtc::SocketAddress& int_addr,
-                         webrtc::ProtocolType proto,
+                         ProtocolType proto,
                          bool ignore_bad_cert = true,
                          absl::string_view common_name = "test turn server") {
     RTC_DCHECK(thread_checker_.IsCurrent());
@@ -130,8 +130,8 @@ class TestTurnServer : public TurnAuthInterface {
   // ip and port matching the socket address provided.
   TurnServerAllocation* FindAllocation(const rtc::SocketAddress& src) {
     RTC_DCHECK(thread_checker_.IsCurrent());
-    const TurnServer::AllocationMap& map = server_.allocations();
-    for (TurnServer::AllocationMap::const_iterator it = map.begin();
+    const webrtc::TurnServer::AllocationMap& map = server_.allocations();
+    for (webrtc::TurnServer::AllocationMap::const_iterator it = map.begin();
          it != map.end(); ++it) {
       if (src == it->first.src()) {
         return it->second.get();
@@ -147,15 +147,24 @@ class TestTurnServer : public TurnAuthInterface {
                       absl::string_view realm,
                       std::string* key) {
     RTC_DCHECK(thread_checker_.IsCurrent());
-    return ComputeStunCredentialHash(std::string(username), std::string(realm),
-                                     std::string(username), key);
+    return cricket::ComputeStunCredentialHash(
+        std::string(username), std::string(realm), std::string(username), key);
   }
 
   TurnServer server_;
   rtc::SocketFactory* socket_factory_;
-  webrtc::SequenceChecker thread_checker_;
+  SequenceChecker thread_checker_;
 };
 
+}  //  namespace webrtc
+
+// Re-export symbols from the webrtc namespace for backwards compatibility.
+// TODO(bugs.webrtc.org/4222596): Remove once all references are updated.
+namespace cricket {
+using ::webrtc::kTestRealm;
+using ::webrtc::kTestSoftware;
+using ::webrtc::TestTurnRedirector;
+using ::webrtc::TestTurnServer;
 }  // namespace cricket
 
 #endif  // P2P_TEST_TEST_TURN_SERVER_H_
