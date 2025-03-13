@@ -21,6 +21,7 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -242,10 +243,11 @@ std::vector<Codec> GetPayloadTypesAndDefaultCodecs(
   auto supported_formats =
       GetDefaultSupportedFormats(factory, is_decoder_factory, trials);
 
-  // Temporary: Use PayloadTypePicker for assignments.
   webrtc::PayloadTypePicker pt_mapper;
+  std::unordered_set<int> used_payload_types;
   std::vector<Codec> output_codecs;
   for (const auto& supported_format : supported_formats) {
+    RTC_LOG(LS_ERROR) << "DEBUG: Supported format " << supported_format;
     webrtc::RTCErrorOr<Codec> result =
         AssignPayloadType(supported_format, pt_mapper, trials);
     if (!result.ok()) {
@@ -253,6 +255,15 @@ std::vector<Codec> GetPayloadTypesAndDefaultCodecs(
       // TODO: https://issues.webrtc.org/360058654 - Handle running out of IDs.
       continue;
     }
+    if (used_payload_types.count(result.value().id) > 0) {
+      RTC_LOG(LS_WARNING) << "Factory produced duplicate codecs, ignoring "
+                          << result.value() << " produced from "
+                          << supported_format;
+      continue;
+    }
+    used_payload_types.insert(result.value().id);
+    RTC_LOG(LS_ERROR) << "DEBUG: Producing " << result.value() << " from "
+                      << supported_format;
     output_codecs.push_back(result.value());
     if (include_rtx) {
       Codec::ResiliencyType resiliency_type =
@@ -270,6 +281,7 @@ std::vector<Codec> GetPayloadTypesAndDefaultCodecs(
         // IDs.
         continue;
       }
+      RTC_LOG(LS_ERROR) << "DEBUG: adding RTX " << rtx_result.value();
       output_codecs.push_back(rtx_result.MoveValue());
     }
   }
