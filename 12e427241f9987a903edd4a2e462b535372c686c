@@ -33,6 +33,24 @@
       "message": "If the std::map is re-sized, I think internally this would get re-allocated and the cricket::CodecVendor would get std::moved to a new address, so anyone who has stored an address to it could risk memory issues.\n\nI think we want `std::map\u003cstd::string, std::unique_ptr\u003ccricket::CodecVendor\u003e codec_vendors_` and `return codec_vendors_.at(mid).get()` to ensure address is safe even if we add 50 m\u003d sections and someone has stored the address from the time the first m\u003d section was created?\n\nBut the bots are happy...?",
       "revId": "12e427241f9987a903edd4a2e462b535372c686c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc58dc9_c6d24989",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-18T16:02:16Z",
+      "side": 1,
+      "message": "I think we\u0027re only safe because all uses so far does a new look up each time, but that seems brittle to assume",
+      "parentUuid": "ae854515_0ee4ae18",
+      "revId": "12e427241f9987a903edd4a2e462b535372c686c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
