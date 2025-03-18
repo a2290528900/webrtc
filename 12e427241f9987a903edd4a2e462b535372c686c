@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e46a933_8b174d80",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-18T16:01:00Z",
+      "side": 1,
+      "message": "Dead code? `tx` is not used past construction",
+      "revId": "12e427241f9987a903edd4a2e462b535372c686c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae854515_0ee4ae18",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-03-18T16:01:00Z",
+      "side": 1,
+      "message": "If the std::map is re-sized, I think internally this would get re-allocated and the cricket::CodecVendor would get std::moved to a new address, so anyone who has stored an address to it could risk memory issues.\n\nI think we want `std::map\u003cstd::string, std::unique_ptr\u003ccricket::CodecVendor\u003e codec_vendors_` and `return codec_vendors_.at(mid).get()` to ensure address is safe even if we add 50 m\u003d sections and someone has stored the address from the time the first m\u003d section was created?\n\nBut the bots are happy...?",
+      "revId": "12e427241f9987a903edd4a2e462b535372c686c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
