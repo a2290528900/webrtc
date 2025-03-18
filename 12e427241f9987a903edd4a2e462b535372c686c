@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0feda12c_1b54a98b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-18T22:39:31Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "12e427241f9987a903edd4a2e462b535372c686c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e46a933_8b174d80",
@@ -14,6 +31,24 @@
       "writtenOn": "2025-03-18T16:01:00Z",
       "side": 1,
       "message": "Dead code? `tx` is not used past construction",
+      "revId": "12e427241f9987a903edd4a2e462b535372c686c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fcd34ea_64ec7850",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-18T22:39:31Z",
+      "side": 1,
+      "message": "Debug code. I had trouble getting the parameters to emplace() right. Deleting.",
+      "parentUuid": "3e46a933_8b174d80",
       "revId": "12e427241f9987a903edd4a2e462b535372c686c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -49,6 +84,24 @@
       "side": 1,
       "message": "I think we\u0027re only safe because all uses so far does a new look up each time, but that seems brittle to assume",
       "parentUuid": "ae854515_0ee4ae18",
+      "revId": "12e427241f9987a903edd4a2e462b535372c686c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659a7337_87eee678",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-18T22:39:31Z",
+      "side": 1,
+      "message": "I\u0027m kind of assuming that returning an Proposal: Move inside MediaChannelParameters object* (as opposed to a shared_ptr) means that you can\u0027t be guaranteed that this object will stay around beyond this specific thread invocation. In the case where there are deletions fron the map, the same thing will happen. (at the moment there is no function that deletes - one might be added.)\n\nI\u0027ll add a caveat in the function documentation.",
+      "parentUuid": "4dc58dc9_c6d24989",
       "revId": "12e427241f9987a903edd4a2e462b535372c686c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
