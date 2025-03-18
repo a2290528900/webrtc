@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df0a303_95db8da8",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-18T23:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fcd34ea_64ec7850",
+      "revId": "12e427241f9987a903edd4a2e462b535372c686c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae854515_0ee4ae18",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I\u0027m kind of assuming that returning an Proposal: Move inside MediaChannelParameters object* (as opposed to a shared_ptr) means that you can\u0027t be guaranteed that this object will stay around beyond this specific thread invocation. In the case where there are deletions fron the map, the same thing will happen. (at the moment there is no function that deletes - one might be added.)\n\nI\u0027ll add a caveat in the function documentation.",
       "parentUuid": "4dc58dc9_c6d24989",
+      "revId": "12e427241f9987a903edd4a2e462b535372c686c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6ac346_73ed3e43",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-18T23:00:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "659a7337_87eee678",
       "revId": "12e427241f9987a903edd4a2e462b535372c686c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
