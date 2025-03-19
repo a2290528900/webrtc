@@ -140,29 +140,33 @@ void RtpReceiverDelegateAdapter::OnFirstPacketReceived(
 }
 
 + (RTCRtpMediaType)mediaTypeForNativeMediaType:
-    (cricket::MediaType)nativeMediaType {
+    (webrtc::MediaType)nativeMediaType {
   switch (nativeMediaType) {
-    case cricket::MEDIA_TYPE_AUDIO:
+    case MediaType::AUDIO:
       return RTCRtpMediaTypeAudio;
-    case cricket::MEDIA_TYPE_VIDEO:
+    case MediaType::VIDEO:
       return RTCRtpMediaTypeVideo;
-    case cricket::MEDIA_TYPE_DATA:
+    case MediaType::DATA:
       return RTCRtpMediaTypeData;
-    case cricket::MEDIA_TYPE_UNSUPPORTED:
+    case MediaType::UNSUPPORTED:
       return RTCRtpMediaTypeUnsupported;
+    case MediaType::ANY:
+      return RTCRtpMediaTypeAny;
   }
 }
 
-+ (cricket::MediaType)nativeMediaTypeForMediaType:(RTCRtpMediaType)mediaType {
++ (MediaType)nativeMediaTypeForMediaType:(RTCRtpMediaType)mediaType {
   switch (mediaType) {
     case RTCRtpMediaTypeAudio:
-      return cricket::MEDIA_TYPE_AUDIO;
+      return MediaType::AUDIO;
     case RTCRtpMediaTypeVideo:
-      return cricket::MEDIA_TYPE_VIDEO;
+      return MediaType::VIDEO;
     case RTCRtpMediaTypeData:
-      return cricket::MEDIA_TYPE_DATA;
+      return MediaType::DATA;
     case RTCRtpMediaTypeUnsupported:
-      return cricket::MEDIA_TYPE_UNSUPPORTED;
+      return MediaType::UNSUPPORTED;
+    case RTCRtpMediaTypeAny:
+      return MediaType::ANY;
   }
 }
 
@@ -176,6 +180,8 @@ void RtpReceiverDelegateAdapter::OnFirstPacketReceived(
       return @"DATA";
     case RTCRtpMediaTypeUnsupported:
       return @"UNSUPPORTED";
+    case RTCRtpMediaTypeAny:
+      return @"ANY";
   }
 }
 
