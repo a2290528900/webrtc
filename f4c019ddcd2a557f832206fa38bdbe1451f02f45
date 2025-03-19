@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ae43a4_6a646c0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-19T10:56:05Z",
+      "side": 1,
+      "message": "Don\u0027t really want to change APIs - it expands the size of the CL, there are callers in multiple places.\nBut I think I should change it eventually - it\u0027s a failure to have null here.",
+      "revId": "f4c019ddcd2a557f832206fa38bdbe1451f02f45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db824ace_39a1070f",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-03-19T08:18:09Z",
       "side": 1,
       "message": "Bike shedding one last time: Would returning a cricket::CodecVendor\u0026 reference instead of a pointer make it more obvious from a style perspective or not?",
+      "revId": "f4c019ddcd2a557f832206fa38bdbe1451f02f45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f66516_7e491377",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-19T10:56:05Z",
+      "side": 1,
+      "message": "seems to make sense to use references, but this API existed previous to this CL.\nI\u0027ll take it under advisement for a later CL.",
+      "parentUuid": "db824ace_39a1070f",
       "revId": "f4c019ddcd2a557f832206fa38bdbe1451f02f45",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
