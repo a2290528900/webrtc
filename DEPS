@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '30a29fee1f9803f4579f4da395ddfd3b6429e27a',
+  'chromium_revision': '9d79128cc77573c8eb244d221238e20b54193528',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -75,13 +75,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@803cc23a7def5b880072a33fb79b87f77e4374ea',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@b97b7554cdc2cd525607aed065315fe4c50bb7e3',
     'condition': 'checkout_ios',
   },
   'src/testing':
     'https://chromium.googlesource.com/chromium/src/testing@b484e2a530795674b0fbe6ebcbd1885b8d32d137',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@1308807cac39cd27b661e5247599ad7edaf47bdd',
+    'https://chromium.googlesource.com/chromium/src/third_party@93e18a03bdca73ea1c3ff1f64c2b714bf68dffc4',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -426,7 +426,7 @@ deps = {
       'condition': 'checkout_android',
   },
   'src/third_party/perfetto':
-    'https://android.googlesource.com/platform/external/perfetto.git@aa832d5cc108f65aae0251a89a59fe0668930e3f',
+    'https://android.googlesource.com/platform/external/perfetto.git@020d559ba65bf2d9e7477046a752fdb459c640c6',
   'src/third_party/protobuf-javascript/src':
     Var('chromium_git') + '/external/github.com/protocolbuffers/protobuf-javascript' + '@' + 'eb785a9363664a402b6336dfe96aad27fb33ffa8',
   'src/third_party/libvpx/source/libvpx':
@@ -606,7 +606,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/turbine',
-              'version': 'VDRfuS7ecfYWh2qfdysLpI-mb2ankqRuZ6fl6RSDgZYC',
+              'version': 'lnlrbUuImYl1BaRqVclTMOqA0KVYDYdym4ujLkPurbMC',
           },
       ],
       'condition': 'checkout_android',
