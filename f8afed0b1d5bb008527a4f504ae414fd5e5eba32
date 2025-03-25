@@ -33,6 +33,24 @@
       "message": "This looks strange: string/json.h should IWYU export json/reader.h and json/value.h ....\n\nBut if this works, then ok.",
       "revId": "f8afed0b1d5bb008527a4f504ae414fd5e5eba32",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4194ad30_817883cd",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-25T22:42:29Z",
+      "side": 1,
+      "message": "That file didn\u0027t include rtc_base/strings/json.h, seems that IWYU found the other one first. Not going to do another edit on this CL to fix that...",
+      "parentUuid": "fd347e64_550dd49c",
+      "revId": "f8afed0b1d5bb008527a4f504ae414fd5e5eba32",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
