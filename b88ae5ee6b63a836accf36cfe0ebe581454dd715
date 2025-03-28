@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a56b915_27d00a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-03-28T18:00:32Z",
+      "side": 1,
+      "message": "Can you give it a try on the internal bot? There seem to be no references to the static variant but I wonder why it is public in the first place.\n\nSSLStreamAdapterTestDTLSHandshakeKeyParameters/SSLStreamAdapterTestDTLSHandshake.TestGetSslCipherSuite/1\nfails for OpenSSL builds. This is caused by OpenSSL security setting and goes away when setting\n  SSL_CTX_set_security_level(ctx, 0);\nwhich is not what one should do. I\u0027ll update the test certificate to use 4096 bits...\n\nIWYU ... well, fails in this case. Still some good cleanup!",
+      "revId": "b88ae5ee6b63a836accf36cfe0ebe581454dd715",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
