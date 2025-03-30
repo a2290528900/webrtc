@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b803dbf_cf0e79dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-03-30T18:24:49Z",
+      "side": 1,
+      "message": "The internal bots are happy. Go for it.",
+      "revId": "4fd177db53a65633eb2ff3559a58b9cd3e54d2dc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
