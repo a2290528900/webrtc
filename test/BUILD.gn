@@ -1190,6 +1190,15 @@ rtc_library("audio_codec_mocks") {
   ]
 }
 
+rtc_library("test_flags") {
+  testonly = true
+  sources = [
+    "test_flags.cc",
+    "test_flags.h",
+  ]
+  deps = [ "//third_party/abseil-cpp/absl/flags:flag" ]
+}
+
 if (!build_with_chromium) {
   rtc_library("copy_to_file_audio_capturer") {
     testonly = true
@@ -1214,15 +1223,6 @@ if (!build_with_chromium) {
       ":test_support",
       "../modules/audio_device:test_audio_device_module",
     ]
-  }
-
-  rtc_library("test_flags") {
-    testonly = true
-    sources = [
-      "test_flags.cc",
-      "test_flags.h",
-    ]
-    deps = [ "//third_party/abseil-cpp/absl/flags:flag" ]
   }
 
   rtc_library("test_common") {
