@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6b09a3_34370169",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-03T08:11:20Z",
+      "side": 1,
+      "message": "strangely only IPv6Enabled was referenced from Chrome. But for symmetry, we should have both.",
+      "revId": "79a1a4e16e6e4b4f2bb68584cd016cb77f56a457",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
