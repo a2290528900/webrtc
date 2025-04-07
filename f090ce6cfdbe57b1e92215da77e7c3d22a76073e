@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7c18af_47d0204f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-07T11:32:00Z",
+      "side": 1,
+      "message": "Happy with the CL, just continuing the discussion.",
+      "revId": "f090ce6cfdbe57b1e92215da77e7c3d22a76073e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
