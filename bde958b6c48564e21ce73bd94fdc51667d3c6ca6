@@ -33,6 +33,23 @@
       "message": "Tommi likes threads ;-)",
       "revId": "bde958b6c48564e21ce73bd94fdc51667d3c6ca6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a5d64ba_a6f6cb83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-04-07T09:56:12Z",
+      "side": 1,
+      "message": "btw, since the implementation needs to have a const bool, we should change the method to not be virtual",
+      "revId": "bde958b6c48564e21ce73bd94fdc51667d3c6ca6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
