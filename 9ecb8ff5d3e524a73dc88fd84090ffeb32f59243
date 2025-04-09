@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db789ce_c0be83d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-09T21:55:16Z",
+      "side": 1,
+      "message": "regression test fails on main and passes here. Turning this into a set turned out to be too much effort.\n\nNot sure if this is just bandaid and we should solve the real problem but ... crashing is not good ;-)",
+      "revId": "9ecb8ff5d3e524a73dc88fd84090ffeb32f59243",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
