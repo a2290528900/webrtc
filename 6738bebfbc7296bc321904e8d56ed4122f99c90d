@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1880e7e4_c5dbb422",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-10T05:49:35Z",
+      "side": 1,
+      "message": "i don\u0027t care really...the test still only takes a few seconds to complete...",
+      "parentUuid": "506ccbe2_b887747c",
+      "revId": "6738bebfbc7296bc321904e8d56ed4122f99c90d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0bed16c_b7f3d510",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-04-09T14:23:20Z",
       "side": 1,
       "message": "this is randomized loss, right? That will test many combinations over time, but will also make the test appear flaky.",
+      "revId": "6738bebfbc7296bc321904e8d56ed4122f99c90d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12384b47_ea180001",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-10T05:49:35Z",
+      "side": 1,
+      "message": "yes, semi random.\nwith dtls-in-stun it has been super stable (at 50% packet loss)\nso far...NOT flaky!\nI think this is fixable...",
+      "parentUuid": "e0bed16c_b7f3d510",
       "revId": "6738bebfbc7296bc321904e8d56ed4122f99c90d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f47ca7_0e5a063f",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-10T05:49:35Z",
+      "side": 1,
+      "message": "solve in context of webrtc:404763475\nnot in this patch...",
+      "parentUuid": "b8a08dee_de4cb2f2",
+      "revId": "6738bebfbc7296bc321904e8d56ed4122f99c90d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d9f62ff_524d04d7",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-04-09T14:23:20Z",
       "side": 1,
       "message": "same comment",
+      "revId": "6738bebfbc7296bc321904e8d56ed4122f99c90d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e168c6_a98974a1",
+        "filename": "p2p/dtls/dtls_ice_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-04-10T05:49:35Z",
+      "side": 1,
+      "message": "same answer 😊",
+      "parentUuid": "6d9f62ff_524d04d7",
       "revId": "6738bebfbc7296bc321904e8d56ed4122f99c90d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
