@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2afe31c_449fa32e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-10T08:12:52Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "637d987d018a0e41c4c09db060c35925eb129cef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e9f1fb9_7bdfe55c",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-10T08:12:52Z",
+      "side": 1,
+      "message": "Why 800?",
+      "revId": "637d987d018a0e41c4c09db060c35925eb129cef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2edc985b_1131574f",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-10T08:12:52Z",
+      "side": 1,
+      "message": "```suggestion\n      RTC_LOG(LS_WARNING) \u003c\u003c \"Call to SSL_set_mtu failed.\";\n```",
+      "revId": "637d987d018a0e41c4c09db060c35925eb129cef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
