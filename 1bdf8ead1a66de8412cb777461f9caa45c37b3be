@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b249f5bb_872d8663",
+        "filename": "rtc_base/fake_ssl_identity.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-04-11T07:14:22Z",
+      "side": 1,
+      "message": "nit: rtc:: namespace is going away 😊",
+      "range": {
+        "startLine": 43,
+        "startChar": 21,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "1bdf8ead1a66de8412cb777461f9caa45c37b3be",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
