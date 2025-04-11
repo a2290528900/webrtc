@@ -16,6 +16,57 @@
       "message": "regression test fails on main and passes here. Turning this into a set turned out to be too much effort.\n\nNot sure if this is just bandaid and we should solve the real problem but ... crashing is not good ;-)",
       "revId": "9ecb8ff5d3e524a73dc88fd84090ffeb32f59243",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "197625ed_726da7e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-11T05:28:05Z",
+      "side": 1,
+      "message": "If the comments match the code, I don\u0027t understand either.",
+      "revId": "9ecb8ff5d3e524a73dc88fd84090ffeb32f59243",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24bda9a2_1574284e",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3428,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-11T05:28:05Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment. You added simulcast above, won\u0027t the negotiation support simulcast?",
+      "revId": "9ecb8ff5d3e524a73dc88fd84090ffeb32f59243",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c018a4b_6d846225",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3430,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-11T05:28:05Z",
+      "side": 1,
+      "message": "The bug refers to multiple changes in parameters. Are you sure this is exercising the bug?",
+      "revId": "9ecb8ff5d3e524a73dc88fd84090ffeb32f59243",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
