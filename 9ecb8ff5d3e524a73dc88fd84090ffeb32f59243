@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00f4a571_29ab026b",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3428,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-11T16:38:39Z",
+      "side": 1,
+      "message": "The problem is adding simulcast but then the other side does not negotiate simulcast (which requires \"tweaks\"). This means the negotiation is rejected and all but one layer gets disabled. They get inserted into disabled_rids_.\nNegotiate again, fail again. They got added twice.\nCall getParameters + setParameters and things blow up.\n\nhttps://jsfiddle.net/fippo/chyqfu5d/1/ is the JS variant.",
+      "parentUuid": "24bda9a2_1574284e",
+      "revId": "9ecb8ff5d3e524a73dc88fd84090ffeb32f59243",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c018a4b_6d846225",
         "filename": "pc/peer_connection_encodings_integrationtest.cc",
         "patchSetId": 3
@@ -65,6 +83,24 @@
       "writtenOn": "2025-04-11T05:28:05Z",
       "side": 1,
       "message": "The bug refers to multiple changes in parameters. Are you sure this is exercising the bug?",
+      "revId": "9ecb8ff5d3e524a73dc88fd84090ffeb32f59243",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c0b5f5_da01732f",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3430,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-11T16:38:39Z",
+      "side": 1,
+      "message": "Yes, crashes with just the test cherry-picked to master.",
+      "parentUuid": "0c018a4b_6d846225",
       "revId": "9ecb8ff5d3e524a73dc88fd84090ffeb32f59243",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
