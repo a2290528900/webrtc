@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d1ed65_58235675",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3428,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-14T09:31:56Z",
+      "side": 1,
+      "message": "```suggestion\n  // Negotiate - receiver will reject simulcast, so the 2nd layer will be disabled\n```",
+      "revId": "1b2893c77544f2f9e0f744df4bd8dd777993fb00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

@@ -70,6 +70,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa59371_6a2a8e34",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3428,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-14T09:31:56Z",
+      "side": 1,
+      "message": "Thanks - the critical information was that the receiver is not enabled for simulcast. I\u0027ll make a suggested change to the comment.",
+      "parentUuid": "00f4a571_29ab026b",
+      "revId": "9ecb8ff5d3e524a73dc88fd84090ffeb32f59243",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c018a4b_6d846225",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Yes, crashes with just the test cherry-picked to master.",
       "parentUuid": "0c018a4b_6d846225",
+      "revId": "9ecb8ff5d3e524a73dc88fd84090ffeb32f59243",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e96ec8_bbf259de",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3430,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-14T09:31:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "68c0b5f5_da01732f",
       "revId": "9ecb8ff5d3e524a73dc88fd84090ffeb32f59243",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
