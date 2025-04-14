@@ -16,6 +16,60 @@
       "message": "```suggestion\n  // Negotiate - receiver will reject simulcast, so the 2nd layer will be disabled\n```",
       "revId": "1b2893c77544f2f9e0f744df4bd8dd777993fb00",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2974899_276d8616",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3428,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-14T17:47:23Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "11d1ed65_58235675",
+      "fixSuggestions": [
+        {
+          "fixId": "46a4829c_d8b3458e",
+          "description": "User suggestion",
+          "replacements": [
+            {
+              "path": "pc/peer_connection_encodings_integrationtest.cc",
+              "range": {
+                "startLine": 3428,
+                "startChar": 0,
+                "endLine": 3428,
+                "endChar": 33
+              },
+              "replacement": "  // Negotiate - receiver will reject simulcast, so the 2nd layer will be disabled"
+            }
+          ]
+        }
+      ],
+      "revId": "1b2893c77544f2f9e0f744df4bd8dd777993fb00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4917e139_9dd83037",
+        "filename": "pc/peer_connection_encodings_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3428,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-14T17:47:23Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "11d1ed65_58235675",
+      "revId": "1b2893c77544f2f9e0f744df4bd8dd777993fb00",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

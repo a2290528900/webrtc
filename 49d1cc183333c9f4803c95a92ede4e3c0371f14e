@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afca35d3_7bd631ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-14T17:47:23Z",
+      "side": 1,
+      "message": "I wonder if the edits one does in the web interface are going to git cl format...",
+      "revId": "49d1cc183333c9f4803c95a92ede4e3c0371f14e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
