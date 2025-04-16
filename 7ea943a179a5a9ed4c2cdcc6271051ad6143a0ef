@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f701857f_5093d8a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-04-16T18:46:46Z",
+      "side": 1,
+      "message": "needs a forward fix in Chromoting: https://chromium-review.googlesource.com/c/chromium/src/+/6462701\n\nI wonder if the bot would have caught it or blocked the roll...",
+      "revId": "7ea943a179a5a9ed4c2cdcc6271051ad6143a0ef",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
