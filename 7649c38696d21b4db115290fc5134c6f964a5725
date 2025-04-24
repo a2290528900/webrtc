@@ -80,6 +80,30 @@
       },
       "revId": "7649c38696d21b4db115290fc5134c6f964a5725",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0092dda7_a94e7d1b",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-24T20:33:13Z",
+      "side": 1,
+      "message": "I\u0027m available on weekdays anytime after 10 AM (PST, LA time).\n\nI assumed this CL wouldn\u0027t be too controversial, as it just avoids memcmp when it\u0027s safe to do so.",
+      "parentUuid": "0ac195fe_37dcc7b5",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 34
+      },
+      "revId": "7649c38696d21b4db115290fc5134c6f964a5725",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
