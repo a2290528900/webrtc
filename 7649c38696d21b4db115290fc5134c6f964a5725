@@ -16,6 +16,23 @@
       "message": "this is new one from the old one. https://webrtc-review.googlesource.com/c/src/+/387961",
       "revId": "7649c38696d21b4db115290fc5134c6f964a5725",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86af8bb0_346bc23c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-04-24T08:08:04Z",
+      "side": 1,
+      "message": "You are using the \"HDR issue\" in Chrome as reference bug and that does not feel like best reference since this changed has a wider scope. See also https://issues.chromium.org/issues/40259177",
+      "revId": "7649c38696d21b4db115290fc5134c6f964a5725",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
