@@ -56,6 +56,30 @@
       },
       "revId": "7649c38696d21b4db115290fc5134c6f964a5725",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ac195fe_37dcc7b5",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-04-24T17:45:59Z",
+      "side": 1,
+      "message": "Unless our understanding of what is enabled is wrong, and it *is* enabled, and it\u0027s just a larger change than we want to make at the moment to consume dirty regions. Henrik\u0027s comments on the other CL indicated that perhaps the metric we have is wrong? Can you help clarify?\n\nAlso, if you feel a quick video chat would be more helpful since we\u0027ve been going back and forth on a lot of issues, let me know some (morning PDT) times that work for you and I can try to coordinate a call with Ilya/Henrik.",
+      "parentUuid": "5faa33ec_63ef4042",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 34
+      },
+      "revId": "7649c38696d21b4db115290fc5134c6f964a5725",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
