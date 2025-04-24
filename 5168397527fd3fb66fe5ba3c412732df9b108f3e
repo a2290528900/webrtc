@@ -67,6 +67,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7691204_c8a7dee5",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-04-24T22:05:25Z",
+      "side": 1,
+      "message": "NIT: Remove empty line",
+      "revId": "5168397527fd3fb66fe5ba3c412732df9b108f3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c987c990_ac57c3a3",
         "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
         "patchSetId": 2
@@ -149,6 +166,30 @@
       "side": 1,
       "message": "Per the above comment, this block is *mainly* responsible for doing the copy of the frame. *while* copying the frame, it does a quick check to see if the frame has changed to try to avoid the full memcpy. I believe because of stride/row conversions we can\u0027t just do a full memcpy of everything, but rather have to go line-by-line.",
       "parentUuid": "25415e04_0f920dc7",
+      "range": {
+        "startLine": 534,
+        "startChar": 2,
+        "endLine": 534,
+        "endChar": 40
+      },
+      "revId": "5168397527fd3fb66fe5ba3c412732df9b108f3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4fe51fb_acbed690",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-04-24T22:05:25Z",
+      "side": 1,
+      "message": "sorry: To try to avoid the full memcmp*",
+      "parentUuid": "b11caa97_c62abb30",
       "range": {
         "startLine": 534,
         "startChar": 2,
