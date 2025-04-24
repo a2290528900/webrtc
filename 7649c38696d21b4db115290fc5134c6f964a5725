@@ -104,6 +104,30 @@
       },
       "revId": "7649c38696d21b4db115290fc5134c6f964a5725",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "badb8973_9fa01b0c",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2025-04-24T20:56:47Z",
+      "side": 1,
+      "message": "*this* CL I don\u0027t think is controversial; but the issue with the naming is simply highlighting some confusion we have with the updated API promises/guarantees.\n\nFWIW Ilya and Henrik are based in CET; not sure if after 10 is too late for them.",
+      "parentUuid": "0092dda7_a94e7d1b",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 34
+      },
+      "revId": "7649c38696d21b4db115290fc5134c6f964a5725",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
