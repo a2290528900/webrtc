@@ -128,6 +128,30 @@
       },
       "revId": "7649c38696d21b4db115290fc5134c6f964a5725",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e5f0ac_5f0aaec3",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-24T22:52:40Z",
+      "side": 1,
+      "message": "I can make it o 9AM if it is better for CET.",
+      "parentUuid": "badb8973_9fa01b0c",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 34
+      },
+      "revId": "7649c38696d21b4db115290fc5134c6f964a5725",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

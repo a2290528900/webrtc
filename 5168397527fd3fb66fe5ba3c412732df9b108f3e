@@ -65,6 +65,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "267efa51_694043a2",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-24T22:52:40Z",
+      "side": 1,
+      "message": "I don’t think a feature flag is necessary here, since the functionality has already been verified and supported by the Windows OS team.\n\nIn the worst case where it doesn\u0027t work, the impact would be limited to the 0Hz scenario, which could lead to performance degradation due to unnecessary redraws.",
+      "parentUuid": "65c5399d_8d27459e",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 56
+      },
+      "revId": "5168397527fd3fb66fe5ba3c412732df9b108f3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7691204_c8a7dee5",
@@ -78,6 +102,24 @@
       "writtenOn": "2025-04-24T22:05:25Z",
       "side": 1,
       "message": "NIT: Remove empty line",
+      "revId": "5168397527fd3fb66fe5ba3c412732df9b108f3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96f5b67_33d560eb",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-24T22:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7691204_c8a7dee5",
       "revId": "5168397527fd3fb66fe5ba3c412732df9b108f3e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -119,6 +161,30 @@
       "side": 1,
       "message": "I strongly disagree. IMO, we are making a firm statement that if WGC skips static frames, then we know that this frame content has changed. It\u0027s a translation that is IMO much more readable than adding the additional argument to the if block (which is also more error prone as there are multiple spots this bool is checked).",
       "parentUuid": "c987c990_ac57c3a3",
+      "range": {
+        "startLine": 511,
+        "startChar": 1,
+        "endLine": 511,
+        "endChar": 61
+      },
+      "revId": "5168397527fd3fb66fe5ba3c412732df9b108f3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b141b55f_57b4dc59",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-24T22:52:40Z",
+      "side": 1,
+      "message": "Yes, I agree with Alex on this — the current code is more readable and provides clearer initial values.",
+      "parentUuid": "1c4f18db_591ef164",
       "range": {
         "startLine": 511,
         "startChar": 1,
@@ -200,6 +266,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4595fc_3c2cee50",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-24T22:52:40Z",
+      "side": 1,
+      "message": "thanks Alex for explanation.",
+      "parentUuid": "e4fe51fb_acbed690",
+      "range": {
+        "startLine": 534,
+        "startChar": 2,
+        "endLine": 534,
+        "endChar": 40
+      },
+      "revId": "5168397527fd3fb66fe5ba3c412732df9b108f3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd4e26da_35063f05",
@@ -237,6 +327,30 @@
       "side": 1,
       "message": "I think you\u0027re essentially asking for proof that the code is written properly; not somethng that\u0027s dependent on configurations/the OS, that\u0027s not something IMO that\u0027d be worth a histogram. Perhaps a CHECK; but I don\u0027t think we really CHECK based on things that were set/done in the same function....",
       "parentUuid": "fd4e26da_35063f05",
+      "range": {
+        "startLine": 536,
+        "startChar": 4,
+        "endLine": 536,
+        "endChar": 50
+      },
+      "revId": "5168397527fd3fb66fe5ba3c412732df9b108f3e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eac565f_85179ce6",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 18789
+      },
+      "writtenOn": "2025-04-24T22:52:40Z",
+      "side": 1,
+      "message": "In general, this file logs only failures and the last successful event. Adding telemetry for behavior detection doesn’t align with its current logging approach.\n\nHowever, if you believe it\u0027s necessary, please file a bug for this file, and I’ll consider incorporating more behavior-oriented telemetry.",
+      "parentUuid": "ac63227a_bb53b806",
       "range": {
         "startLine": 536,
         "startChar": 4,
