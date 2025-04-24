@@ -33,6 +33,29 @@
       "message": "You are using the \"HDR issue\" in Chrome as reference bug and that does not feel like best reference since this changed has a wider scope. See also https://issues.chromium.org/issues/40259177",
       "revId": "7649c38696d21b4db115290fc5134c6f964a5725",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5faa33ec_63ef4042",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-04-24T10:14:40Z",
+      "side": 1,
+      "message": "Since DirtyRegions aren\u0027t supported yet, please rename it to `DoesWgcSkipStaticFrames` or `DoesWGCCaptureOnlyUpdatedFrames`.",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 34
+      },
+      "revId": "7649c38696d21b4db115290fc5134c6f964a5725",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
