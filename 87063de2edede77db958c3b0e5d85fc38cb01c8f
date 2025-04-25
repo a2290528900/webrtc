@@ -33,6 +33,23 @@
       "message": "adding Magnus for windows_version.*.",
       "revId": "87063de2edede77db958c3b0e5d85fc38cb01c8f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ced24f_a1dd135e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2025-04-25T08:30:25Z",
+      "side": 1,
+      "message": "Sunggook, you can remove Magnus Flodman as reviewer.",
+      "revId": "87063de2edede77db958c3b0e5d85fc38cb01c8f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
