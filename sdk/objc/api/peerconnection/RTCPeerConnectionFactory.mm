@@ -127,7 +127,7 @@
 }
 
 - (instancetype)initWithNativeDependencies:
-    (webrtc::PeerConnectionFactoryDependencies)dependencies {
+    (webrtc::PeerConnectionFactoryDependencies &)dependencies {
   self = [super init];
   if (self) {
     _networkThread = webrtc::Thread::CreateWithSocketServer();
@@ -167,8 +167,8 @@
 }
 
 - (instancetype)initWithNoMedia {
-  return [self
-      initWithNativeDependencies:webrtc::PeerConnectionFactoryDependencies()];
+  webrtc::PeerConnectionFactoryDependencies default_deps;
+  return [self initWithNativeDependencies:default_deps];
 }
 
 - (instancetype)
@@ -236,7 +236,7 @@
 }
 
 - (instancetype)initWithMediaAndDependencies:
-    (webrtc::PeerConnectionFactoryDependencies)dependencies {
+    (webrtc::PeerConnectionFactoryDependencies &)dependencies {
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
   // audio_processing_builder should be used instead in new code.
