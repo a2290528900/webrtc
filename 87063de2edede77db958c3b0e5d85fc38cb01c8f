@@ -67,6 +67,23 @@
       "message": "Adding Harald for windows_version.* files.",
       "revId": "87063de2edede77db958c3b0e5d85fc38cb01c8f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ae8eb4_812e993b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-04-28T09:40:33Z",
+      "side": 1,
+      "message": "Trusting other reviewers.",
+      "revId": "87063de2edede77db958c3b0e5d85fc38cb01c8f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
