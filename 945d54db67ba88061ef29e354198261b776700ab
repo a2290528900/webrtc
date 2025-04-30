@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8dfcbf1_386e041d",
+        "filename": "api/enable_media_with_defaults.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-04-30T17:24:04Z",
+      "side": 0,
+      "message": "This is actually become a bug since Environment was added to the PeerConnectionFactoryDependencies:\nWhen custom TaskQueueFactory is provided through environment, then this line would override it with a default one.\n\n(luckily custom task queue factory is not used that often)",
+      "revId": "945d54db67ba88061ef29e354198261b776700ab",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
