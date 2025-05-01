@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': '45bb02a7df727e9aed4e8208d9e3d41c083eb216',
+  'chromium_revision': '8aabf5c7bafc3fecca545a111325545b77259f8f',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -88,9 +88,9 @@ deps = {
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@ed4dfb506ae0078335299f9bbec1b0b55aec6cb1',
+    'https://chromium.googlesource.com/chromium/src/testing@3a0e48d4f0ff46224cbba8c624e2428f089962ab',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@75c636c54ea00117712af2b401cb09fbc71fad6c',
+    'https://chromium.googlesource.com/chromium/src/third_party@7b7d16fe072a6c395e6497cd7c3174b0f64e8d54',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -323,7 +323,7 @@ deps = {
   'src/third_party/clang-format/script':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/clang/tools/clang-format.git@37f6e68a107df43b7d7e044fd36a13cbae3413f2',
   'src/third_party/compiler-rt/src':
-    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@cf8cac9f64ff4ac6fd2041a699dd86f717c63586',
+    'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt.git@6558e6a3eacafd269527cf2595e0e722f117c1e6',
   'src/third_party/libc++/src':
     'https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx.git@62724eb55f2ad7389088265952b1bb62cb89c73b',
   'src/third_party/libc++abi/src':
@@ -484,7 +484,7 @@ deps = {
   'src/third_party/breakpad/breakpad':
     'https://chromium.googlesource.com/breakpad/breakpad.git@232a723f5096ab02d53d87931efa485fa77d3b03',
   'src/third_party/catapult':
-    'https://chromium.googlesource.com/catapult.git@0f4bac59a38c6aa5ad9874778f822d76ea737d35',
+    'https://chromium.googlesource.com/catapult.git@9a98a1d7440905e6808ef7fa0c51753b5a93f40d',
   'src/third_party/ced/src': {
     'url': 'https://chromium.googlesource.com/external/github.com/google/compact_enc_det.git@ba412eaaacd3186085babcd901679a48863c7dd5',
   },
@@ -497,13 +497,13 @@ deps = {
   'src/third_party/crc32c/src':
     'https://chromium.googlesource.com/external/github.com/google/crc32c.git@d3d60ac6e0f16780bcfcc825385e1d338801a558',
   'src/third_party/depot_tools':
-    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@e6596746dc95fe658b3a5f0924c10e322c7d8e22',
+    'https://chromium.googlesource.com/chromium/tools/depot_tools.git@d5d4b956e23cdb46b253bad18994a6f709062ce4',
   'src/third_party/ffmpeg':
     'https://chromium.googlesource.com/chromium/third_party/ffmpeg.git@01f23648c6b84de6c0f717fa4e1816f53b9ee72e',
   'src/third_party/flatbuffers/src':
     'https://chromium.googlesource.com/external/github.com/google/flatbuffers.git@8db59321d9f02cdffa30126654059c7d02f70c32',
   'src/third_party/grpc/src': {
-    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@1991e6da4d0f0b1b5de038e0948b2636c0bcd525',
+    'url': 'https://chromium.googlesource.com/external/github.com/grpc/grpc.git@97038931affa5ef316f15c11609b58f253785e88',
   },
   # Used for embedded builds. CrOS & Linux use the system version.
   'src/third_party/fontconfig/src': {
@@ -656,7 +656,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@48fe65c657a260da105a98ecd99fa26f10ae641f',
+    'https://chromium.googlesource.com/chromium/src/tools@caa0cb5a7419dfa31faa13e070dc6c8c0b29b011',
 
   'src/third_party/espresso': {
       'packages': [
