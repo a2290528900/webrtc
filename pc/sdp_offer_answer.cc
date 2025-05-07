@@ -2475,8 +2475,9 @@ void SdpOfferAnswerHandler::DoSetLocalDescription(
 
   if (!disable_sdp_munging_checks_) {
     bool reject_error = false;
-    if (HasUfragSdpMunging(desc.get(), last_created_desc)) {
-      has_sdp_munged_ufrag_ = true;
+    sdp_munged_type_to_restrict_ =
+        GetSdpMungingTypeToRestrict(desc.get(), last_created_desc);
+    if (sdp_munged_type_to_restrict_ != SdpMungingType::kNoModification) {
       if (pc_->trials().IsEnabled("WebRTC-NoSdpMangleUfrag")) {
         RTC_LOG(LS_ERROR) << "Rejecting SDP because of ufrag modification";
         reject_error = true;
@@ -5325,7 +5326,7 @@ bool SdpOfferAnswerHandler::ReadyToUseRemoteCandidate(
     return false;
   }
 
-  if (has_sdp_munged_ufrag_) {
+  if (sdp_munged_type_to_restrict_ != SdpMungingType::kNoModification) {
     // The format is
     // restricted_addresses:<host-with-wildcard>:<port>|<other-host>:<other-port>
     // The host can contain wildcards that match anything that comes after it.
@@ -5344,6 +5345,12 @@ bool SdpOfferAnswerHandler::ReadyToUseRemoteCandidate(
         RTC_LOG(LS_ERROR) << "ReadyToUseRemoteCandidate: Candidate not valid "
                              "because of SDP munging.";
         *valid = false;
+        RTC_HISTOGRAM_ENUMERATION(
+            "WebRTC.PeerConnection.SdpMunging.RestrictedCandidates.Type",
+            sdp_munged_type_to_restrict_, SdpMungingType::kMaxValue);
+        RTC_HISTOGRAM_ENUMERATION_SPARSE(
+            "WebRTC.PeerConnection.SdpMunging.RestrictedCandidates.Port",
+            candidate->candidate().address().port(), 65536);
         return false;
       }
     }

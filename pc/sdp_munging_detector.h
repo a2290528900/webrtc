@@ -21,8 +21,9 @@ SdpMungingType DetermineSdpMungingType(
     const SessionDescriptionInterface* last_created_desc);
 
 // Determines if the ICE ufrag or pwd of the SDP were modified.
-bool HasUfragSdpMunging(const SessionDescriptionInterface* sdesc,
-                        const SessionDescriptionInterface* last_created_desc);
+SdpMungingType GetSdpMungingTypeToRestrict(
+    const SessionDescriptionInterface* sdesc,
+    const SessionDescriptionInterface* last_created_desc);
 
 }  // namespace webrtc
 

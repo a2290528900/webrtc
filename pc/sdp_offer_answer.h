@@ -691,8 +691,10 @@ class SdpOfferAnswerHandler : public SdpStateProvider {
   bool disable_sdp_munging_checks_ = false;
   CodecLookupHelper* codec_lookup_helper_ = nullptr;
 
-  // Whether the username fragment or the password of the SDP was munged.
-  bool has_sdp_munged_ufrag_ = false;
+  // The type of the munged SDP that might result in the candidates being
+  // restricted. When this is set to kNoModification, no restrictions are
+  // required.
+  SdpMungingType sdp_munged_type_to_restrict_ = SdpMungingType::kNoModification;
 
   WeakPtrFactory<SdpOfferAnswerHandler> weak_ptr_factory_
       RTC_GUARDED_BY(signaling_thread());
