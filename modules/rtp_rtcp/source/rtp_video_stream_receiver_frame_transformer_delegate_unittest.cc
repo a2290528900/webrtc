@@ -208,8 +208,8 @@ TEST(RtpVideoStreamReceiverFrameTransformerDelegateTest,
         EXPECT_EQ(metadata.GetWidth(), 1280u);
         EXPECT_EQ(metadata.GetHeight(), 720u);
         EXPECT_EQ(metadata.GetFrameId(), 10);
-        EXPECT_EQ(metadata.GetTemporalIndex(), 3);
-        EXPECT_EQ(metadata.GetSpatialIndex(), 2);
+        EXPECT_EQ(metadata.GetTemporalIndex(), 3u);
+        EXPECT_EQ(metadata.GetSpatialIndex(), 2u);
         EXPECT_THAT(metadata.GetFrameDependencies(), ElementsAre(5));
         EXPECT_THAT(metadata.GetDecodeTargetIndications(),
                     ElementsAre(DecodeTargetIndication::kSwitch));
