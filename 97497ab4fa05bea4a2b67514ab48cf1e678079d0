@@ -16,6 +16,46 @@
       "message": "Please?",
       "revId": "97497ab4fa05bea4a2b67514ab48cf1e678079d0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b67c31b_e744cf6f",
+        "filename": "api/transport/test/feedback_generator_interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-05-07T07:04:09Z",
+      "side": 1,
+      "message": "Remove?",
+      "revId": "97497ab4fa05bea4a2b67514ab48cf1e678079d0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06f507f8_4f17e7da",
+        "filename": "test/network/feedback_generator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-05-07T07:04:09Z",
+      "side": 1,
+      "message": "Not sure this is necessary, since this is not a single-argument constructor?\nhttps://google.github.io/styleguide/cppguide.html#Implicit_Conversions",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 10
+      },
+      "revId": "97497ab4fa05bea4a2b67514ab48cf1e678079d0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
