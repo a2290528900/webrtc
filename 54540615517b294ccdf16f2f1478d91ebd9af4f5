@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df36e793_ca96ce95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-09T16:56:50Z",
+      "side": 1,
+      "message": "I think we need to document what codecs we can assume to be present in unit tests because cross-platform and downstream projects is a message.\n\nAudio is generally easy, Opus, G722 and PCMU/PCMA are on unconditionally (well, not when built with Mozilla but that does not build the unit tests iirc) but we can not munge PTs for Gxxx sadly.\n\nFor video we have VP8. H264 is software only so H264 is not available (see  \n rtc_use_h264). VP9 is *less* available on Android. AV1 seems to be unconditionally available but is not which caused the revert.\n \nThis can be a test? ;-)",
+      "revId": "54540615517b294ccdf16f2f1478d91ebd9af4f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63da7ff2_2d8a192f",
+        "filename": "pc/peer_connection_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4852,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-05-09T16:56:50Z",
+      "side": 1,
+      "message": "Note the GE here and below -- more robust cross-platform I hope.",
+      "revId": "54540615517b294ccdf16f2f1478d91ebd9af4f5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
