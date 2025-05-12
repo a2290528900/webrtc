@@ -15,6 +15,8 @@
 #include <memory>
 #include <utility>
 
+#include "api/environment/environment.h"
+#include "api/environment/environment_factory.h"
 #include "api/scoped_refptr.h"
 #include "rtc_base/logging.h"
 #include "rtc_base/ref_count.h"
@@ -100,32 +102,41 @@ CreateJavaInputAndAAudioOutputAudioDeviceModule(JNIEnv* env,
 }
 #endif
 
-webrtc::scoped_refptr<AudioDeviceModule> CreateJavaAudioDeviceModule(
-    JNIEnv* env,
+scoped_refptr<AudioDeviceModule> CreateJavaAudioDeviceModule(
+    JNIEnv* jni_env,
+    const Environment& webrtc_env,
     jobject application_context) {
   RTC_DLOG(LS_INFO) << __FUNCTION__;
   // Get default audio input/output parameters.
-  const jni_zero::JavaParamRef<jobject> j_context(env, application_context);
+  const jni_zero::JavaParamRef<jobject> j_context(jni_env, application_context);
   const jni_zero::ScopedJavaLocalRef<jobject> j_audio_manager =
-      jni::GetAudioManager(env, j_context);
+      jni::GetAudioManager(jni_env, j_context);
   AudioParameters input_parameters;
   AudioParameters output_parameters;
-  GetDefaultAudioParameters(env, application_context, &input_parameters,
+  GetDefaultAudioParameters(jni_env, application_context, &input_parameters,
                             &output_parameters);
   // Create ADM from AudioRecord and AudioTrack.
   auto audio_input = std::make_unique<jni::AudioRecordJni>(
-      env, input_parameters, jni::kHighLatencyModeDelayEstimateInMilliseconds,
-      jni::AudioRecordJni::CreateJavaWebRtcAudioRecord(env, j_context,
+      jni_env, input_parameters,
+      jni::kHighLatencyModeDelayEstimateInMilliseconds,
+      jni::AudioRecordJni::CreateJavaWebRtcAudioRecord(jni_env, j_context,
                                                        j_audio_manager));
   auto audio_output = std::make_unique<jni::AudioTrackJni>(
-      env, output_parameters,
-      jni::AudioTrackJni::CreateJavaWebRtcAudioTrack(env, j_context,
+      jni_env, webrtc_env, output_parameters,
+      jni::AudioTrackJni::CreateJavaWebRtcAudioTrack(jni_env, j_context,
                                                      j_audio_manager));
   return CreateAudioDeviceModuleFromInputAndOutput(
       AudioDeviceModule::kAndroidJavaAudio, false /* use_stereo_input */,
       false /* use_stereo_output */,
       jni::kHighLatencyModeDelayEstimateInMilliseconds, std::move(audio_input),
       std::move(audio_output));
+}
+
+scoped_refptr<AudioDeviceModule> CreateJavaAudioDeviceModule(
+    JNIEnv* env,
+    jobject application_context) {
+  return CreateJavaAudioDeviceModule(env, CreateEnvironment(),
+                                     application_context);
 }
 
 webrtc::scoped_refptr<AudioDeviceModule> CreateOpenSLESAudioDeviceModule(
@@ -181,6 +192,7 @@ CreateJavaInputAndOpenSLESOutputAudioDeviceModule(JNIEnv* env,
 }
 
 webrtc::scoped_refptr<AudioDeviceModule> CreateAndroidAudioDeviceModule(
+    const Environment& webrtc_env,
     AudioDeviceModule::AudioLayer audio_layer) {
   auto env = AttachCurrentThreadIfNeeded();
   auto j_context = webrtc::GetAppContext(env);
@@ -209,7 +221,7 @@ webrtc::scoped_refptr<AudioDeviceModule> CreateAndroidAudioDeviceModule(
   switch (audio_layer) {
     case AudioDeviceModule::kAndroidJavaAudio:
       // Java audio for both input and output audio.
-      return CreateJavaAudioDeviceModule(env, j_context.obj());
+      return CreateJavaAudioDeviceModule(env, webrtc_env, j_context.obj());
     case AudioDeviceModule::kAndroidOpenSLESAudio:
       // OpenSL ES based audio for both input and output audio.
       return CreateOpenSLESAudioDeviceModule(env, j_context.obj());

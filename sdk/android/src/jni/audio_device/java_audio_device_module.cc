@@ -10,6 +10,7 @@
 
 #include <memory>
 
+#include "api/environment/environment.h"
 #include "sdk/android/generated_java_audio_jni/JavaAudioDeviceModule_jni.h"
 #include "sdk/android/src/jni/audio_device/audio_record_jni.h"
 #include "sdk/android/src/jni/audio_device/audio_track_jni.h"
@@ -25,6 +26,7 @@ static jlong JNI_JavaAudioDeviceModule_CreateAudioDeviceModule(
     const jni_zero::JavaParamRef<jobject>& j_audio_manager,
     const jni_zero::JavaParamRef<jobject>& j_webrtc_audio_record,
     const jni_zero::JavaParamRef<jobject>& j_webrtc_audio_track,
+    jlong webrtcEnvRef,
     int input_sample_rate,
     int output_sample_rate,
     jboolean j_use_stereo_input,
@@ -35,17 +37,18 @@ static jlong JNI_JavaAudioDeviceModule_CreateAudioDeviceModule(
                      output_sample_rate, j_use_stereo_input,
                      j_use_stereo_output, &input_parameters,
                      &output_parameters);
+  const Environment& webrtc_env = *reinterpret_cast<Environment*>(webrtcEnvRef);
   auto audio_input = std::make_unique<AudioRecordJni>(
       env, input_parameters, kHighLatencyModeDelayEstimateInMilliseconds,
       j_webrtc_audio_record);
-  auto audio_output = std::make_unique<AudioTrackJni>(env, output_parameters,
-                                                      j_webrtc_audio_track);
-  return jlongFromPointer(CreateAudioDeviceModuleFromInputAndOutput(
-                              AudioDeviceModule::kAndroidJavaAudio,
-                              j_use_stereo_input, j_use_stereo_output,
-                              kHighLatencyModeDelayEstimateInMilliseconds,
-                              std::move(audio_input), std::move(audio_output))
-                              .release());
+  auto audio_output = std::make_unique<AudioTrackJni>(
+      env, webrtc_env, output_parameters, j_webrtc_audio_track);
+  return NativeToJavaPointer(
+      CreateAudioDeviceModuleFromInputAndOutput(
+          AudioDeviceModule::kAndroidJavaAudio, j_use_stereo_input,
+          j_use_stereo_output, kHighLatencyModeDelayEstimateInMilliseconds,
+          std::move(audio_input), std::move(audio_output))
+          .release());
 }
 
 }  // namespace jni

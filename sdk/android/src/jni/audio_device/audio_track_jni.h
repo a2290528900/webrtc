@@ -17,6 +17,7 @@
 #include <optional>
 
 #include "api/audio/audio_device_defines.h"
+#include "api/environment/environment.h"
 #include "api/sequence_checker.h"
 #include "modules/audio_device/audio_device_buffer.h"
 #include "sdk/android/src/jni/audio_device/audio_common.h"
@@ -46,7 +47,8 @@ class AudioTrackJni : public AudioOutput {
       const jni_zero::JavaRef<jobject>& j_context,
       const jni_zero::JavaRef<jobject>& j_audio_manager);
 
-  AudioTrackJni(JNIEnv* env,
+  AudioTrackJni(JNIEnv* jni_env,
+                const Environment& webrtc_env,
                 const AudioParameters& audio_parameters,
                 const jni_zero::JavaRef<jobject>& j_webrtc_audio_track);
   ~AudioTrackJni() override;
@@ -85,6 +87,8 @@ class AudioTrackJni : public AudioOutput {
   void GetPlayoutData(JNIEnv* env, size_t length);
 
  private:
+  const Environment webrtc_env_;
+
   // Stores thread ID in constructor.
   SequenceChecker thread_checker_;
 
@@ -93,7 +97,7 @@ class AudioTrackJni : public AudioOutput {
   SequenceChecker thread_checker_java_;
 
   // Wraps the Java specific parts of the AudioTrackJni class.
-  JNIEnv* env_ = nullptr;
+  JNIEnv* jni_env_ = nullptr;
   jni_zero::ScopedJavaGlobalRef<jobject> j_audio_track_;
 
   // Contains audio parameters provided to this class at construction by the

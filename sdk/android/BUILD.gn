@@ -872,6 +872,7 @@ if (current_os == "linux" || is_android) {
       ":base_jni",
       ":generated_java_audio_jni",
       ":java_audio_device_module",
+      "../../api/environment",
       "//third_party/jni_zero",
     ]
   }
@@ -1029,6 +1030,9 @@ if (current_os == "linux" || is_android) {
   rtc_library("native_api_audio_device_module") {
     visibility = [ "*" ]
 
+    # TODO: bugs.webrtc.org/413413572 - Remove when usage of the deprecated variant of CreateJavaAudioDeviceModule is cleaned up.
+    allow_poison = [ "environment_construction" ]
+
     sources = [
       "native_api/audio_device_module/audio_device_android.cc",
       "native_api/audio_device_module/audio_device_android.h",
@@ -1042,6 +1046,8 @@ if (current_os == "linux" || is_android) {
       ":opensles_audio_device_module",
       "../../api:scoped_refptr",
       "../../api/audio:audio_device",
+      "../../api/environment",
+      "../../api/environment:environment_factory",
       "../../rtc_base:checks",
       "../../rtc_base:logging",
       "../../rtc_base:refcount",
@@ -1255,6 +1261,7 @@ if (current_os == "linux" || is_android) {
       ":generated_java_audio_device_module_native_jni",
       "../../api:sequence_checker",
       "../../api/audio:audio_device",
+      "../../api/environment",
       "../../modules/audio_device:audio_device_buffer",
       "../../rtc_base:checks",
       "../../rtc_base:logging",

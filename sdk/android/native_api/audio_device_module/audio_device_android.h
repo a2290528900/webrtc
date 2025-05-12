@@ -14,6 +14,8 @@
 #include <jni.h>
 
 #include "api/audio/audio_device.h"
+#include "api/environment/environment.h"
+#include "api/scoped_refptr.h"
 
 namespace webrtc {
 
@@ -23,7 +25,13 @@ webrtc::scoped_refptr<AudioDeviceModule> CreateAAudioAudioDeviceModule(
     jobject application_context);
 #endif
 
-webrtc::scoped_refptr<AudioDeviceModule> CreateJavaAudioDeviceModule(
+scoped_refptr<AudioDeviceModule> CreateJavaAudioDeviceModule(
+    JNIEnv* env,
+    const Environment& webrtc_env,
+    jobject application_context);
+
+[[deprecated("Provide webrtc::Environment explicitly")]]
+scoped_refptr<AudioDeviceModule> CreateJavaAudioDeviceModule(
     JNIEnv* env,
     jobject application_context);
 
@@ -39,7 +47,8 @@ webrtc::scoped_refptr<AudioDeviceModule>
 CreateJavaInputAndAAudioOutputAudioDeviceModule(JNIEnv* env,
                                                 jobject application_context);
 
-webrtc::scoped_refptr<AudioDeviceModule> CreateAndroidAudioDeviceModule(
+scoped_refptr<AudioDeviceModule> CreateAndroidAudioDeviceModule(
+    const Environment& webrtc_env,
     AudioDeviceModule::AudioLayer audio_layer);
 
 }  // namespace webrtc
