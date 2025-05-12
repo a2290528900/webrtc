@@ -8,21 +8,20 @@
  *  be found in the AUTHORS file in the root of the source tree.
  */
 
-#ifndef SYSTEM_WRAPPERS_INCLUDE_CPU_INFO_H_
-#define SYSTEM_WRAPPERS_INCLUDE_CPU_INFO_H_
+#ifndef RTC_BASE_CPU_INFO_H_
+#define RTC_BASE_CPU_INFO_H_
 
 #include <stdint.h>
 
 namespace webrtc {
 
-class CpuInfo {
- public:
-  static uint32_t DetectNumberOfCores();
+namespace cpu_info {
 
- private:
-  CpuInfo() {}
-};
+// Returned number of cores is always >= 1.
+uint32_t DetectNumberOfCores();
+
+}  // namespace cpu_info
 
 }  // namespace webrtc
 
-#endif  // SYSTEM_WRAPPERS_INCLUDE_CPU_INFO_H_
+#endif  // RTC_BASE_CPU_INFO_H_
