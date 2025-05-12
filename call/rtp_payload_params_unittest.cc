@@ -470,8 +470,8 @@ TEST(RtpPayloadParamsTest, SetsGenericFromGenericFrameInfo) {
       params.GetRtpVideoHeader(encoded_image, &codec_info, /*frame_id=*/1);
 
   ASSERT_TRUE(key_header.generic);
-  EXPECT_EQ(key_header.generic->spatial_index, 1);
-  EXPECT_EQ(key_header.generic->temporal_index, 0);
+  EXPECT_EQ(key_header.generic->spatial_index, 1u);
+  EXPECT_EQ(key_header.generic->temporal_index, 0u);
   EXPECT_EQ(key_header.generic->frame_id, 1);
   EXPECT_THAT(key_header.generic->dependencies, IsEmpty());
   EXPECT_THAT(key_header.generic->decode_target_indications,
@@ -488,8 +488,8 @@ TEST(RtpPayloadParamsTest, SetsGenericFromGenericFrameInfo) {
       params.GetRtpVideoHeader(encoded_image, &codec_info, /*frame_id=*/3);
 
   ASSERT_TRUE(delta_header.generic);
-  EXPECT_EQ(delta_header.generic->spatial_index, 2);
-  EXPECT_EQ(delta_header.generic->temporal_index, 3);
+  EXPECT_EQ(delta_header.generic->spatial_index, 2u);
+  EXPECT_EQ(delta_header.generic->temporal_index, 3u);
   EXPECT_EQ(delta_header.generic->frame_id, 3);
   EXPECT_THAT(delta_header.generic->dependencies, ElementsAre(1));
   EXPECT_THAT(delta_header.generic->decode_target_indications,
@@ -525,10 +525,10 @@ class RtpPayloadParamsVp8ToGenericTest : public ::testing::Test {
         params_.GetRtpVideoHeader(encoded_image, &codec_info, shared_frame_id);
 
     ASSERT_TRUE(header.generic);
-    EXPECT_EQ(header.generic->spatial_index, 0);
+    EXPECT_EQ(header.generic->spatial_index, 0u);
 
     EXPECT_EQ(header.generic->frame_id, shared_frame_id);
-    EXPECT_EQ(header.generic->temporal_index, temporal_index);
+    EXPECT_EQ(header.generic->temporal_index, (uint32_t)temporal_index);
     std::set<int64_t> actual_deps(header.generic->dependencies.begin(),
                                   header.generic->dependencies.end());
     EXPECT_EQ(expected_deps, actual_deps);
@@ -612,8 +612,8 @@ TEST(RtpPayloadParamsVp9ToGenericTest, NoScalability) {
                                                    /*shared_frame_id=*/1);
 
   ASSERT_TRUE(header.generic);
-  EXPECT_EQ(header.generic->spatial_index, 0);
-  EXPECT_EQ(header.generic->temporal_index, 0);
+  EXPECT_EQ(header.generic->spatial_index, 0u);
+  EXPECT_EQ(header.generic->temporal_index, 0u);
   EXPECT_EQ(header.generic->frame_id, 1);
   ASSERT_THAT(header.generic->decode_target_indications, Not(IsEmpty()));
   EXPECT_EQ(header.generic->decode_target_indications[0],
@@ -631,8 +631,8 @@ TEST(RtpPayloadParamsVp9ToGenericTest, NoScalability) {
                                     /*shared_frame_id=*/3);
 
   ASSERT_TRUE(header.generic);
-  EXPECT_EQ(header.generic->spatial_index, 0);
-  EXPECT_EQ(header.generic->temporal_index, 0);
+  EXPECT_EQ(header.generic->spatial_index, 0u);
+  EXPECT_EQ(header.generic->temporal_index, 0u);
   EXPECT_EQ(header.generic->frame_id, 3);
   ASSERT_THAT(header.generic->decode_target_indications, Not(IsEmpty()));
   EXPECT_EQ(header.generic->decode_target_indications[0],
@@ -664,8 +664,8 @@ TEST(RtpPayloadParamsVp9ToGenericTest, NoScalabilityNonFlexibleMode) {
                                /*shared_frame_id=*/1);
 
   ASSERT_TRUE(key_header.generic);
-  EXPECT_EQ(key_header.generic->spatial_index, 0);
-  EXPECT_EQ(key_header.generic->temporal_index, 0);
+  EXPECT_EQ(key_header.generic->spatial_index, 0u);
+  EXPECT_EQ(key_header.generic->temporal_index, 0u);
   EXPECT_EQ(key_header.generic->frame_id, 1);
   ASSERT_THAT(key_header.generic->decode_target_indications, Not(IsEmpty()));
   EXPECT_EQ(key_header.generic->decode_target_indications[0],
@@ -681,8 +681,8 @@ TEST(RtpPayloadParamsVp9ToGenericTest, NoScalabilityNonFlexibleMode) {
                                /*shared_frame_id=*/3);
 
   ASSERT_TRUE(delta_header.generic);
-  EXPECT_EQ(delta_header.generic->spatial_index, 0);
-  EXPECT_EQ(delta_header.generic->temporal_index, 0);
+  EXPECT_EQ(delta_header.generic->spatial_index, 0u);
+  EXPECT_EQ(delta_header.generic->temporal_index, 0u);
   EXPECT_EQ(delta_header.generic->frame_id, 3);
   ASSERT_THAT(delta_header.generic->decode_target_indications, Not(IsEmpty()));
   EXPECT_EQ(delta_header.generic->decode_target_indications[0],
@@ -761,8 +761,8 @@ TEST(RtpPayloadParamsVp9ToGenericTest, TemporalScalabilityWith2Layers) {
   for (int frame_idx = 0; frame_idx < 6; ++frame_idx) {
     const RTPVideoHeader& header = headers[frame_idx];
     ASSERT_TRUE(header.generic);
-    EXPECT_EQ(header.generic->spatial_index, 0);
-    EXPECT_EQ(header.generic->temporal_index, frame_idx % 2);
+    EXPECT_EQ(header.generic->spatial_index, 0u);
+    EXPECT_EQ(header.generic->temporal_index, (uint32_t)(frame_idx % 2));
     EXPECT_EQ(header.generic->frame_id, 1 + 2 * frame_idx);
     ASSERT_THAT(header.generic->decode_target_indications,
                 SizeIs(num_decode_targets));
@@ -891,7 +891,7 @@ TEST(RtpPayloadParamsVp9ToGenericTest, TemporalScalabilityWith3Layers) {
   for (int frame_idx = 0; frame_idx < 9; ++frame_idx) {
     const RTPVideoHeader& header = headers[frame_idx];
     ASSERT_TRUE(header.generic);
-    EXPECT_EQ(header.generic->spatial_index, 0);
+    EXPECT_EQ(header.generic->spatial_index, 0u);
     EXPECT_EQ(header.generic->frame_id, 1 + 2 * frame_idx);
     ASSERT_THAT(header.generic->decode_target_indications,
                 SizeIs(num_decode_targets));
@@ -917,15 +917,15 @@ TEST(RtpPayloadParamsVp9ToGenericTest, TemporalScalabilityWith3Layers) {
               DecodeTargetIndication::kNotPresent);
   }
 
-  EXPECT_EQ(headers[0].generic->temporal_index, 0);
-  EXPECT_EQ(headers[1].generic->temporal_index, 2);
-  EXPECT_EQ(headers[2].generic->temporal_index, 1);
-  EXPECT_EQ(headers[3].generic->temporal_index, 2);
-  EXPECT_EQ(headers[4].generic->temporal_index, 0);
-  EXPECT_EQ(headers[5].generic->temporal_index, 2);
-  EXPECT_EQ(headers[6].generic->temporal_index, 1);
-  EXPECT_EQ(headers[7].generic->temporal_index, 2);
-  EXPECT_EQ(headers[8].generic->temporal_index, 0);
+  EXPECT_EQ(headers[0].generic->temporal_index, 0u);
+  EXPECT_EQ(headers[1].generic->temporal_index, 2u);
+  EXPECT_EQ(headers[2].generic->temporal_index, 1u);
+  EXPECT_EQ(headers[3].generic->temporal_index, 2u);
+  EXPECT_EQ(headers[4].generic->temporal_index, 0u);
+  EXPECT_EQ(headers[5].generic->temporal_index, 2u);
+  EXPECT_EQ(headers[6].generic->temporal_index, 1u);
+  EXPECT_EQ(headers[7].generic->temporal_index, 2u);
+  EXPECT_EQ(headers[8].generic->temporal_index, 0u);
 
   // Expect switch at every beginning of the pattern.
   EXPECT_THAT(headers[0].generic->decode_target_indications,
@@ -1023,8 +1023,8 @@ TEST(RtpPayloadParamsVp9ToGenericTest, SpatialScalabilityKSvc) {
   for (int frame_idx = 0; frame_idx < 4; ++frame_idx) {
     const RTPVideoHeader& header = headers[frame_idx];
     ASSERT_TRUE(header.generic);
-    EXPECT_EQ(header.generic->spatial_index, frame_idx % 2);
-    EXPECT_EQ(header.generic->temporal_index, 0);
+    EXPECT_EQ(header.generic->spatial_index, (uint32_t)(frame_idx % 2));
+    EXPECT_EQ(header.generic->temporal_index, 0u);
     EXPECT_EQ(header.generic->frame_id, 1 + 2 * frame_idx);
     ASSERT_THAT(header.generic->decode_target_indications,
                 SizeIs(num_decode_targets));
@@ -1127,7 +1127,7 @@ TEST(RtpPayloadParamsVp9ToGenericTest,
   for (int frame_idx = 0; frame_idx < 3; ++frame_idx) {
     const RTPVideoHeader& header = headers[frame_idx];
     ASSERT_TRUE(header.generic);
-    EXPECT_EQ(header.generic->temporal_index, 0);
+    EXPECT_EQ(header.generic->temporal_index, 0u);
     EXPECT_EQ(header.generic->frame_id, 1 + 2 * frame_idx);
     ASSERT_THAT(header.generic->decode_target_indications,
                 SizeIs(num_decode_targets));
@@ -1265,7 +1265,7 @@ TEST(RtpPayloadParamsVp9ToGenericTest, ChangeFirstActiveLayer) {
   for (int frame_idx = 0; frame_idx < int{std::size(headers)}; ++frame_idx) {
     const RTPVideoHeader& header = headers[frame_idx];
     ASSERT_TRUE(header.generic);
-    EXPECT_EQ(header.generic->temporal_index, 0);
+    EXPECT_EQ(header.generic->temporal_index, 0u);
     ASSERT_THAT(header.generic->decode_target_indications,
                 SizeIs(num_decode_targets));
     ASSERT_THAT(header.generic->chain_diffs, SizeIs(num_chains));
@@ -1365,10 +1365,10 @@ class RtpPayloadParamsH264ToGenericTest : public ::testing::Test {
         params_.GetRtpVideoHeader(encoded_image, &codec_info, shared_frame_id);
 
     ASSERT_TRUE(header.generic);
-    EXPECT_EQ(header.generic->spatial_index, 0);
+    EXPECT_EQ(header.generic->spatial_index, 0u);
 
     EXPECT_EQ(header.generic->frame_id, shared_frame_id);
-    EXPECT_EQ(header.generic->temporal_index, temporal_index);
+    EXPECT_EQ(header.generic->temporal_index, (uint32_t)temporal_index);
     std::set<int64_t> actual_deps(header.generic->dependencies.begin(),
                                   header.generic->dependencies.end());
     EXPECT_EQ(expected_deps, actual_deps);

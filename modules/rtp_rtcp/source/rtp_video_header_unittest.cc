@@ -139,14 +139,14 @@ TEST(RTPVideoHeaderTest, SpatialIndex_GetAsMetadata) {
       video_header.generic.emplace();
   generic.spatial_index = 2;
   VideoFrameMetadata metadata = video_header.GetAsMetadata();
-  EXPECT_EQ(metadata.GetSpatialIndex(), 2);
+  EXPECT_EQ(metadata.GetSpatialIndex(), 2u);
 }
 
 TEST(RTPVideoHeaderTest, SpatialIndex_GetAsMetadataWhenGenericIsMissing) {
   RTPVideoHeader video_header;
   VideoFrameMetadata metadata = video_header.GetAsMetadata();
   ASSERT_FALSE(video_header.generic);
-  EXPECT_EQ(metadata.GetSpatialIndex(), 0);
+  EXPECT_EQ(metadata.GetSpatialIndex(), 0u);
 }
 
 TEST(RTPVideoHeaderTest, SpatialIndex_FromMetadata) {
@@ -155,7 +155,7 @@ TEST(RTPVideoHeaderTest, SpatialIndex_FromMetadata) {
   metadata.SetSpatialIndex(2);
   RTPVideoHeader video_header = RTPVideoHeader::FromMetadata(metadata);
   EXPECT_TRUE(video_header.generic.has_value());
-  EXPECT_EQ(video_header.generic->spatial_index, 2);
+  EXPECT_EQ(video_header.generic->spatial_index, 2u);
 }
 
 TEST(RTPVideoHeaderTest, TemporalIndex_GetAsMetadata) {
@@ -164,14 +164,14 @@ TEST(RTPVideoHeaderTest, TemporalIndex_GetAsMetadata) {
       video_header.generic.emplace();
   generic.temporal_index = 3;
   VideoFrameMetadata metadata = video_header.GetAsMetadata();
-  EXPECT_EQ(metadata.GetTemporalIndex(), 3);
+  EXPECT_EQ(metadata.GetTemporalIndex(), 3u);
 }
 
 TEST(RTPVideoHeaderTest, TemporalIndex_GetAsMetadataWhenGenericIsMissing) {
   RTPVideoHeader video_header;
   VideoFrameMetadata metadata = video_header.GetAsMetadata();
   ASSERT_FALSE(video_header.generic);
-  EXPECT_EQ(metadata.GetTemporalIndex(), 0);
+  EXPECT_EQ(metadata.GetTemporalIndex(), 0u);
 }
 
 TEST(RTPVideoHeaderTest, TemporalIndex_FromMetadata) {
@@ -180,7 +180,7 @@ TEST(RTPVideoHeaderTest, TemporalIndex_FromMetadata) {
   metadata.SetTemporalIndex(3);
   RTPVideoHeader video_header = RTPVideoHeader::FromMetadata(metadata);
   EXPECT_TRUE(video_header.generic.has_value());
-  EXPECT_EQ(video_header.generic->temporal_index, 3);
+  EXPECT_EQ(video_header.generic->temporal_index, 3u);
 }
 
 TEST(RTPVideoHeaderTest, FrameDependencies_GetAsMetadata) {
