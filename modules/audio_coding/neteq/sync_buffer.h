@@ -23,7 +23,7 @@
 
 namespace webrtc {
 
-class SyncBuffer : public AudioMultiVector {
+class SyncBuffer final : public AudioMultiVector {
  public:
   SyncBuffer(size_t channels, size_t length)
       : AudioMultiVector(channels, length),
@@ -33,6 +33,8 @@ class SyncBuffer : public AudioMultiVector {
 
   SyncBuffer(const SyncBuffer&) = delete;
   SyncBuffer& operator=(const SyncBuffer&) = delete;
+
+  ~SyncBuffer() override = default;
 
   // Returns the number of samples yet to play out from the buffer.
   size_t FutureLength() const;
@@ -57,7 +59,7 @@ class SyncBuffer : public AudioMultiVector {
   // Inserts `length` zeros into each channel at index `position`. The size of
   // the SyncBuffer is kept constant, which means that the last `length`
   // elements in each channel will be purged.
-  virtual void InsertZerosAtIndex(size_t length, size_t position);
+  void InsertZerosAtIndex(size_t length, size_t position);
 
   // Overwrites each channel in this SyncBuffer with values taken from
   // `insert_this`. The values are taken from the beginning of `insert_this` and
@@ -66,20 +68,20 @@ class SyncBuffer : public AudioMultiVector {
   // and `position` are selected such that the new data would extend beyond the
   // end of the current SyncBuffer, the buffer is not extended.
   // The `next_index_` is not updated.
-  virtual void ReplaceAtIndex(const AudioMultiVector& insert_this,
-                              size_t length,
-                              size_t position);
+  void ReplaceAtIndex(const AudioMultiVector& insert_this,
+                      size_t length,
+                      size_t position);
 
   // Same as the above method, but where all of `insert_this` is written (with
   // the same constraints as above, that the SyncBuffer is not extended).
-  virtual void ReplaceAtIndex(const AudioMultiVector& insert_this,
-                              size_t position);
+  void ReplaceAtIndex(const AudioMultiVector& insert_this, size_t position);
 
   // Reads `requested_len` samples from each channel and writes them interleaved
   // into `output`. The `next_index_` is updated to point to the sample to read
   // next time. The AudioFrame `output` is first reset, and the `data_`,
   // `num_channels_`, and `samples_per_channel_` fields are updated.
-  void GetNextAudioInterleaved(size_t requested_len, AudioFrame* output);
+  // If `requested_len` could not be read, the return value is false.
+  bool GetNextAudioInterleaved(size_t requested_len, AudioFrame* output);
 
   // Adds `increment` to `end_timestamp_`.
   void IncreaseEndTimestamp(uint32_t increment);
@@ -101,6 +103,8 @@ class SyncBuffer : public AudioMultiVector {
   void set_dtmf_index(size_t value);
 
  private:
+  bool IsAudioFrameCompatible(int samples_per_channel) const;
+
   size_t next_index_;
   uint32_t end_timestamp_;  // The timestamp of the last sample in the buffer.
   size_t dtmf_index_;       // Index to the first non-DTMF sample in the buffer.
