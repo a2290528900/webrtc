@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82f62ef_3a01332d",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-20T08:02:57Z",
+      "side": 1,
+      "message": "I did consider updating this constructor, but come to the same concluding - I\u0027ve checked how it is used, and it doesn\u0027t look like field trials are needed there.\nSo choose to minimize the change - that constructor can be updated when there is a use case (or users may migrate to another constructor)",
+      "parentUuid": "c8342d25_7debed91",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 18
+      },
+      "revId": "3ffd42818905dffd62bbfecadf92fc66ee1bc594",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94416297_69177994",
@@ -60,6 +84,54 @@
       "writtenOn": "2025-05-20T07:41:59Z",
       "side": 1,
       "message": "One could consider adding new constructor. On the other hand, that would mask the behavior change. Not sure what would be less disruptive.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 42
+      },
+      "revId": "3ffd42818905dffd62bbfecadf92fc66ee1bc594",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "573ec5ef_475b2db5",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-20T08:02:57Z",
+      "side": 1,
+      "message": "Yes, moreover when Environment was initially design, reviewer suggested to put that as a recommendation in the class comment:\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/api/environment/environment.h#38",
+      "parentUuid": "94416297_69177994",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 42
+      },
+      "revId": "3ffd42818905dffd62bbfecadf92fc66ee1bc594",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a98561e_df8841dd",
+        "filename": "rtc_tools/rtc_event_log_visualizer/analyzer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-20T08:02:57Z",
+      "side": 1,
+      "message": "I\u0027ve considered that in patchset#1 ( https://webrtc-review.googlesource.com/c/src/+/392500/1 )\n\nBut then choose to update existent constructor to have less constructors.",
+      "parentUuid": "fb04cf40_e52d82f2",
       "range": {
         "startLine": 65,
         "startChar": 0,
