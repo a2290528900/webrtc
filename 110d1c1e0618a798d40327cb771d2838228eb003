@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2536a4aa_6145c425",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-22T17:03:38Z",
+      "side": 1,
+      "message": "After checking multiple field trials classes for testing, it seems to me there is no need for a dedicated class, even ScopedKeyValueConfig with all its complexity seems can be replaced with the simple mutable FieldTrials object.\n\nThe main difference for tests, is the desire to support command line flag as Harald described in http://bugs.webrtc.org/42225026#comment4\n\nIn https://webrtc-review.googlesource.com/c/src/+/393161 I\u0027ve explored how this function can replace all test field trial classes.",
+      "revId": "110d1c1e0618a798d40327cb771d2838228eb003",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
