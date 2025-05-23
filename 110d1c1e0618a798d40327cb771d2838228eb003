@@ -70,6 +70,24 @@
       "parentUuid": "4df51dc3_83fe68c0",
       "revId": "110d1c1e0618a798d40327cb771d2838228eb003",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f38840b_3008284a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-05-23T08:57:00Z",
+      "side": 1,
+      "message": "Tbh I do not know full view of the intent of the force_fieldtrials flag.\nThe primary usecase I\u0027m thinking about is indeed manual testing,\nsecondary one is semi-manual, for example, running video_loopback tool with different field trials.\nBut if we decide we want to run some integration test suite with multiple sets of prepopulated field trials, this flag might be useful to set by a bot.\n\nIt is clearly not intended for any production usage (thus it is marked \u0027testonly\u0027, and also both name of the function and location contains \u0027test\u0027 in it)",
+      "parentUuid": "47e973b7_7c0df8c5",
+      "revId": "110d1c1e0618a798d40327cb771d2838228eb003",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
