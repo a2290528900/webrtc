@@ -52,6 +52,24 @@
       "parentUuid": "caf92318_3a327caf",
       "revId": "110d1c1e0618a798d40327cb771d2838228eb003",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e973b7_7c0df8c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-05-23T08:05:38Z",
+      "side": 1,
+      "message": "Yes, this is my understanding as well. Multiple binaries define it for manual testing.\n\nDanil, is this your view as well?",
+      "parentUuid": "4df51dc3_83fe68c0",
+      "revId": "110d1c1e0618a798d40327cb771d2838228eb003",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
