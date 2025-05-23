@@ -34,6 +34,24 @@
       "parentUuid": "2536a4aa_6145c425",
       "revId": "110d1c1e0618a798d40327cb771d2838228eb003",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4df51dc3_83fe68c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-05-23T07:45:42Z",
+      "side": 1,
+      "message": "Thanks Mirko, is it correct that the flag \u0027force_fieldtrials\u0027 is only meant for manual testing ?",
+      "parentUuid": "caf92318_3a327caf",
+      "revId": "110d1c1e0618a798d40327cb771d2838228eb003",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
