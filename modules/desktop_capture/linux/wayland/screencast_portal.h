@@ -160,9 +160,7 @@ class RTC_EXPORT ScreenCastPortal
   std::string session_handle_;
   std::string sources_handle_;
   std::string start_handle_;
-  guint session_request_signal_id_ = 0;
-  guint sources_request_signal_id_ = 0;
-  guint start_request_signal_id_ = 0;
+  guint callback_response_signal_id_ = 0;
   guint session_closed_signal_id_ = 0;
 
   void UnsubscribeSignalHandlers();

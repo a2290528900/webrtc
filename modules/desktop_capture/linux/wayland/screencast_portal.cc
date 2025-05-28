@@ -46,6 +46,13 @@ ScreenCastPortal::CaptureSourceType ScreenCastPortal::ToCaptureSourceType(
   }
 }
 
+// static
+void UnsubscribeSignalHandler(GDBusConnection* connection, guint signal_id) {
+  if (signal_id) {
+    g_dbus_connection_signal_unsubscribe(connection, signal_id);
+  }
+}
+
 ScreenCastPortal::ScreenCastPortal(CaptureType type, PortalNotifier* notifier)
     : ScreenCastPortal(type,
                        notifier,
@@ -74,7 +81,7 @@ ScreenCastPortal::~ScreenCastPortal() {
 }
 
 void ScreenCastPortal::Stop() {
-  UnsubscribeSignalHandlers();
+  UnsubscribeSignalHandler(connection_, session_closed_signal_id_);
   TearDownSession(std::move(session_handle_), proxy_, cancellable_,
                   connection_);
   session_handle_ = "";
@@ -85,25 +92,6 @@ void ScreenCastPortal::Stop() {
   if (pw_fd_ != kInvalidPipeWireFd) {
     close(pw_fd_);
     pw_fd_ = kInvalidPipeWireFd;
-  }
-}
-
-void ScreenCastPortal::UnsubscribeSignalHandlers() {
-  if (start_request_signal_id_) {
-    g_dbus_connection_signal_unsubscribe(connection_, start_request_signal_id_);
-    start_request_signal_id_ = 0;
-  }
-
-  if (sources_request_signal_id_) {
-    g_dbus_connection_signal_unsubscribe(connection_,
-                                         sources_request_signal_id_);
-    sources_request_signal_id_ = 0;
-  }
-
-  if (session_request_signal_id_) {
-    g_dbus_connection_signal_unsubscribe(connection_,
-                                         session_request_signal_id_);
-    session_request_signal_id_ = 0;
   }
 }
 
@@ -153,7 +141,7 @@ void ScreenCastPortal::RequestSession(GDBusProxy* proxy) {
   connection_ = g_dbus_proxy_get_connection(proxy_);
   SetupSessionRequestHandlers(
       "webrtc", OnSessionRequested, OnSessionRequestResponseSignal, connection_,
-      proxy_, cancellable_, portal_handle_, session_request_signal_id_, this);
+      proxy_, cancellable_, portal_handle_, callback_response_signal_id_, this);
 }
 
 // static
@@ -179,6 +167,9 @@ void ScreenCastPortal::OnSessionRequestResponseSignal(
       OnSessionClosedSignal, parameters, that->connection_,
       that->session_handle_, that->session_closed_signal_id_);
 
+  UnsubscribeSignalHandler(that->connection_,
+                           that->callback_response_signal_id_);
+
   // Do not continue if we don't get session_handle back. The call above will
   // already notify the capturer there is a failure, but we would still continue
   // to make following request and crash on that.
@@ -200,12 +191,11 @@ void ScreenCastPortal::OnSessionClosedSignal(GDBusConnection* connection,
 
   RTC_LOG(LS_INFO) << "Received closed signal from session.";
 
-  that->notifier_->OnScreenCastSessionClosed();
+  // Free the session handle to avoid calling Session::Close from the destructor
+  // since it's already closed
+  that->session_handle_ = "";
 
-  // Unsubscribe from the signal and free the session handle to avoid calling
-  // Session::Close from the destructor since it's already closed
-  g_dbus_connection_signal_unsubscribe(that->connection_,
-                                       that->session_closed_signal_id_);
+  that->notifier_->OnScreenCastSessionClosed();
 }
 
 void ScreenCastPortal::SourcesRequest() {
@@ -257,7 +247,7 @@ void ScreenCastPortal::SourcesRequest() {
                         g_variant_new_string(variant_string.get()));
 
   sources_handle_ = PrepareSignalHandle(variant_string.get(), connection_);
-  sources_request_signal_id_ = SetupRequestResponseSignal(
+  callback_response_signal_id_ = SetupRequestResponseSignal(
       sources_handle_.c_str(), sources_request_response_signal_handler_,
       user_data_, connection_);
 
@@ -293,11 +283,8 @@ void ScreenCastPortal::OnSourcesRequested(GDBusProxy* proxy,
   g_variant_get_child(variant.get(), 0, "o", handle.receive());
   if (!handle) {
     RTC_LOG(LS_ERROR) << "Failed to initialize the screen cast session.";
-    if (that->sources_request_signal_id_) {
-      g_dbus_connection_signal_unsubscribe(that->connection_,
-                                           that->sources_request_signal_id_);
-      that->sources_request_signal_id_ = 0;
-    }
+    UnsubscribeSignalHandler(that->connection_,
+                             that->callback_response_signal_id_);
     that->OnPortalDone(RequestResponse::kError);
     return;
   }
@@ -328,13 +315,15 @@ void ScreenCastPortal::OnSourcesRequestResponseSignal(
     return;
   }
 
+  UnsubscribeSignalHandler(that->connection_,
+                           that->callback_response_signal_id_);
   that->StartRequest();
 }
 
 void ScreenCastPortal::StartRequest() {
   StartSessionRequest("webrtc", session_handle_, OnStartRequestResponseSignal,
                       OnStartRequested, proxy_, connection_, cancellable_,
-                      start_request_signal_id_, start_handle_, this);
+                      callback_response_signal_id_, start_handle_, this);
 }
 
 // static
@@ -400,6 +389,8 @@ void ScreenCastPortal::OnStartRequestResponseSignal(GDBusConnection* connection,
     that->restore_token_ = restore_token.get();
   }
 
+  UnsubscribeSignalHandler(that->connection_,
+                           that->callback_response_signal_id_);
   that->OpenPipeWireRemote();
 }
 
