@@ -11,6 +11,9 @@
 #ifndef MODULES_DESKTOP_CAPTURE_WIN_SCREEN_CAPTURE_UTILS_H_
 #define MODULES_DESKTOP_CAPTURE_WIN_SCREEN_CAPTURE_UTILS_H_
 
+#include <optional>
+
+#include "modules/desktop_capture/desktop_geometry.h"
 #if defined(WEBRTC_WIN)
 // Forward declare HMONITOR in a windows.h compatible way so that we can avoid
 // including windows.h.
