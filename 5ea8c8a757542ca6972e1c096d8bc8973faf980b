@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "541d2b8b_ee4b884d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4117213
+      },
+      "writtenOn": "2025-06-01T01:13:49Z",
+      "side": 1,
+      "message": "git fetch https://webrtc.googlesource.com/src refs/changes/20/394420/2 \u0026\u0026 git checkout -b change-394420 FETCH_HEAD",
+      "revId": "5ea8c8a757542ca6972e1c096d8bc8973faf980b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
