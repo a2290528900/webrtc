@@ -22,6 +22,30 @@
       },
       "revId": "ac52da3e3d17365dab3df3810fbabf44bfb59a50",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da765066_72fd4ae9",
+        "filename": "docs/native-code/development/fuzzers/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-06-03T11:18:28Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "17d2ff4b_75f7cb50",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "ac52da3e3d17365dab3df3810fbabf44bfb59a50",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
