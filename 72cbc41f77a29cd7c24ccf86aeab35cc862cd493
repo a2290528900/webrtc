@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebaa7c3b_387e3cd3",
+        "filename": "api/jsep.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-11T23:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a27b567_48fce373",
+      "revId": "72cbc41f77a29cd7c24ccf86aeab35cc862cd493",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "716eb430_bae79ca0",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-11T05:22:09Z",
       "side": 1,
       "message": "```suggestion\n  // TODO: https://issues.webrtc.org/42233526 - Remove this method in favor of the\n```",
+      "revId": "72cbc41f77a29cd7c24ccf86aeab35cc862cd493",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833cfe49_8cd8b76a",
+        "filename": "api/jsep_session_description.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-11T23:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "716eb430_bae79ca0",
       "revId": "72cbc41f77a29cd7c24ccf86aeab35cc862cd493",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -69,6 +105,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ae1f56_a71c1708",
+        "filename": "pc/jsep_session_description_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-11T23:08:48Z",
+      "side": 1,
+      "message": "The names look pretty similar but differ in \"IceCandidate\" vs \"Candidates\" (AddAndRemoveIceCandidatesWithMid vs AddAndRemoveCandidatesWithMid). But yes, it\u0027s making sure that the two methods behave the same.",
+      "parentUuid": "41414c7a_8671801f",
+      "revId": "72cbc41f77a29cd7c24ccf86aeab35cc862cd493",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2af58ae_fe90bfb9",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-06-11T05:22:09Z",
       "side": 1,
       "message": "```suggestion\n  ASSERT_THAT(ice_candidates, NotNull());\n```",
+      "revId": "72cbc41f77a29cd7c24ccf86aeab35cc862cd493",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0b6072_6053ae2d",
+        "filename": "pc/jsep_session_description_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-06-11T23:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2af58ae_fe90bfb9",
       "revId": "72cbc41f77a29cd7c24ccf86aeab35cc862cd493",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
