@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b4bde8_768fcf05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T09:28:15Z",
+      "side": 1,
+      "message": "Do we want to go for what compiles now, or to go for a desirable end state?",
+      "revId": "3ca32922a484dd7a491609392d09a2e4e8dd1e79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f88deb0_ff288439",
@@ -71,6 +88,30 @@
           ]
         }
       ],
+      "revId": "3ca32922a484dd7a491609392d09a2e4e8dd1e79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5ecf23_ac7125ec",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T09:28:15Z",
+      "side": 1,
+      "message": "Compiler won\u0027t let me do that as long as there\u0027s a ColorSpace function defined on the class. We could rename it to color_space() and the problem would go away.",
+      "parentUuid": "a4671960_1ebc6f53",
+      "range": {
+        "startLine": 144,
+        "startChar": 41,
+        "endLine": 144,
+        "endChar": 46
+      },
       "revId": "3ca32922a484dd7a491609392d09a2e4e8dd1e79",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

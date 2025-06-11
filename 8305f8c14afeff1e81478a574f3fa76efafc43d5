@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7742ef10_296e48d6",
+        "filename": "api/video/encoded_frame.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T09:28:15Z",
+      "side": 0,
+      "message": "Was unsure of what to aim for as a permanent state - I\u0027d like to change the name of the function to AsEncodedImage or ToEncodedImage instead, because it\u0027s really a typecast.",
+      "parentUuid": "1efe2ce0_8e36b832",
+      "range": {
+        "startLine": 71,
+        "startChar": 16,
+        "endLine": 71,
+        "endChar": 28
+      },
+      "revId": "8305f8c14afeff1e81478a574f3fa76efafc43d5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebc505eb_14b8de34",
         "filename": "api/video/encoded_image.h",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-11T09:12:26Z",
       "side": 0,
       "message": "same here",
+      "range": {
+        "startLine": 280,
+        "startChar": 16,
+        "endLine": 280,
+        "endChar": 22
+      },
+      "revId": "8305f8c14afeff1e81478a574f3fa76efafc43d5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b178781_f941d272",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T09:28:15Z",
+      "side": 0,
+      "message": "Same issue: where do we want it to end up?",
+      "parentUuid": "ebc505eb_14b8de34",
       "range": {
         "startLine": 280,
         "startChar": 16,
