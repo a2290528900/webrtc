@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e834731_d8491e82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T05:22:09Z",
+      "side": 1,
+      "message": "Looks reasonable (wow, 2017 bug!), but nits.",
+      "revId": "72cbc41f77a29cd7c24ccf86aeab35cc862cd493",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a27b567_48fce373",
+        "filename": "api/jsep.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T05:22:09Z",
+      "side": 1,
+      "message": "Should mention that only the first entry that MatchesForRemoval the candidate will be removed, and that MatchesForRemoval checks only component, protocol and address. (For instance, multiple candidates with different username/password may exist, but only the first one goes away)",
+      "revId": "72cbc41f77a29cd7c24ccf86aeab35cc862cd493",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "716eb430_bae79ca0",
+        "filename": "api/jsep_session_description.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T05:22:09Z",
+      "side": 1,
+      "message": "```suggestion\n  // TODO: https://issues.webrtc.org/42233526 - Remove this method in favor of the\n```",
+      "revId": "72cbc41f77a29cd7c24ccf86aeab35cc862cd493",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41414c7a_8671801f",
+        "filename": "pc/jsep_session_description_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T05:22:09Z",
+      "side": 1,
+      "message": "This test name duplicates the next test name. Please pick another name.\n(The test is also in antiquated-style, but since it\u0027s a copy/paste, that may be forgiven.)",
+      "revId": "72cbc41f77a29cd7c24ccf86aeab35cc862cd493",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2af58ae_fe90bfb9",
+        "filename": "pc/jsep_session_description_unittest.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T05:22:09Z",
+      "side": 1,
+      "message": "```suggestion\n  ASSERT_THAT(ice_candidates, NotNull());\n```",
+      "revId": "72cbc41f77a29cd7c24ccf86aeab35cc862cd493",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
