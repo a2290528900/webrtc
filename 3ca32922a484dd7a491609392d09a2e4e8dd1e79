@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb492f1_30b09d34",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T12:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f88deb0_ff288439",
+      "range": {
+        "startLine": 141,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 18
+      },
+      "revId": "3ca32922a484dd7a491609392d09a2e4e8dd1e79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4671960_1ebc6f53",
@@ -130,6 +154,30 @@
       "side": 1,
       "message": "I think the AI is silly here, should use ::webrtc::ColorSpace",
       "parentUuid": "2c5ecf23_ac7125ec",
+      "range": {
+        "startLine": 144,
+        "startChar": 41,
+        "endLine": 144,
+        "endChar": 46
+      },
+      "revId": "3ca32922a484dd7a491609392d09a2e4e8dd1e79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d42287_f3a23e15",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-11T12:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4328bfbe_98d797b5",
       "range": {
         "startLine": 144,
         "startChar": 41,
