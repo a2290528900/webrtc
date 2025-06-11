@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cc86e26_d95461ae",
+        "filename": "api/video/encoded_frame.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-06-11T09:37:51Z",
+      "side": 0,
+      "message": "If a rename is possible then go for it, but since its in API it could be tricky. I would stick with ::webrtc::EncodedImage here and remove the specification when renamed.",
+      "parentUuid": "7742ef10_296e48d6",
+      "range": {
+        "startLine": 71,
+        "startChar": 16,
+        "endLine": 71,
+        "endChar": 28
+      },
+      "revId": "8305f8c14afeff1e81478a574f3fa76efafc43d5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebc505eb_14b8de34",
         "filename": "api/video/encoded_image.h",
         "patchSetId": 1
