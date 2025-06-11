@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f88deb0_ff288439",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-06-11T09:12:26Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 141,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 18
+      },
+      "revId": "3ca32922a484dd7a491609392d09a2e4e8dd1e79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4671960_1ebc6f53",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-06-11T09:12:26Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 144,
+        "startChar": 41,
+        "endLine": 144,
+        "endChar": 46
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "5b05ab0a_00f7fffc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video/encoded_image.h",
+              "range": {
+                "startLine": 144,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "  void SetColorSpace(const std::optional\u003cColorSpace\u003e\u0026 color_space) {\n"
+            },
+            {
+              "path": "api/video/encoded_image.h",
+              "range": {
+                "startLine": 278,
+                "startChar": 0,
+                "endLine": 279,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cColorSpace\u003e color_space_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3ca32922a484dd7a491609392d09a2e4e8dd1e79",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
