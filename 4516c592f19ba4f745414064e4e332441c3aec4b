@@ -16,6 +16,197 @@
       "message": "Thank you Danil for IWYU-ing jni zero \"downstream\"!\nStill ended up being rage-compile mess but...",
       "revId": "4516c592f19ba4f745414064e4e332441c3aec4b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9cf5bc_157f5c1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-13T08:09:41Z",
+      "side": 1,
+      "message": "Thank you for sorting out this!\n\nFew more small suggestions, all about having extra preprocessor commands in the \u0027other libraries .h\u0027 include block.",
+      "revId": "4516c592f19ba4f745414064e4e332441c3aec4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6a5d7c_6df09175",
+        "filename": "rtc_tools/network_tester/jni.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-13T08:09:41Z",
+      "side": 1,
+      "message": "can these two line be moved out of the include block?\n(looks strange in a middle of c++ includes)",
+      "fixSuggestions": [
+        {
+          "fixId": "82c8d7e7_4d01c719",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_tools/network_tester/jni.cc",
+              "range": {
+                "startLine": 14,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": "#include \u003cstring\u003e\n\n"
+            },
+            {
+              "path": "rtc_tools/network_tester/jni.cc",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4516c592f19ba4f745414064e4e332441c3aec4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c79913f_2fbc1c19",
+        "filename": "sdk/android/src/jni/jni_onload.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-13T08:09:41Z",
+      "side": 1,
+      "message": "These two lines break include block into two, better move them",
+      "fixSuggestions": [
+        {
+          "fixId": "22115da5_ef527b60",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/src/jni/jni_onload.cc",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": "#include \"rtc_base/logging.h\"\n"
+            },
+            {
+              "path": "sdk/android/src/jni/jni_onload.cc",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "sdk/android/src/jni/jni_onload.cc",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "#undef JNIEXPORT\n#define JNIEXPORT __attribute__((visibility(\"default\")))\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4516c592f19ba4f745414064e4e332441c3aec4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf60e4f_cef01f82",
+        "filename": "sdk/android/src/jni/video_decoder_wrapper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-13T08:09:41Z",
+      "side": 1,
+      "message": "may be move this #ifdef block below so that other includes can be properly sorted",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "4516c592f19ba4f745414064e4e332441c3aec4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a8f710_f7c543d5",
+        "filename": "sdk/android/src/jni/video_encoder_wrapper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-13T08:09:41Z",
+      "side": 1,
+      "message": "same here, move this below other includes and separate with a blank line",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cedb1818_38e104b0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "sdk/android/src/jni/video_encoder_wrapper.h",
+              "range": {
+                "startLine": 33,
+                "startChar": 0,
+                "endLine": 33,
+                "endChar": 0
+              },
+              "replacement": "#include \"modules/video_coding/codecs/vp9/include/vp9_globals.h\"\n#include \"modules/video_coding/svc/scalable_video_controller_no_layering.h\"\n#include \"rtc_base/synchronization/mutex.h\"\n\n"
+            },
+            {
+              "path": "sdk/android/src/jni/video_encoder_wrapper.h",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4516c592f19ba4f745414064e4e332441c3aec4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
