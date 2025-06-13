@@ -80,6 +80,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3e07ce_d28a556d",
+        "filename": "rtc_tools/network_tester/jni.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-13T17:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d6a5d7c_6df09175",
+      "revId": "4516c592f19ba4f745414064e4e332441c3aec4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c79913f_2fbc1c19",
@@ -135,6 +153,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a30b78_6aed50f5",
+        "filename": "sdk/android/src/jni/jni_onload.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-13T17:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c79913f_2fbc1c19",
+      "revId": "4516c592f19ba4f745414064e4e332441c3aec4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acf60e4f_cef01f82",
@@ -148,6 +184,30 @@
       "writtenOn": "2025-06-13T08:09:41Z",
       "side": 1,
       "message": "may be move this #ifdef block below so that other includes can be properly sorted",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "4516c592f19ba4f745414064e4e332441c3aec4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "351a8033_9e0b2a4b",
+        "filename": "sdk/android/src/jni/video_decoder_wrapper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-13T17:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acf60e4f_cef01f82",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -205,6 +265,30 @@
           ]
         }
       ],
+      "revId": "4516c592f19ba4f745414064e4e332441c3aec4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13eec95_6d44b92a",
+        "filename": "sdk/android/src/jni/video_encoder_wrapper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-13T17:34:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a8f710_f7c543d5",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 6
+      },
       "revId": "4516c592f19ba4f745414064e4e332441c3aec4b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
