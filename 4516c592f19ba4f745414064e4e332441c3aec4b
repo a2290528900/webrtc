@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2821c07_67d4c413",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-06-13T04:59:23Z",
+      "side": 1,
+      "message": "Thank you Danil for IWYU-ing jni zero \"downstream\"!\nStill ended up being rage-compile mess but...",
+      "revId": "4516c592f19ba4f745414064e4e332441c3aec4b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
