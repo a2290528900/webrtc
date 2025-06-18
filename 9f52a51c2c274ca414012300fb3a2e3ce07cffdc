@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef8c9dc_79146406",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-06-18T12:16:27Z",
+      "side": 1,
+      "message": "Hello Mirko, Henrik and Olov.\n\nI\u0027ve noticed that after this CL has landed https://webrtc-review.googlesource.com/c/src/+/388880 it\u0027s no longer possible to build WebRTC for iOS with `rtc_include_internal_audio_device\u003dfalse`.\nThe target `create_audio_device_module` defined only when `rtc_include_internal_audio_device\u003dtrue`, but there was several places where `create_audio_device_module` added to deps unconditionally causing error.\nI\u0027ve updated BUILD.gn files to include `create_audio_device_module` dependency only when it is defined.\n\nThanks a lot in advance,\nYury.",
+      "revId": "9f52a51c2c274ca414012300fb3a2e3ce07cffdc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
