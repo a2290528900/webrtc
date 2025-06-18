@@ -69,6 +69,24 @@
       "parentUuid": "1a38b8d5_206d908a",
       "revId": "9f52a51c2c274ca414012300fb3a2e3ce07cffdc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751ba166_eac25d9b",
+        "filename": "modules/audio_device/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-18T14:31:57Z",
+      "side": 1,
+      "message": "I suggest to reduce this change just to the root BUILD.gn change\nThen this configuration would work:\n```\nrtc_include_tests\u003dfalse\nrtc_include_internal_audio_device\u003dfalse\n```\n\n\nI took a stub at fixing configuration\n```\nrtc_include_tests\u003dtrue\nrtc_include_internal_audio_device\u003dfalse\n```\nBut that looks complicated, I\u0027m not sure when such configuration was able to build for the last time, in particular doesn\u0027t look like my earlier change broke it, looks like it was broken for much longer.\nI suggest to ignore such configuration until someone explicitly would need it.",
+      "parentUuid": "942b748d_93e3b48b",
+      "revId": "9f52a51c2c274ca414012300fb3a2e3ce07cffdc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
