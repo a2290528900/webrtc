@@ -16,6 +16,23 @@
       "message": "Please?",
       "revId": "36963b534d841b7d631b47767465e3d5ab5ee06a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d863cfee_87b0daeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19004
+      },
+      "writtenOn": "2025-06-18T13:59:31Z",
+      "side": 1,
+      "message": "always feels good when removing code!",
+      "revId": "36963b534d841b7d631b47767465e3d5ab5ee06a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
