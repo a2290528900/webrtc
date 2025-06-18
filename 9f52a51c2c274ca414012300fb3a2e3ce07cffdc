@@ -16,6 +16,41 @@
       "message": "Hello Mirko, Henrik and Olov.\n\nI\u0027ve noticed that after this CL has landed https://webrtc-review.googlesource.com/c/src/+/388880 it\u0027s no longer possible to build WebRTC for iOS with `rtc_include_internal_audio_device\u003dfalse`.\nThe target `create_audio_device_module` defined only when `rtc_include_internal_audio_device\u003dtrue`, but there was several places where `create_audio_device_module` added to deps unconditionally causing error.\nI\u0027ve updated BUILD.gn files to include `create_audio_device_module` dependency only when it is defined.\n\nThanks a lot in advance,\nYury.",
       "revId": "9f52a51c2c274ca414012300fb3a2e3ce07cffdc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ec0b46_b1119e30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-18T12:59:17Z",
+      "side": 1,
+      "message": "Sorry about that, thank you for bringing the issue to our attention.\nI can reproduce the same issue on linux with \n```\nis_debug\u003dtrue\nrtc_include_internal_audio_device\u003dfalse\n```",
+      "parentUuid": "bef8c9dc_79146406",
+      "revId": "9f52a51c2c274ca414012300fb3a2e3ce07cffdc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a38b8d5_206d908a",
+        "filename": "modules/audio_device/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-06-18T12:59:17Z",
+      "side": 1,
+      "message": "With `rtc_include_tests\u003dfalse`\nthis and next file change do not look necessary, these two blocks are guarded by if (rtc_include_tests)\n\nWith `rtc_include_tests\u003dtrue`\nThis is not enough - additionally to conditionally adding dependency one would also need to change code to conditionally (`#ifdef WEBRTC_INCLUDE_INTERNAL_AUDIO_DEVICE`) include `create_audio_device_module.h` and conditionally call it.\n\n(I\u0027m a bit unsure what would be the best way forward. personally prefer less of those gn and #ifdef conditions, so may be we do not need to support rtc_include_tests\u003dtrue \u0026\u0026 rtc_include_internal_audio_device\u003dfalse)",
+      "revId": "9f52a51c2c274ca414012300fb3a2e3ce07cffdc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
