@@ -87,6 +87,24 @@
       "parentUuid": "942b748d_93e3b48b",
       "revId": "9f52a51c2c274ca414012300fb3a2e3ce07cffdc",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bd1f41_250d71da",
+        "filename": "modules/audio_device/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 6305
+      },
+      "writtenOn": "2025-06-18T19:08:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "751ba166_eac25d9b",
+      "revId": "9f52a51c2c274ca414012300fb3a2e3ce07cffdc",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
