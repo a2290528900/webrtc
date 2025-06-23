@@ -28,14 +28,6 @@
       }
     }
   },
-  'crosshatch': {
-    'swarming': {
-      'dimensions': {
-        'device_type': 'crosshatch',
-        'os': 'Android',
-      },
-    },
-  },
   # Hack to use the test-launcher-summary-output flag + emulator folders for gtest-output
   # but it's currently the only way to get the file out of the emulator.
   'fuchsia-gtest-output': {
@@ -93,6 +85,9 @@
       ],
     },
   },
+  'isolate_profile_data': {
+    'isolate_profile_data': True
+  },
   'limited-capacity': {
     # Sometimes there are multiple tests that can be run only on one machine.
     # We need to increase timeouts so the tests dont expire before the machine is freed.
@@ -142,6 +137,15 @@
     'swarming': {
       'dimensions': {
         'os': 'Ubuntu-18.04',
+      }
+    }
+  },
+  'panther_on_14': {
+    'swarming': {
+      'dimensions': {
+        'device_type': 'panther',
+        'device_os': 'AP2A.240705.004',  # Android 14
+        'os': 'Android'
       }
     }
   },
@@ -243,14 +247,6 @@
       'hard_timeout': 10800,
       'io_timeout': 10800,
     },
-  },
-  'walleye': {
-    'swarming': {
-      'dimensions': {
-        'device_type': 'walleye',
-        'os': 'Android'
-      }
-    }
   },
   'win11': {
     'swarming': {
