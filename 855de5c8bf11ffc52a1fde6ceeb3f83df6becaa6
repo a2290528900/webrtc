@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd22d434_ffd22389",
+        "filename": "video/corruption_detection/halton_frame_sampler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-06-23T14:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "084ce72e_e9b73a4c",
+      "revId": "855de5c8bf11ffc52a1fde6ceeb3f83df6becaa6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "218cc7b6_9608b53a",
@@ -35,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "645f1cec_37770d8c",
+        "filename": "video/corruption_detection/halton_frame_sampler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-06-23T14:01:26Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to do anything in this struct specifically, but added CHECKs in `GetFiltereElement`.",
+      "parentUuid": "218cc7b6_9608b53a",
+      "revId": "855de5c8bf11ffc52a1fde6ceeb3f83df6becaa6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "781ebb75_108e0fc6",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-06-23T13:55:05Z",
       "side": 1,
       "message": "199-\u003e99?",
+      "revId": "855de5c8bf11ffc52a1fde6ceeb3f83df6becaa6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f75eb85_a6ab430a",
+        "filename": "video/corruption_detection/halton_frame_sampler_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-06-23T14:01:26Z",
+      "side": 1,
+      "message": "Yes :)",
+      "parentUuid": "781ebb75_108e0fc6",
       "revId": "855de5c8bf11ffc52a1fde6ceeb3f83df6becaa6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
