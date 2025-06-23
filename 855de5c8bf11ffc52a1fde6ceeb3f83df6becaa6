@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084ce72e_e9b73a4c",
+        "filename": "video/corruption_detection/halton_frame_sampler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-06-23T13:55:05Z",
+      "side": 1,
+      "message": "planeds -\u003e planes",
+      "revId": "855de5c8bf11ffc52a1fde6ceeb3f83df6becaa6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218cc7b6_9608b53a",
+        "filename": "video/corruption_detection/halton_frame_sampler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-06-23T13:55:05Z",
+      "side": 1,
+      "message": "Do we want to ensure that `selected_component \u003c num_components`?",
+      "revId": "855de5c8bf11ffc52a1fde6ceeb3f83df6becaa6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "781ebb75_108e0fc6",
+        "filename": "video/corruption_detection/halton_frame_sampler_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 17594
+      },
+      "writtenOn": "2025-06-23T13:55:05Z",
+      "side": 1,
+      "message": "199-\u003e99?",
+      "revId": "855de5c8bf11ffc52a1fde6ceeb3f83df6becaa6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
