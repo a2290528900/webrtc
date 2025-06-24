@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ce9495_afb4dfa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 20299
+      },
+      "writtenOn": "2025-06-24T14:34:49Z",
+      "side": 1,
+      "message": "lgtm - (It seems I don\u0027t have permissions to +1)",
+      "revId": "b7393296ed4f5e013130039ca7d83222508f29cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
