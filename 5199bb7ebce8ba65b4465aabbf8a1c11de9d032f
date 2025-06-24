@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e616900_fae50c86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-06-24T10:02:48Z",
+      "side": 1,
+      "message": "Looks good in general. I realize this might not be easy, but is it possible to add tests for the new functionality in full_screen_win_application_handler.cc and wgc_capturer_win.cc with reasonable effort?",
+      "revId": "5199bb7ebce8ba65b4465aabbf8a1c11de9d032f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "978eee4b_5d02c5b0",
+        "filename": "modules/desktop_capture/win/wgc_capturer_win.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-06-24T10:02:48Z",
+      "side": 1,
+      "message": "Can you add some comments explaining what\u0027s going on here?",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 3
+      },
+      "revId": "5199bb7ebce8ba65b4465aabbf8a1c11de9d032f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
