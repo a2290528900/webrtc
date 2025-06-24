@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8cbfaa5_0de5f59e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-06-24T12:15:09Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4e616900_fae50c86",
+      "revId": "5199bb7ebce8ba65b4465aabbf8a1c11de9d032f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "978eee4b_5d02c5b0",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-24T10:02:48Z",
       "side": 1,
       "message": "Can you add some comments explaining what\u0027s going on here?",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 3
+      },
+      "revId": "5199bb7ebce8ba65b4465aabbf8a1c11de9d032f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1920fc4e_5330280f",
+        "filename": "modules/desktop_capture/win/wgc_capturer_win.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 20324
+      },
+      "writtenOn": "2025-06-24T12:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "978eee4b_5d02c5b0",
       "range": {
         "startLine": 254,
         "startChar": 0,
