@@ -135,6 +135,7 @@ class WebRtcAudioRecord {
       if (Build.VERSION.SDK_INT >= 24) {
         audioTimestamp = new AudioTimestamp();
       }
+      boolean firstDataRecorded = false;
       while (keepAlive) {
         int bytesRead = audioRecord.read(byteBuffer, byteBuffer.capacity());
         if (bytesRead == byteBuffer.capacity()) {
@@ -153,7 +154,8 @@ class WebRtcAudioRecord {
                 captureTimeNs = audioTimestamp.nanoTime;
               }
             }
-            nativeDataIsRecorded(nativeAudioRecord, bytesRead, captureTimeNs);
+            nativeDataIsRecorded(nativeAudioRecord, bytesRead, captureTimeNs, !firstDataRecorded);
+            firstDataRecorded = true;
           }
           if (audioSamplesReadyCallback != null) {
             // Copy the entire byte buffer array. The start of the byteBuffer is not necessarily
