@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28651899_369dee8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-30T09:44:18Z",
+      "side": 1,
+      "message": "Please expand WGC on first usage.",
+      "revId": "27f1817f668fedf6bb3d7d25fae7781643cbb7d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf1398f_96e08b77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-30T09:44:18Z",
+      "side": 1,
+      "message": "Feels somewhat incomplete - but I\u0027ll give it a +1 to permit further progress.\nIn particular the UMA updates look like they\u0027re missing (but don\u0027t understand how the tests can pass without them).",
+      "revId": "27f1817f668fedf6bb3d7d25fae7781643cbb7d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb58016c_e2539c62",
+        "filename": "modules/desktop_capture/win/wgc_capturer_win.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-30T09:44:18Z",
+      "side": 1,
+      "message": "Style nit: shouldn\u0027t FullScreen be capitalized as two words?",
+      "revId": "27f1817f668fedf6bb3d7d25fae7781643cbb7d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5483c77_0da3d110",
+        "filename": "modules/desktop_capture/win/wgc_capturer_win_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-30T09:44:18Z",
+      "side": 1,
+      "message": "I can\u0027t see anywhere in the new code where this is updated - just in the test.",
+      "revId": "27f1817f668fedf6bb3d7d25fae7781643cbb7d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4671b66_2442ca85",
+        "filename": "modules/desktop_capture/win/wgc_capturer_win_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-30T09:44:18Z",
+      "side": 1,
+      "message": "Same is true for this one.",
+      "revId": "27f1817f668fedf6bb3d7d25fae7781643cbb7d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
