@@ -88,6 +88,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7838e80c_ddc0bc14",
+        "filename": "modules/desktop_capture/win/wgc_capturer_win.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-30T10:40:52Z",
+      "side": 1,
+      "message": "Changing the spelling of UMAs is just making trouble - they support renames badly.\n\nAcknowledged",
+      "parentUuid": "40675906_3f4e41b7",
+      "revId": "27f1817f668fedf6bb3d7d25fae7781643cbb7d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5483c77_0da3d110",
@@ -123,6 +141,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f48d371_f9b13264",
+        "filename": "modules/desktop_capture/win/wgc_capturer_win_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-30T10:40:52Z",
+      "side": 1,
+      "message": "LogDesktopCapturerFullscreenDetectorUsage? Ah, that\u0027s what confused me - you introduce a char const to hold the name, but then you never use it in an UMA call...",
+      "parentUuid": "dfe9e05e_4548959c",
+      "revId": "27f1817f668fedf6bb3d7d25fae7781643cbb7d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4671b66_2442ca85",
@@ -136,6 +172,24 @@
       "writtenOn": "2025-06-30T09:44:18Z",
       "side": 1,
       "message": "Same is true for this one.",
+      "revId": "27f1817f668fedf6bb3d7d25fae7781643cbb7d9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ae21e4_2aa504ff",
+        "filename": "modules/desktop_capture/win/wgc_capturer_win_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-06-30T10:40:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d4671b66_2442ca85",
       "revId": "27f1817f668fedf6bb3d7d25fae7781643cbb7d9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
