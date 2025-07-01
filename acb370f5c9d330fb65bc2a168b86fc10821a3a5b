@@ -39,6 +39,30 @@
       },
       "revId": "acb370f5c9d330fb65bc2a168b86fc10821a3a5b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33928eb5_7cbc9966",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T16:08:21Z",
+      "side": 1,
+      "message": "bad copy paste but then the config is not required anymore.",
+      "parentUuid": "80965176_3f3687af",
+      "range": {
+        "startLine": 1532,
+        "startChar": 37,
+        "endLine": 1532,
+        "endChar": 50
+      },
+      "revId": "acb370f5c9d330fb65bc2a168b86fc10821a3a5b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
