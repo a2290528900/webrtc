@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5019bc42_75dc2ff6",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-07-01T04:44:20Z",
+      "side": 0,
+      "message": "why is this removed ?\nif it still should be here...maybe instead modify the implementation ?",
+      "range": {
+        "startLine": 1531,
+        "startChar": 13,
+        "endLine": 1531,
+        "endChar": 35
+      },
+      "revId": "c7bcf5ba9aaa3d8e769a74fdfa86aaa3faeb384e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
