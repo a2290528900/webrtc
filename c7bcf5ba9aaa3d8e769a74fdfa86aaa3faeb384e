@@ -22,6 +22,30 @@
       },
       "revId": "c7bcf5ba9aaa3d8e769a74fdfa86aaa3faeb384e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f2e46d4_aaeac1d6",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-01T15:26:58Z",
+      "side": 0,
+      "message": "I thought that since this is only settable from field trial now it can not change during the runtime so would be copied from the existing configuration.\nBut it is not.\n\nWell, at least less comments and lines ;-)",
+      "parentUuid": "5019bc42_75dc2ff6",
+      "range": {
+        "startLine": 1531,
+        "startChar": 13,
+        "endLine": 1531,
+        "endChar": 35
+      },
+      "revId": "c7bcf5ba9aaa3d8e769a74fdfa86aaa3faeb384e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
