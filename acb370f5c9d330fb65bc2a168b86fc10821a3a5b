@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d65954_ca50a20c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-07-01T16:03:18Z",
+      "side": 1,
+      "message": "with a comment...",
+      "revId": "acb370f5c9d330fb65bc2a168b86fc10821a3a5b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80965176_3f3687af",
+        "filename": "pc/peer_connection.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-07-01T16:03:18Z",
+      "side": 1,
+      "message": "not sure if this change is on purpose...or what it is intended to do or why.",
+      "range": {
+        "startLine": 1532,
+        "startChar": 37,
+        "endLine": 1532,
+        "endChar": 50
+      },
+      "revId": "acb370f5c9d330fb65bc2a168b86fc10821a3a5b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
