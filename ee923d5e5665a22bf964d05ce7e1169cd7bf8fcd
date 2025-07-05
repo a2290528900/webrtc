@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18147d1f_64af62f4",
+        "filename": "rtc_base/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-05T13:32:17Z",
+      "side": 1,
+      "message": "Evan, I think in `base64` we have an issue that can lead to ODR violations and the issues on Android bots is a sign of that.\n\nI suspect the issue is:\n\n```\n$ gn path out/AndroidRel/ //rtc_base:rusty_base64_unittest //rtc_base:base64 --all\n//rtc_base:rusty_base64_unittest --[private]--\u003e\n//rtc_base:rusty_base64_unittest__library --[private]--\u003e\n//test:test_main --[private]--\u003e\n//test:test_main_lib --[private]--\u003e\n//rtc_base:ssl_adapter --[private]--\u003e\n//rtc_base:ssl --[private]--\u003e\n//rtc_base:base64\n```\n\nSo I was thinking to make `base64` able to either compile base.cc or depend on `rusty_base64`, but when I try that I get:\n\n```\n[46/53] 11.82s F LINK ./webrtc_lib_link_test\nFAILED: 1872aca4-fdd7-40fc-a4b7-5ab95e1e2432 \"./webrtc_lib_link_test\" LINK ./webrtc_lib_link_test\nerr: exit\u003d1\n\"vpython3\" \"../../build/toolchain/gcc_link_wrapper.py\" --output\u003d\"./webrtc_lib_link_test\" -- ../../third_party/llvm-build/Release+Asserts/bin/clang++ -Werror -fuse-ld\u003dlld -Wl,--fatal-warnings -Wl,--build-id\u003dfast -fPIC -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now -Wl,--color-diagnostics -Wl,--undefined-version -Wl,--no-call-graph-profile-sort --target\u003dx86_64-unknown-linux-gnu -no-canonical-prefixes -Wl,--gdb-index -Wl,-z,defs -Wl,--as-needed -nostdlib++ --sysroot\u003d../../build/linux/debian_bullseye_amd64-sysroot -rdynamic -pie -Wl,--disable-new-dtags -o \"./webrtc_lib_link_test\" -Wl,--start-group @\"./webrtc_lib_link_test.rsp\" -Wl,--end-group   ../../third_party/llvm-build/Release+Asserts/lib/clang/21/lib/x86_64-unknown-linux-gnu/libclang_rt.builtins.a -ldl -lpthread -lrt -lX11 -lgio-2.0 -lglib-2.0 -lgobject-2.0 -lm -lz -lXcomposite -lXdamage -lXext -lXfixes -lXrandr -lXrender -lXtst -lgbm -ldrm -Wl,--start-group  -Wl,--end-group \nbuild step: link \"./webrtc_lib_link_test\"\nsiso_rule: clang/link\nstderr:\nld.lld: error: base64.rs.o: DWARF unit at offset 0x00000000 has unsupported version 0, supported are 2-5\nld.lld: error: undefined symbol: webrtc$cxxbridge1$rs_base64_encode\n\u003e\u003e\u003e referenced by base64.rs.cc\n\u003e\u003e\u003e               base64.rs.o:(webrtc::rs_base64_encode(rust::cxxbridge1::Slice\u003cunsigned char const\u003e)) in archive obj/libwebrtc.a\n\nld.lld: error: undefined symbol: webrtc$cxxbridge1$rs_base64_decode\n\u003e\u003e\u003e referenced by base64.rs.cc\n\u003e\u003e\u003e               base64.rs.o:(webrtc::rs_base64_decode(rust::cxxbridge1::Slice\u003cunsigned char const\u003e, webrtc::Base64DecodeOptions, std::__Cr::basic_string\u003cchar, std::__Cr::char_traits\u003cchar\u003e, std::__Cr::allocator\u003cchar\u003e\u003e\u0026)) in archive obj/libwebrtc.a\n\nld.lld: error: cxx.o: DWARF unit at offset 0x00000000 has unsupported version 0, supported are 2-5\nld.lld: error: undefined symbol: cxxbridge1$string$new\n\u003e\u003e\u003e referenced by cxx.cc\n\u003e\u003e\u003e               cxx.o:(rust::cxxbridge1::String::String()) in archive obj/libwebrtc.a\n\u003e\u003e\u003e referenced by cxx.cc\n\u003e\u003e\u003e               cxx.o:(rust::cxxbridge1::String::String(rust::cxxbridge1::String\u0026\u0026)) in archive obj/libwebrtc.a\n\u003e\u003e\u003e referenced by cxx.cc\n\u003e\u003e\u003e               cxx.o:(rust::cxxbridge1::String::operator\u003d(rust::cxxbridge1::String\u0026\u0026) \u0026) in archive obj/libwebrtc.a\n```\n\nI haven\u0027t yet find out what is happening here. I tried to add the base64 rust targets to `webrtc_lib_link_test` but that doesn\u0027t help.",
+      "range": {
+        "startLine": 1827,
+        "startChar": 0,
+        "endLine": 1844,
+        "endChar": 1
+      },
+      "revId": "ee923d5e5665a22bf964d05ce7e1169cd7bf8fcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
