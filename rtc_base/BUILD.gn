@@ -1835,6 +1835,12 @@ rtc_library("base64") {
     "//third_party/abseil-cpp/absl/strings",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
+
+  # if (rtc_rusty_base64) {
+  #   deps += [ ":rusty_base64" ]
+  # } else {
+  #   sources += [ "base64.cc" ]
+  # }
 }
 
 if (rtc_rusty_base64) {
