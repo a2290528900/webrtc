@@ -94,6 +94,30 @@
       },
       "revId": "ee923d5e5665a22bf964d05ce7e1169cd7bf8fcd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e372006_5316c551",
+        "filename": "rtc_base/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-07T14:19:42Z",
+      "side": 1,
+      "message": "I can try but that this is a different issue.\n\nMy concern is that WebRTC code can access 2 versions of `webrtc::Base64Encode` because their definitions are not exclusive based on the build flag.",
+      "parentUuid": "082e9b71_f921107d",
+      "range": {
+        "startLine": 1827,
+        "startChar": 0,
+        "endLine": 1844,
+        "endChar": 1
+      },
+      "revId": "ee923d5e5665a22bf964d05ce7e1169cd7bf8fcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
