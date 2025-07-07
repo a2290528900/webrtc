@@ -70,6 +70,30 @@
       },
       "revId": "ee923d5e5665a22bf964d05ce7e1169cd7bf8fcd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "082e9b71_f921107d",
+        "filename": "rtc_base/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 18444
+      },
+      "writtenOn": "2025-07-07T14:16:11Z",
+      "side": 1,
+      "message": "I don\u0027t think that having that in the test base is OK. How many tests fail if we remove that part? Can we make a new binary or an optional define for that case?",
+      "parentUuid": "fef09ef7_eb98bfc1",
+      "range": {
+        "startLine": 1827,
+        "startChar": 0,
+        "endLine": 1844,
+        "endChar": 1
+      },
+      "revId": "ee923d5e5665a22bf964d05ce7e1169cd7bf8fcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
