@@ -46,6 +46,30 @@
       },
       "revId": "ee923d5e5665a22bf964d05ce7e1169cd7bf8fcd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef09ef7_eb98bfc1",
+        "filename": "rtc_base/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-07-07T13:56:34Z",
+      "side": 1,
+      "message": "It is because of https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/test/test_main_lib.cc;l\u003d150-152;drc\u003d50e4b6ac2757b4881faf8dc029103dda7e28017e.\n\nI think it is legit but the risk of ODR remains since there are 2 implementations of `webrtc::Base64Encode`.",
+      "parentUuid": "4046173f_e07e7929",
+      "range": {
+        "startLine": 1827,
+        "startChar": 0,
+        "endLine": 1844,
+        "endChar": 1
+      },
+      "revId": "ee923d5e5665a22bf964d05ce7e1169cd7bf8fcd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
