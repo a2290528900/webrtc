@@ -16,6 +16,23 @@
       "message": "one of the last remaining directories \\o/",
       "revId": "17e0d1079c10de64b508dc9d33902c5d1b0cbdf2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1ac4f4_b29921db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-10T22:05:24Z",
+      "side": 1,
+      "message": "actually adding reviewers helps :-)",
+      "revId": "17e0d1079c10de64b508dc9d33902c5d1b0cbdf2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
