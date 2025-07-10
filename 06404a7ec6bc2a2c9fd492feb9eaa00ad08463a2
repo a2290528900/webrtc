@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6056b0_7db8fb56",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1238,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-10T16:01:44Z",
+      "side": 1,
+      "message": "Should I add a killswitch here (and in similar places)? Or can you help with a rollout trial",
+      "revId": "06404a7ec6bc2a2c9fd492feb9eaa00ad08463a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

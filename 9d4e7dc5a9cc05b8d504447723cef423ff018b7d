@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "551735c9_0a0a8df7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-10T16:01:44Z",
+      "side": 1,
+      "message": "sprang: if you can help find the right reviewers for vpx and and libaom that would be great. Until then bots won\u0027t run.\n\nI\u0027ll see if we can add an exclusion for Mozilla based on the build_with_mozilla GN arg. Doesn\u0027t seem to translate into a define...",
+      "revId": "9d4e7dc5a9cc05b8d504447723cef423ff018b7d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
