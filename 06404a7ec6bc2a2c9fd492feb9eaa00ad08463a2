@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1716dcd6_462c1f47",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-10T16:16:40Z",
+      "side": 1,
+      "message": "Either reuturn const reference, or better just value.",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "42cb42ea_d563b1e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video/encoded_image.h",
+              "range": {
+                "startLine": 270,
+                "startChar": 0,
+                "endLine": 271,
+                "endChar": 0
+              },
+              "replacement": "  std::optional\u003cPsnr\u003e psnr() const { return psnr_; }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "06404a7ec6bc2a2c9fd492feb9eaa00ad08463a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b6056b0_7db8fb56",
         "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
         "patchSetId": 28
@@ -14,6 +55,74 @@
       "writtenOn": "2025-07-10T16:01:44Z",
       "side": 1,
       "message": "Should I add a killswitch here (and in similar places)? Or can you help with a rollout trial",
+      "revId": "06404a7ec6bc2a2c9fd492feb9eaa00ad08463a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa06463_d5c907af",
+        "filename": "modules/video_coding/utility/frame_sampler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-10T16:16:40Z",
+      "side": 1,
+      "message": "have you checked if this works fine when RTP timestamp wraps around?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 73
+      },
+      "revId": "06404a7ec6bc2a2c9fd492feb9eaa00ad08463a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac380df9_81e7f45d",
+        "filename": "modules/video_coding/utility/frame_sampler.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-10T16:16:40Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Copy_Constructors\n\n“Every class\u0027s public interface must make clear which copy and move operations the class supports. This should usually take the form of explicitly declaring and/or deleting the appropriate operations in the public section of the declaration.”",
+      "fixSuggestions": [
+        {
+          "fixId": "347f5868_2aebfc4b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/utility/frame_sampler.h",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 0
+              },
+              "replacement": "  FrameSampler(const FrameSampler\u0026) \u003d delete;\n  FrameSampler\u0026 operator\u003d(const FrameSampler\u0026) \u003d delete;\n"
+            },
+            {
+              "path": "modules/video_coding/utility/frame_sampler.h",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 32,
+                "endChar": 0
+              },
+              "replacement": "  \n"
+            }
+          ]
+        }
+      ],
       "revId": "06404a7ec6bc2a2c9fd492feb9eaa00ad08463a2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
