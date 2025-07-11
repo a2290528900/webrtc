@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e6a91d_479954a5",
+        "filename": "modules/video_coding/utility/frame_sampler_unittest.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-07-11T14:14:38Z",
+      "side": 1,
+      "message": "nit: counting to 8 is hard, counting to 4 is easier. May use separator :\n0xffff\u0027ffff",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2c6bb62a_c442d7f9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/utility/frame_sampler_unittest.cc",
+              "range": {
+                "startLine": 43,
+                "startChar": 0,
+                "endLine": 44,
+                "endChar": 0
+              },
+              "replacement": "  frame.set_rtp_timestamp(0xffff\u0027ffff - 4000);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8e5c9eb51fb8f35a2e92003c2f268e58a7e22d5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
