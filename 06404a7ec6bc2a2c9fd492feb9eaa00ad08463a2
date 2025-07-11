@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e5b6dc_382aad45",
+        "filename": "api/video/encoded_image.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-11T14:09:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1716dcd6_462c1f47",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 27
+      },
+      "revId": "06404a7ec6bc2a2c9fd492feb9eaa00ad08463a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b6056b0_7db8fb56",
@@ -72,6 +96,30 @@
       "writtenOn": "2025-07-10T16:16:40Z",
       "side": 1,
       "message": "have you checked if this works fine when RTP timestamp wraps around?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 73
+      },
+      "revId": "06404a7ec6bc2a2c9fd492feb9eaa00ad08463a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ba40a9_47041ef7",
+        "filename": "modules/video_coding/utility/frame_sampler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-11T14:09:43Z",
+      "side": 1,
+      "message": "Of course it did not... thanks for catching that! Everything that deals with rtp timestamps or sequence numbers should have a unit test.\n\nFortunately the RTP timestamp comparison allows formulating that nicely.\n(scratching my head whether the wraparound is correct though...)",
+      "parentUuid": "9aa06463_d5c907af",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -123,6 +171,24 @@
           ]
         }
       ],
+      "revId": "06404a7ec6bc2a2c9fd492feb9eaa00ad08463a2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e39de2f_48bab2ee",
+        "filename": "modules/video_coding/utility/frame_sampler.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-11T14:09:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac380df9_81e7f45d",
       "revId": "06404a7ec6bc2a2c9fd492feb9eaa00ad08463a2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
