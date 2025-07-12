@@ -16,6 +16,24 @@
       "message": "WDYT about excluding screen sharing, i.e.\n  (encoder_settings_-\u003emode !\u003d VideoCodecMode::kScreensharing)\nPSNR might not make sense for that kind of content and/or be vastly more expensive.",
       "revId": "fdb488c479adcffd1a2865c84fa4309ba00da439",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3637e08c_8431260e",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-07-12T07:46:56Z",
+      "side": 1,
+      "message": "Oh I think it totally makes sense, but you are right in that it might be expensive.\nAny chance you could run some benchmarks and provide ballpark estimates of the CPU cost increase for 1fps sampling using the different codec implementations at say, QVGA/VGA/HD/FHD/4k?\nBased on that we could set different thresholds if needed.",
+      "parentUuid": "6dcb6d48_1233b8ef",
+      "revId": "fdb488c479adcffd1a2865c84fa4309ba00da439",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
