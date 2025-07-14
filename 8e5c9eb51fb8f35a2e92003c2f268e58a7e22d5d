@@ -40,6 +40,30 @@
       ],
       "revId": "8e5c9eb51fb8f35a2e92003c2f268e58a7e22d5d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b58a5db2_b95da6cb",
+        "filename": "modules/video_coding/utility/frame_sampler_unittest.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-14T21:31:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7e6a91d_479954a5",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "8e5c9eb51fb8f35a2e92003c2f268e58a7e22d5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

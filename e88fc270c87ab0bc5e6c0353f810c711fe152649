@@ -16,6 +16,24 @@
       "message": "generally looks good, but have some of the dependencies doesn\u0027t seem to have landed, e.g. the libaom one. Is that a prerequisite?",
       "revId": "e88fc270c87ab0bc5e6c0353f810c711fe152649",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bd74b44_3e0d71c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-14T21:31:51Z",
+      "side": 1,
+      "message": "We should land with as much codec support as possible. I hope the libaom and libvpx changes are uncontroversial but wanted to wait if we actually get this into the spec before landing the code.\n\nFor hardware the Intel folks reached out and in particular Mac has HW support.",
+      "parentUuid": "a14f3ee2_ad015124",
+      "revId": "e88fc270c87ab0bc5e6c0353f810c711fe152649",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
