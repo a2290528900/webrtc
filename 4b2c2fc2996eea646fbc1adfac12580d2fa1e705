@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2b2110_a938bfe3",
+        "filename": "logging/rtc_event_log/dependency_descriptor_encoder_decoder_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2025-07-15T08:57:53Z",
+      "side": 0,
+      "message": "IWYU pragma: keep, as above?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 63
+      },
+      "revId": "4b2c2fc2996eea646fbc1adfac12580d2fa1e705",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
