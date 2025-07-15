@@ -22,6 +22,30 @@
       },
       "revId": "4b2c2fc2996eea646fbc1adfac12580d2fa1e705",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "942a2aec_d5ce0115",
+        "filename": "logging/rtc_event_log/dependency_descriptor_encoder_decoder_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-15T14:37:54Z",
+      "side": 0,
+      "message": "Interesting. Symbols from there are used and now get pulled transitively via the .h file. So why...\n\nbut yeah, lets just keep it ;-)",
+      "parentUuid": "ad2b2110_a938bfe3",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 63
+      },
+      "revId": "4b2c2fc2996eea646fbc1adfac12580d2fa1e705",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
