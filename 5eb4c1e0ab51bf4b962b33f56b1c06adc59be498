@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5e7852_2b9113d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-15T05:45:14Z",
+      "side": 1,
+      "message": "Storing Environment rather than TQF seems consistent with what we do in general.",
+      "revId": "5eb4c1e0ab51bf4b962b33f56b1c06adc59be498",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
