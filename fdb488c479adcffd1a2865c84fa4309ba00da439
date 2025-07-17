@@ -52,6 +52,24 @@
       "parentUuid": "3637e08c_8431260e",
       "revId": "fdb488c479adcffd1a2865c84fa4309ba00da439",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a3e7c3_a9f1e8e2",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-17T04:33:45Z",
+      "side": 1,
+      "message": "What I found relatively effective was to sample every frame for 60 seconds, followed by not sampling it for another 60 seconds, rinse repeat.\n\nI did not see a visual difference in totalEncodeTime/framesEncoded even for 1080p AV1 but some webrtc-internals extraction of the absolute values made the difference visible. Attached spreadsheet screenshot to the bug, let me know if you want the raw data.",
+      "parentUuid": "64b1338e_b583f2d6",
+      "revId": "fdb488c479adcffd1a2865c84fa4309ba00da439",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
