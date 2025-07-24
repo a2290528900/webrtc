@@ -11,6 +11,8 @@
 #ifndef MODULES_AUDIO_DEVICE_WIN_AUDIO_DEVICE_CORE_WIN_H_
 #define MODULES_AUDIO_DEVICE_WIN_AUDIO_DEVICE_CORE_WIN_H_
 
+#if (_MSC_VER >= 1400)  // only include for VS 2005 and higher
+
 #include <wmcodecdsp.h>  // CLSID_CWMAudioAEC
 //(must be before audioclient.h)
 
@@ -289,6 +291,8 @@ class AudioDeviceWindowsCore : public AudioDeviceGeneric {
   uint16_t _inputDeviceIndex;
   uint16_t _outputDeviceIndex;
 };
+
+#endif  // #if (_MSC_VER >= 1400)
 
 }  // namespace webrtc
 
