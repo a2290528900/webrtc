@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9e8e41_e1433f7e",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1783,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-25T20:51:56Z",
+      "side": 1,
+      "message": "What I meant here is that the structure is different, VP9 does the loop elsewhere (because of SVC) and the call GetEncodedLayerFrame with the FRAME_PKT while VP8 does it closer to where PSNR is gathered.",
+      "revId": "edd3ec4250a6d6e1eb68c24fbae110da4f5faba0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b98156_8ccdc346",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1786,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-25T20:51:56Z",
+      "side": 1,
+      "message": "Both of these oddities are much easier to demonstrate when this whole thing has landed.",
+      "revId": "edd3ec4250a6d6e1eb68c24fbae110da4f5faba0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

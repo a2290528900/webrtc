@@ -34,6 +34,24 @@
       "parentUuid": "a14f3ee2_ad015124",
       "revId": "e88fc270c87ab0bc5e6c0353f810c711fe152649",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b844079_cbc9eb54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-25T20:51:56Z",
+      "side": 1,
+      "message": "gated on VPX_EFLAG_CALCULATE_PSNR et al so it compiles now even when someone has not updated libvpx/libaom.\n\nShould I add a rtc_enable_psnr_stats defaulting to build_with_chromium and gate more to make it easier for downstream users?",
+      "parentUuid": "1bd74b44_3e0d71c7",
+      "revId": "e88fc270c87ab0bc5e6c0353f810c711fe152649",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
