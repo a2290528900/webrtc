@@ -16,6 +16,23 @@
       "message": "LGTM, thank you! (you still need four Googler eyes though)",
       "revId": "536d7beb67c29b35bee8a2c6d0929c28a63a8dc0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9134293a_a45287eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5117
+      },
+      "writtenOn": "2025-07-28T07:35:50Z",
+      "side": 1,
+      "message": "hta@ please RS LGTM for a second vote.",
+      "revId": "536d7beb67c29b35bee8a2c6d0929c28a63a8dc0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
