@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28f79807_5a97927d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-28T20:19:37Z",
+      "side": 1,
+      "message": "nacl begone? ;-)",
+      "revId": "5d433124dec94ab335b4f22e08d7b8bf0cfe39e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e1a8a7_5b32b34e",
+        "filename": "g3doc/supported-platforms-and-compilers.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-28T20:19:37Z",
+      "side": 1,
+      "message": "drive-by docfix from https://webrtc-review.googlesource.com/c/src/+/400240",
+      "revId": "5d433124dec94ab335b4f22e08d7b8bf0cfe39e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
