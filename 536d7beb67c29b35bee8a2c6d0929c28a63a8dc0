@@ -33,6 +33,40 @@
       "message": "hta@ please RS LGTM for a second vote.",
       "revId": "536d7beb67c29b35bee8a2c6d0929c28a63a8dc0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3c7de2_7a3f337c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-28T11:43:47Z",
+      "side": 1,
+      "message": "+1 since other reviewers working more closely with PipeWire like it.",
+      "revId": "536d7beb67c29b35bee8a2c6d0929c28a63a8dc0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a8f3af_25d6b14c",
+        "filename": "modules/video_capture/linux/pipewire_session.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-28T11:43:47Z",
+      "side": 1,
+      "message": "These forward references look odd.\nIf this is waiting for a refactoring wrt SPA headers, please add a TODO: bug entry to it, so that we can keep track of getting them deleted again.",
+      "revId": "536d7beb67c29b35bee8a2c6d0929c28a63a8dc0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
