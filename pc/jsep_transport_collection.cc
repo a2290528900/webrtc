@@ -166,7 +166,9 @@ void JsepTransportCollection::RegisterTransport(
     std::unique_ptr<JsepTransport> transport) {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   SetTransportForMid(mid, transport.get());
-  jsep_transports_by_name_[mid] = std::move(transport);
+  auto ret = jsep_transports_by_name_.insert(
+      std::make_pair(mid, std::move(transport)));
+  RTC_DCHECK(ret.second) << "Transport was already registered";
   RTC_DCHECK(IsConsistent());
 }
 
@@ -201,7 +203,20 @@ const JsepTransport* JsepTransportCollection::GetTransportByName(
     const std::string& transport_name) const {
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   auto it = jsep_transports_by_name_.find(transport_name);
-  return (it == jsep_transports_by_name_.end()) ? nullptr : it->second.get();
+  const JsepTransport* ret =
+      (it == jsep_transports_by_name_.end()) ? nullptr : it->second.get();
+
+  // TODO(tommi): Are the by mid and by transport maps the same?
+  const JsepTransport* by_mid = GetTransportForMid(transport_name);
+  if (ret) {
+    RTC_CHECK(by_mid == nullptr || by_mid == ret);
+    RTC_CHECK_EQ(transport_name, ret->mid());
+  } else {
+    if (by_mid) {
+      ret = by_mid;
+    }
+  }
+  return ret;
 }
 
 JsepTransport* JsepTransportCollection::GetTransportByName(

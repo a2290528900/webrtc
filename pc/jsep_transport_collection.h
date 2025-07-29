@@ -143,6 +143,7 @@ class JsepTransportCollection {
   RTC_NO_UNIQUE_ADDRESS SequenceChecker sequence_checker_{
       SequenceChecker::kDetached};
   // This member owns the JSEP transports.
+  // The key is the mid, aka transport_name, of the transport.
   std::map<std::string, std::unique_ptr<JsepTransport>> jsep_transports_by_name_
       RTC_GUARDED_BY(sequence_checker_);
 
