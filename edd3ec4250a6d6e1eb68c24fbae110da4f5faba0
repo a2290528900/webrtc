@@ -33,6 +33,24 @@
       "message": "Both of these oddities are much easier to demonstrate when this whole thing has landed.",
       "revId": "edd3ec4250a6d6e1eb68c24fbae110da4f5faba0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d60502_1429bbde",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1786,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-29T06:43:33Z",
+      "side": 1,
+      "message": "\"this is broken for\" -\u003e \"we should not try to do it in this case\"?",
+      "parentUuid": "39b98156_8ccdc346",
+      "revId": "edd3ec4250a6d6e1eb68c24fbae110da4f5faba0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

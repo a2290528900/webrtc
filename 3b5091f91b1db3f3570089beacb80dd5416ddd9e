@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84aba35e_4082ad5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-29T06:43:33Z",
+      "side": 1,
+      "message": "Seeing that this was fully approved at #24 and approved at #28, I\u0027ve just reviewed the changes since #28 and am applying my drive-by stamp. Still have to mark all comments as resolved and get another +1.",
+      "revId": "3b5091f91b1db3f3570089beacb80dd5416ddd9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8287ad5_0b3e3153",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1786,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-07-29T06:43:33Z",
+      "side": 1,
+      "message": "nit: which which -\u003e which",
+      "revId": "3b5091f91b1db3f3570089beacb80dd5416ddd9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
