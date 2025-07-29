@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8c5de7_aa2f4eef",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1783,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-29T17:28:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a9e8e41_e1433f7e",
+      "revId": "edd3ec4250a6d6e1eb68c24fbae110da4f5faba0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39b98156_8ccdc346",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-29T06:43:33Z",
       "side": 1,
       "message": "\"this is broken for\" -\u003e \"we should not try to do it in this case\"?",
+      "parentUuid": "39b98156_8ccdc346",
+      "revId": "edd3ec4250a6d6e1eb68c24fbae110da4f5faba0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab0ddce_894b0e10",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 1786,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-29T17:28:37Z",
+      "side": 1,
+      "message": "No, it just does not work for VP9 simulcast which is surprising. I traced that back to a comment in libvpx:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/libvpx/source/libvpx/vp9/vp9_cx_iface.c;l\u003d1541;drc\u003d99b6e0c14ba2ff4b37177af3a34c67f678af59d6;bpv\u003d1;bpt\u003d1\nIt seems surprising that \"svc\" is on for simulcast when using https://fippo.github.io/simulcast-playground/rid-as-mid?codec\u003dvp9\nAnd it isn\u0027t even \"for VP9 simulcast you must specify scalabilityMode for backward compat reasons\" so we have libvpx weirdness and webrtc weirdness ;-)\n\nActual VP9 SVC is a bit hard to test but IIRC orphis playground allowed it.",
       "parentUuid": "39b98156_8ccdc346",
       "revId": "edd3ec4250a6d6e1eb68c24fbae110da4f5faba0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"

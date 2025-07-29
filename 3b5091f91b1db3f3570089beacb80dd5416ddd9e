@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63da4ac2_0c003e31",
+        "filename": "modules/video_coding/codecs/h264/h264_encoder_impl.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-29T17:28:37Z",
+      "side": 1,
+      "message": "Note: iLayerNum is always 1 even for simulcast. Might be some SVC mode?",
+      "revId": "3b5091f91b1db3f3570089beacb80dd5416ddd9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8287ad5_0b3e3153",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-07-29T06:43:33Z",
       "side": 1,
       "message": "nit: which which -\u003e which",
+      "revId": "3b5091f91b1db3f3570089beacb80dd5416ddd9e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4013d9f_295f7747",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1786,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-29T17:28:37Z",
+      "side": 1,
+      "message": "takk!",
+      "parentUuid": "f8287ad5_0b3e3153",
       "revId": "3b5091f91b1db3f3570089beacb80dd5416ddd9e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
