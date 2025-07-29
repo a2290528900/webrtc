@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "072f6d69_100a96bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-07-29T14:44:40Z",
+      "side": 1,
+      "message": "No more funny hats... well, at least nacl-based ones ;-)",
+      "revId": "5d433124dec94ab335b4f22e08d7b8bf0cfe39e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a8e1a8a7_5b32b34e",
         "filename": "g3doc/supported-platforms-and-compilers.md",
         "patchSetId": 5
