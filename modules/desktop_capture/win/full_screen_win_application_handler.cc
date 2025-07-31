@@ -59,6 +59,25 @@ bool CheckWindowClassName(HWND window, const wchar_t* class_name) {
   return wcsncmp(buffer, class_name, classNameLength) == 0;
 }
 
+bool IsFullScreenWindowMode(HWND wnd) {
+  // Get the monitor where the window is located.
+  HMONITOR monitor = ::MonitorFromWindow(wnd, MONITOR_DEFAULTTONEAREST);
+  MONITORINFO monitor_info = {sizeof(monitor_info)};
+  if (!monitor || !::GetMonitorInfo(monitor, &monitor_info)){
+    return false;
+  }
+
+  // Check if the rectangle assocaited with the window is the same as that of the monitor.
+  RECT wnd_rect;
+  if (!::GetWindowRect(wnd, &wnd_rect) || !::EqualRect(&wnd_rect, &monitor_info.rcMonitor)) {
+    RTC_LOG(LS_ERROR) << "windows rect are not equal ";
+    return false;
+  }
+
+  // At last, the window style should not have WS_OVERLAPPEDWINDOW as the full screen window does not have a title bar or border. 
+  return !(::GetWindowLongPtr(wnd, GWL_STYLE) & WS_OVERLAPPEDWINDOW);
+}
+
 std::string WindowText(HWND window) {
   size_t len = ::GetWindowTextLength(window);
   if (len == 0) {
@@ -124,6 +143,10 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     return 0;
   }
 
+  bool is_overlapped =
+      ::GetWindowLong(original_window, GWL_STYLE) & WS_OVERLAPPEDWINDOW;
+  RTC_LOG(LS_ERROR) << "is_overlapped " << is_overlapped << "for source window "
+                    << GetSourceId();
   DesktopCapturer::SourceList powerpoint_windows = GetProcessWindows(
       window_list, WindowProcessId(original_window), original_window);
 
@@ -142,6 +165,9 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
   auto result = full_screen_detector_result_;
   for (const auto& source : powerpoint_windows) {
     HWND window = reinterpret_cast<HWND>(source.id);
+    is_overlapped = ::GetWindowLong(window, GWL_STYLE) & WS_OVERLAPPEDWINDOW;
+    RTC_LOG(LS_ERROR) << "is_overlapped " << is_overlapped << "for window "
+                      << source.id;
 
     // If another PowerPoint editor window with the same title exists, then we
     // don't use the heuristic as we don't know which editor has opened the
@@ -161,6 +187,8 @@ DesktopCapturer::SourceId FullScreenPowerPointHandler::FindFullScreenWindow(
     }
   }
   if (does_slide_show_exist) {
+    RTC_LOG(LS_ERROR) << "full_screen_slide_show_id "
+                      << full_screen_slide_show_id;
     if (!was_slide_show_created_after_capture_started_) {
       full_screen_slide_show_id = 0;
       result = FullScreenDetectorResult::kFailureDueToSlideShowWasNotChosen;
@@ -233,12 +261,9 @@ bool FullScreenPowerPointHandler::IsEditorWindow(HWND window) const {
 }
 
 bool FullScreenPowerPointHandler::IsSlideShowWindow(HWND window) const {
-  // TODO(https://crbug.com/409473386): Change this to use GetWindowLongPtr
-  // instead as recommended in the MS Windows API.
-  // https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getwindowlongptra
-  const bool has_minimize_or_maximize_buttons =
-      ::GetWindowLong(window, GWL_STYLE) & (WS_MINIMIZEBOX | WS_MAXIMIZEBOX);
-  return !has_minimize_or_maximize_buttons;
+  RTC_LOG(LS_ERROR) << "IsFullScreenWindowMode "
+                    << IsFullScreenWindowMode(window);
+  return CheckWindowClassName(window, L"screenClass") && IsFullScreenWindowMode(window);
 }
 
 class OpenOfficeApplicationHandler : public FullScreenApplicationHandler {
