@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1e865ac_b727980f",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-06T02:38:07Z",
+      "side": 1,
+      "message": "wait, that fixes only half the issue, it would still show `is  ECN capable`",
+      "parentUuid": "d781dc09_b06514b0",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "118aca91_ece46c3f",
         "filename": "test/peer_scenario/tests/l4s_test.cc",
         "patchSetId": 2
