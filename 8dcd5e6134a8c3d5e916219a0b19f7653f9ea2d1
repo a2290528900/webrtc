@@ -123,6 +123,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f86a10_4f37fa62",
+        "filename": "api/stats/rtcstats_objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-06T18:25:29Z",
+      "side": 1,
+      "message": "but that means JS will wrap at half what you would expect? Theoretical problem I hope...\n\nWent for int64_t and filed https://issues.webrtc.org/issues/436749996",
+      "parentUuid": "a73b4df8_e29a81b9",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f812d424_45f26fb0",
@@ -136,6 +154,24 @@
       "writtenOn": "2025-08-06T06:40:55Z",
       "side": 1,
       "message": "There\u0027s an issue with scope of this stat. Call is a level above RTP stream, and the stats are defined per RTP stream. (Unless the name of this class is misleading).\n\nThis may need a realignment of stats collection :-(",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66758f2b_2aa82962",
+        "filename": "audio/channel_receive.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-06T18:25:29Z",
+      "side": 1,
+      "message": "There are NACK stats which can not be per \"call\". I think it is just the naming that is wrong.\n\nThis should be renamed ChannelReceiveStatistics and ChannelSendStatistics (whose packetsSent should be packets_sent!) respectively. Will do as a follow-up but keeping open so I don\u0027t forget between now and submitting.",
+      "parentUuid": "f812d424_45f26fb0",
       "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -171,6 +207,24 @@
       "side": 1,
       "message": "Go with uint64_t.",
       "parentUuid": "d29d30d3_c13c64e3",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4189eb50_2b547cf3",
+        "filename": "audio/channel_receive.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-06T18:25:29Z",
+      "side": 1,
+      "message": "with int64_t.",
+      "parentUuid": "37bb85f1_bcecc7d1",
       "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -224,6 +278,75 @@
       "side": 1,
       "message": "Take out the space before \"ECN\" and the space before \"not\", and magic will happen.",
       "parentUuid": "a1e865ac_b727980f",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35c7e12_3d904b62",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-06T18:25:29Z",
+      "side": 1,
+      "message": "And the space before \"Transport\"! Which was a pattern in the test too.",
+      "parentUuid": "0de6d4a3_ddce8cb2",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9a85d0_7f33f6e9",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-06T18:25:29Z",
+      "side": 1,
+      "message": "hrm... the send side isn\u0027t optional. Should it be? Which goes back to the question of \"should we gate the send / receive stats on whether RFC8888 was negotiated? I think the easiest way (also in the spec) is to make that conditional on ccfbMessagesSent / ccfbMessagesReceived\"",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb34fade_813d7f6e",
+        "filename": "modules/rtp_rtcp/include/rtp_rtcp_defines.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-06T18:25:29Z",
+      "side": 1,
+      "message": "follow-up: don\u0027t use size_t for all of these!",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1085582_a30994b0",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-06T18:25:29Z",
+      "side": 1,
+      "message": "This feels like piling stats onto a test which does something else but... it is a useful test!",
       "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
