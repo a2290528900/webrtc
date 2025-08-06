@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08196afe_4f0dfaaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T06:40:55Z",
+      "side": 1,
+      "message": "Do check if scope of counters are right. I\u0027m not sure we\u0027re collecting the right numbers. Should be simple to make a test with multiple RTP streams and see that the packets aren\u0027t double-counted.",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a12b67b5_b3891054",
@@ -37,6 +54,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b2d23d4_f9beb82b",
+        "filename": "api/stats/rtcstats_objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T06:40:55Z",
+      "side": 1,
+      "message": "All byte and packet counters should be uint64s.",
+      "parentUuid": "a12b67b5_b3891054",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f812d424_45f26fb0",
+        "filename": "audio/channel_receive.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T06:40:55Z",
+      "side": 1,
+      "message": "There\u0027s an issue with scope of this stat. Call is a level above RTP stream, and the stats are defined per RTP stream. (Unless the name of this class is misleading).\n\nThis may need a realignment of stats collection :-(",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d29d30d3_c13c64e3",
         "filename": "audio/channel_receive.h",
         "patchSetId": 2
@@ -48,6 +100,24 @@
       "writtenOn": "2025-08-05T23:15:05Z",
       "side": 1,
       "message": "int size type and signedness, here and elsewhere. I assume it is int because `-1` was used as sentinel in \"legacy stats\"?",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37bb85f1_bcecc7d1",
+        "filename": "audio/channel_receive.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T06:40:55Z",
+      "side": 1,
+      "message": "Go with uint64_t.",
+      "parentUuid": "d29d30d3_c13c64e3",
       "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -83,6 +153,24 @@
       "side": 1,
       "message": "wait, that fixes only half the issue, it would still show `is  ECN capable`",
       "parentUuid": "d781dc09_b06514b0",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de6d4a3_ddce8cb2",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T06:40:55Z",
+      "side": 1,
+      "message": "Take out the space before \"ECN\" and the space before \"not\", and magic will happen.",
+      "parentUuid": "a1e865ac_b727980f",
       "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
