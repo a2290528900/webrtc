@@ -353,6 +353,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e95b33a_883ab0c4",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-06T20:02:49Z",
+      "side": 1,
+      "message": "Makes sense, updated! The rtcp bits require some thought (imo should be gated on negotiation) but here it is clear.",
+      "parentUuid": "6b182501_495f359b",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb34fade_813d7f6e",
