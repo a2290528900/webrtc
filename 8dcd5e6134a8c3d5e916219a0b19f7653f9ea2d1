@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "691f6693_8874cd16",
+        "filename": "audio/channel_receive.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T18:39:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "66758f2b_2aa82962",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d29d30d3_c13c64e3",
         "filename": "audio/channel_receive.h",
         "patchSetId": 2
@@ -313,6 +331,24 @@
       "writtenOn": "2025-08-06T18:25:29Z",
       "side": 1,
       "message": "hrm... the send side isn\u0027t optional. Should it be? Which goes back to the question of \"should we gate the send / receive stats on whether RFC8888 was negotiated? I think the easiest way (also in the spec) is to make that conditional on ccfbMessagesSent / ccfbMessagesReceived\"",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b182501_495f359b",
+        "filename": "media/base/media_channel.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T18:39:03Z",
+      "side": 1,
+      "message": "My thought when writing the spec was that zero is an indication that the counters were implemented, while \u003cmissing\u003e means that you have no idea what you\u0027re getting, the browser doesn\u0027t support that stat.",
+      "parentUuid": "1f9a85d0_7f33f6e9",
       "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },

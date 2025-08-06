@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c7496d6_83da15bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T18:39:03Z",
+      "side": 1,
+      "message": "Looks good to me now, but I don\u0027t think I agree with optionality.",
+      "revId": "3c1c2bb9ed085fce2ff54de85cfe99c7034e04ff",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
