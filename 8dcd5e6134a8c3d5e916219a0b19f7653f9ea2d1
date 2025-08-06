@@ -35,6 +35,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c7f651_eb7a4939",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T10:23:48Z",
+      "side": 1,
+      "message": "OK, I\u0027d forgotten the C++ style guide on signedness.",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a12b67b5_b3891054",
@@ -84,6 +101,24 @@
       "side": 1,
       "message": "This contradicts style guide:\n\nhttps://google.github.io/styleguide/cppguide.html#Integer_Types\n\n“For integers we know can be \"big\", use int64_t.\n\nYou should not use the unsigned integer types such as uint32_t, unless there is a valid reason such as representing a bit pattern rather than a number, or you need defined overflow modulo 2^N.”\n\n\nIf we need an exception rule for webrtc stats, then may be we should add such rule (with motivation) to webrtc style guide.",
       "parentUuid": "9b2d23d4_f9beb82b",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a73b4df8_e29a81b9",
+        "filename": "api/stats/rtcstats_objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-06T10:23:48Z",
+      "side": 1,
+      "message": "Let\u0027s obey the style guide for C++. Variations in signedness is a source of \"interesting\" bugs.\nFor WebIDL, the style guide recommends unsigned long long. https://www.w3.org/TR/design-principles/#numeric-types",
+      "parentUuid": "4feee1ec_4cda8b8a",
       "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
