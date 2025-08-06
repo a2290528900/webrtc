@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4feee1ec_4cda8b8a",
+        "filename": "api/stats/rtcstats_objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-06T08:30:22Z",
+      "side": 1,
+      "message": "This contradicts style guide:\n\nhttps://google.github.io/styleguide/cppguide.html#Integer_Types\n\n“For integers we know can be \"big\", use int64_t.\n\nYou should not use the unsigned integer types such as uint32_t, unless there is a valid reason such as representing a bit pattern rather than a number, or you need defined overflow modulo 2^N.”\n\n\nIf we need an exception rule for webrtc stats, then may be we should add such rule (with motivation) to webrtc style guide.",
+      "parentUuid": "9b2d23d4_f9beb82b",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f812d424_45f26fb0",
         "filename": "audio/channel_receive.h",
         "patchSetId": 2
