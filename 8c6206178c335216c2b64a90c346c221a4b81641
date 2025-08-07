@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a59e7879_2e34d3d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-07T07:56:31Z",
+      "side": 1,
+      "message": "Thanks again!",
+      "revId": "8c6206178c335216c2b64a90c346c221a4b81641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab66b432_98864fba",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-07T07:56:31Z",
+      "side": 1,
+      "message": "nit, needs space here:  \"not \" + \"ECN capable\"",
+      "range": {
+        "startLine": 672,
+        "startChar": 68,
+        "endLine": 672,
+        "endChar": 69
+      },
+      "revId": "8c6206178c335216c2b64a90c346c221a4b81641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1096dee5_838f4c2d",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-07T07:56:31Z",
+      "side": 1,
+      "message": "Sorry I dont understand what this Todo mean. Maybe file a new bug and set it as blocking 42225697 with a longer description? \n\nRFC 8888 should be implemented and tested but you need to set the field trial.",
+      "range": {
+        "startLine": 559,
+        "startChar": 29,
+        "endLine": 559,
+        "endChar": 37
+      },
+      "revId": "8c6206178c335216c2b64a90c346c221a4b81641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7340ad0_bc1f6889",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2025-08-07T07:56:31Z",
+      "side": 1,
+      "message": "dito ?",
+      "range": {
+        "startLine": 905,
+        "startChar": 29,
+        "endLine": 905,
+        "endChar": 37
+      },
+      "revId": "8c6206178c335216c2b64a90c346c221a4b81641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
