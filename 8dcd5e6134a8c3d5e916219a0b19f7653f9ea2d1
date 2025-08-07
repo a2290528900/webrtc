@@ -194,6 +194,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde66bf5_fa564395",
+        "filename": "audio/channel_receive.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-07T16:24:56Z",
+      "side": 1,
+      "message": "follow-up is in the chain.",
+      "parentUuid": "691f6693_8874cd16",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d29d30d3_c13c64e3",
@@ -436,6 +454,24 @@
       "side": 1,
       "message": "Right, even with the DualPi simulation we switch to Not ECT after first feedback since we don\u0027t adapt on CE marking yet. Maybe just add a TODO for testing CE stats when I have implemented adaptation.  \nAlternatively we can have another field trial parameter that force WebRTC so send with ECT(1) until the first CE marking has been seen or we see that packets are received as not ECT. Something like \"WebRTC-RFC8888CongestionControlFeedback/Enabled,forceEct1UntilCe/\"",
       "parentUuid": "118aca91_ece46c3f",
+      "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4d5fc3_844bce4a",
+        "filename": "test/peer_scenario/tests/l4s_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-07T16:24:56Z",
+      "side": 1,
+      "message": "not important enough (we can validate at next IETF?), added a TODO but we know these can exist for a decade ;-)",
+      "parentUuid": "0c4a903f_d0d0dfbd",
       "revId": "8dcd5e6134a8c3d5e916219a0b19f7653f9ea2d1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

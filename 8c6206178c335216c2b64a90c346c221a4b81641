@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a86292a0_26c417eb",
+        "filename": "call/rtp_transport_controller_send.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-07T16:24:56Z",
+      "side": 1,
+      "message": "Doh!",
+      "parentUuid": "ab66b432_98864fba",
+      "range": {
+        "startLine": 672,
+        "startChar": 68,
+        "endLine": 672,
+        "endChar": 69
+      },
+      "revId": "8c6206178c335216c2b64a90c346c221a4b81641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1096dee5_838f4c2d",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-08-07T07:56:31Z",
       "side": 1,
       "message": "Sorry I dont understand what this Todo mean. Maybe file a new bug and set it as blocking 42225697 with a longer description? \n\nRFC 8888 should be implemented and tested but you need to set the field trial.",
+      "range": {
+        "startLine": 559,
+        "startChar": 29,
+        "endLine": 559,
+        "endChar": 37
+      },
+      "revId": "8c6206178c335216c2b64a90c346c221a4b81641",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421ca1be_d43429c7",
+        "filename": "pc/rtc_stats_integrationtest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-07T16:24:56Z",
+      "side": 1,
+      "message": "this is for the remote-inbound-rtp stats which locally expose what the remote side receives - wiring that (from the rtcp feedback) to stats is still missing which makes the integration test fail when checking the condition where it belongs in the hierarchy.\n\nI hope wiring is just a single follow-up CL so not worth filing a separate bug. Clarified the TODO in both places.",
+      "parentUuid": "1096dee5_838f4c2d",
       "range": {
         "startLine": 559,
         "startChar": 29,
