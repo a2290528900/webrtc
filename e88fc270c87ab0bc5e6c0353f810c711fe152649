@@ -52,6 +52,24 @@
       "parentUuid": "1bd74b44_3e0d71c7",
       "revId": "e88fc270c87ab0bc5e6c0353f810c711fe152649",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be57460_095ef5f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-08T10:59:59Z",
+      "side": 1,
+      "message": "Nah, I don\u0027t think more gating is needed than the finch flag you added.",
+      "parentUuid": "8b844079_cbc9eb54",
+      "revId": "e88fc270c87ab0bc5e6c0353f810c711fe152649",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

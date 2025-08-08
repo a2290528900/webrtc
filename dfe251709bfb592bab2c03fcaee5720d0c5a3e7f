@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6646ea60_30b37c8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-08T10:59:59Z",
+      "side": 1,
+      "message": "Let\u0027s ship this!",
+      "revId": "dfe251709bfb592bab2c03fcaee5720d0c5a3e7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df67a5b_b4868de1",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-08T10:59:59Z",
+      "side": 1,
+      "message": "with the libaom change landed, can this ifdef be removed?",
+      "range": {
+        "startLine": 758,
+        "startChar": 0,
+        "endLine": 758,
+        "endChar": 31
+      },
+      "revId": "dfe251709bfb592bab2c03fcaee5720d0c5a3e7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1224175_572791e9",
+        "filename": "modules/video_coding/codecs/h264/h264_encoder_impl.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-08T10:59:59Z",
+      "side": 1,
+      "message": "Looks like the prerequisite mentioned in the cl description hasn\u0027t landed for h.264.\nIs it still safe to land this code or does it need some sort of guard? E.g. not set this or check if the output is valid?",
+      "range": {
+        "startLine": 479,
+        "startChar": 0,
+        "endLine": 481,
+        "endChar": 41
+      },
+      "revId": "dfe251709bfb592bab2c03fcaee5720d0c5a3e7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03b12413_8da2e6fe",
+        "filename": "modules/video_coding/codecs/vp8/libvpx_vp8_encoder.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-08T10:59:59Z",
+      "side": 1,
+      "message": "dito this ifdef",
+      "range": {
+        "startLine": 1096,
+        "startChar": 7,
+        "endLine": 1096,
+        "endChar": 31
+      },
+      "revId": "dfe251709bfb592bab2c03fcaee5720d0c5a3e7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c6de98f_128a2fe9",
+        "filename": "modules/video_coding/codecs/vp9/libvpx_vp9_encoder.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-08T10:59:59Z",
+      "side": 1,
+      "message": "...and here too!",
+      "range": {
+        "startLine": 1240,
+        "startChar": 7,
+        "endLine": 1240,
+        "endChar": 31
+      },
+      "revId": "dfe251709bfb592bab2c03fcaee5720d0c5a3e7f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

@@ -70,6 +70,24 @@
       "parentUuid": "64b1338e_b583f2d6",
       "revId": "fdb488c479adcffd1a2865c84fa4309ba00da439",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11cf3588_9e39adb9",
+        "filename": "modules/video_coding/codecs/av1/libaom_av1_encoder.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-08-08T10:59:59Z",
+      "side": 1,
+      "message": "Thanks, those numbers do look good to me.\nLet\u0027s just do a finch rollout and monitor, just in case there are regressions in certain edge cases.",
+      "parentUuid": "e2a3e7c3_a9f1e8e2",
+      "revId": "fdb488c479adcffd1a2865c84fa4309ba00da439",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
