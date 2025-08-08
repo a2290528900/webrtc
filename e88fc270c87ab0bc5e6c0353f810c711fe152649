@@ -70,6 +70,24 @@
       "parentUuid": "8b844079_cbc9eb54",
       "revId": "e88fc270c87ab0bc5e6c0353f810c711fe152649",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3502a26_6daf7d1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-08T15:38:00Z",
+      "side": 1,
+      "message": "native apps and other browsers might benefit. Will add as a follow-up.",
+      "parentUuid": "5be57460_095ef5f1",
+      "revId": "e88fc270c87ab0bc5e6c0353f810c711fe152649",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
