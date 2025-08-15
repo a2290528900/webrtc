@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b8f66c9_f81fb10c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-15T07:01:10Z",
+      "side": 1,
+      "message": "```suggestion\nnow deprecated, which used the Candidate type instead of IceCandidate.\n```",
+      "revId": "6dfe9922f0efe8232df6c2580ac565a4b1401ec1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
