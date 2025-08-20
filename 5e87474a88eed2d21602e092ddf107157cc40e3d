@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfce54a8_721fde65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-20T21:13:32Z",
+      "side": 1,
+      "message": "this one had manual changes, in particular the vui rewriter unittest",
+      "revId": "5e87474a88eed2d21602e092ddf107157cc40e3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
