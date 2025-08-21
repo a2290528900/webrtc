@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "34193706_d7e22aea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-21T20:43:50Z",
+      "side": 1,
+      "message": "Time spent fixing those is not double the time spent repeatedly seeing them again and grumbling!",
+      "parentUuid": "97380ebe_248f7522",
+      "revId": "5e87474a88eed2d21602e092ddf107157cc40e3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6997693c_ecdf7653",
         "filename": "common_video/h264/sps_vui_rewriter_unittest.cc",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2025-08-21T09:26:48Z",
       "side": 1,
       "message": "for consistency, can you please either add trailing \u0027,\u0027 here, or remove trailing comma in the constants above",
+      "range": {
+        "startLine": 109,
+        "startChar": 28,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "5e87474a88eed2d21602e092ddf107157cc40e3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c043521b_c5618b6e",
+        "filename": "common_video/h264/sps_vui_rewriter_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-21T20:43:50Z",
+      "side": 1,
+      "message": "+,",
+      "parentUuid": "6997693c_ecdf7653",
       "range": {
         "startLine": 109,
         "startChar": 28,
@@ -125,6 +167,30 @@
           ]
         }
       ],
+      "revId": "5e87474a88eed2d21602e092ddf107157cc40e3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e16df4c5_e23a07f6",
+        "filename": "media/base/video_adapter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-21T20:43:50Z",
+      "side": 1,
+      "message": "new syntax is superior, exhibit ... I stopped counting.",
+      "parentUuid": "a77876b7_d9a444ff",
+      "range": {
+        "startLine": 79,
+        "startChar": 24,
+        "endLine": 79,
+        "endChar": 32
+      },
       "revId": "5e87474a88eed2d21602e092ddf107157cc40e3d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -222,6 +288,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f4343e56_b2e6fcb2",
+        "filename": "media/base/video_broadcaster_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-21T20:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0feb7395_e6f383ce",
+      "range": {
+        "startLine": 269,
+        "startChar": 6,
+        "endLine": 269,
+        "endChar": 41
+      },
+      "revId": "5e87474a88eed2d21602e092ddf107157cc40e3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "53150745_24f10a03",
         "filename": "media/engine/webrtc_voice_engine_unittest.cc",
         "patchSetId": 2
@@ -291,6 +381,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76556395_183c611b",
+        "filename": "media/engine/webrtc_voice_engine_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4038,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-21T20:43:50Z",
+      "side": 1,
+      "message": "Done and omitted some types. I wanted to pull in the .allow_comfort_noise but paused and decided I like it better the current way.",
+      "parentUuid": "53150745_24f10a03",
+      "range": {
+        "startLine": 4038,
+        "startChar": 27,
+        "endLine": 4038,
+        "endChar": 33
+      },
+      "revId": "5e87474a88eed2d21602e092ddf107157cc40e3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2815745c_c36c3cf9",
@@ -328,6 +442,30 @@
           ]
         }
       ],
+      "revId": "5e87474a88eed2d21602e092ddf107157cc40e3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb7a194_ee48eb4c",
+        "filename": "modules/video_coding/codecs/h264/h264_encoder_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-21T20:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2815745c_c36c3cf9",
+      "range": {
+        "startLine": 477,
+        "startChar": 20,
+        "endLine": 477,
+        "endChar": 37
+      },
       "revId": "5e87474a88eed2d21602e092ddf107157cc40e3d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -375,6 +513,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b4245ae3_464d7a3f",
+        "filename": "modules/video_coding/video_codec_initializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-21T20:43:50Z",
+      "side": 1,
+      "message": "Done. Surprisingly \"folding\" the lines below did not compile but...",
+      "parentUuid": "6b1cae18_3141229c",
+      "range": {
+        "startLine": 174,
+        "startChar": 35,
+        "endLine": 174,
+        "endChar": 44
+      },
+      "revId": "5e87474a88eed2d21602e092ddf107157cc40e3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b294c86a_91f84339",
         "filename": "video/end_to_end_tests/multi_stream_tester.cc",
         "patchSetId": 2
@@ -404,6 +566,24 @@
           ]
         }
       ],
+      "revId": "5e87474a88eed2d21602e092ddf107157cc40e3d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50bac72a_ea32b790",
+        "filename": "video/end_to_end_tests/multi_stream_tester.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-21T20:43:50Z",
+      "side": 1,
+      "message": "\"parenthesized initialization of a member array is a GNU extension\" - that is surprising, from clang.",
+      "parentUuid": "b294c86a_91f84339",
       "revId": "5e87474a88eed2d21602e092ddf107157cc40e3d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
