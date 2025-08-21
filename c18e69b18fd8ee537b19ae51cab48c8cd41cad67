@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c98d452_1e48928d",
+        "filename": "modules/rtp_rtcp/source/rtp_packetizer_h265_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T12:49:04Z",
+      "side": 1,
+      "message": "This test pass even without my changes - single nal unit does respect single packet reduction len",
+      "revId": "c18e69b18fd8ee537b19ae51cab48c8cd41cad67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb11a688_fc630df4",
+        "filename": "modules/rtp_rtcp/source/rtp_packetizer_h265_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-08-21T12:49:04Z",
+      "side": 1,
+      "message": "This test fails without my changes - single packet reduction len was not considered when there were multiple nal units.",
+      "revId": "c18e69b18fd8ee537b19ae51cab48c8cd41cad67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
