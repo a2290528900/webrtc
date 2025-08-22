@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72faa3c1_8af5c978",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3350241
+      },
+      "writtenOn": "2025-08-22T16:05:12Z",
+      "side": 1,
+      "message": "hrmpf, 3..4 shows as empty but was not possible to do via the rebase button and that invalidated (maybe because it also broke the relationship chain?)",
+      "revId": "120e5b585f031284a913d128bf20b333aa5bd393",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
