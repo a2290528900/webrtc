@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f63c8f1_2f9eae63",
+        "filename": "modules/video_coding/svc/create_scalability_structure.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-08-26T14:34:56Z",
+      "side": 1,
+      "message": "a lot more readable :-)",
+      "revId": "1944db4c8caef10cc8895e927956619ecabbda67",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
