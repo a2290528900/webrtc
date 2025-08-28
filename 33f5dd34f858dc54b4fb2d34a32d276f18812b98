@@ -16,6 +16,23 @@
       "message": "To avoid breaking downstream until sigslot usages are removed, we:\n\n1. Register callbacks in the callback list.\n2. Register the callback list to the original signal.\n3. Continue signaling using the original signal.\n\nAfter sigslot removal downstream, we will clean up sigslot and use callback list Send to notify.\n\nThanks for reviewing!",
       "revId": "33f5dd34f858dc54b4fb2d34a32d276f18812b98",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42120e7c_3643ba3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-08-28T14:00:23Z",
+      "side": 1,
+      "message": "This CL moves to connect logic to Port C\u0027tor so we only register the callback list once.",
+      "revId": "33f5dd34f858dc54b4fb2d34a32d276f18812b98",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
