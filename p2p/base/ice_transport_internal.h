@@ -353,8 +353,11 @@ class RTC_EXPORT IceTransportInternal : public PacketTransportInternal {
   void RemoveGatheringStateCallback(const void* removal_tag);
 
   // Handles sending and receiving of candidates.
+ private:
   sigslot::signal2<IceTransportInternal*, const Candidate&>
       SignalCandidateGathered;
+
+ public:
   void NotifyCandidateGathered(IceTransportInternal* transport,
                                const Candidate& candidate) {
     SignalCandidateGathered(transport, candidate);
@@ -395,7 +398,10 @@ class RTC_EXPORT IceTransportInternal : public PacketTransportInternal {
 
   // Invoked when there is conflict in the ICE role between local and remote
   // agents.
+ private:
   sigslot::signal1<IceTransportInternal*> SignalRoleConflict;
+
+ public:
   void NotifyRoleConflict(IceTransportInternal* transport) {
     SignalRoleConflict(transport);
   }
@@ -405,7 +411,10 @@ class RTC_EXPORT IceTransportInternal : public PacketTransportInternal {
   }
 
   // Emitted whenever the new standards-compliant transport state changed.
+ private:
   sigslot::signal1<IceTransportInternal*> SignalIceTransportStateChanged;
+
+ public:
   void NotifyIceTransportStateChanged(IceTransportInternal* transport) {
     SignalIceTransportStateChanged(transport);
   }
@@ -415,7 +424,10 @@ class RTC_EXPORT IceTransportInternal : public PacketTransportInternal {
   }
 
   // Invoked when the transport is being destroyed.
+ private:
   sigslot::signal1<IceTransportInternal*> SignalDestroyed;
+
+ public:
   void NotifyDestroyed(IceTransportInternal* transport) {
     SignalDestroyed(transport);
   }
