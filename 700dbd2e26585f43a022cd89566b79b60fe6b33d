@@ -16,6 +16,69 @@
       "message": "Erik,\nCan you take a look at this? I believe you are more up to date than I am, thanks!",
       "revId": "700dbd2e26585f43a022cd89566b79b60fe6b33d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1641622d_46f9580a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-08T09:12:00Z",
+      "side": 1,
+      "message": "Looks fine, but please add a unit test that exercises this logic.\nAlso +eshr@ has worked more recently on the simulcast code path.",
+      "revId": "700dbd2e26585f43a022cd89566b79b60fe6b33d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292f6741_6ce41b26",
+        "filename": "video/frame_encode_metadata_writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-08T09:12:00Z",
+      "side": 1,
+      "message": "Please remove this part of the comment. It can be seen from version control history.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 58
+      },
+      "revId": "700dbd2e26585f43a022cd89566b79b60fe6b33d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19366656_f56a26b4",
+        "filename": "video/frame_encode_metadata_writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-09-08T09:12:00Z",
+      "side": 1,
+      "message": "This should be fine for the case you mention, but I wonder if we should add some validation that only one of `num_spatial_layers` and `svc_spatial_layers` may be greater than one. I don\u0027t think things will work if you try to e.g. set up simulcast streams if L2T2.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 76
+      },
+      "revId": "700dbd2e26585f43a022cd89566b79b60fe6b33d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
