@@ -92,7 +92,6 @@ FlexfecSender::FlexfecSender(
     ArrayView<const RtpExtensionSize> extension_sizes,
     const RtpState* rtp_state)
     : env_(env),
-      random_(env_.clock().TimeInMicroseconds()),
       payload_type_(payload_type),
       // Reset RTP state if this is not the first time we are operating.
       // Otherwise, randomize the initial timestamp offset and RTP sequence
