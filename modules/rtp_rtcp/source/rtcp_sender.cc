@@ -128,7 +128,6 @@ RTCPSender::RTCPSender(const Environment& env, Configuration config)
     : env_(env),
       audio_(config.audio),
       ssrc_(config.local_media_ssrc),
-      random_(env_.clock().TimeInMicroseconds()),
       method_(RtcpMode::kOff),
       transport_(config.outgoing_transport),
       report_interval_(config.rtcp_report_interval),
