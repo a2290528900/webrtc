@@ -42,6 +42,7 @@
 #include "rtc_base/third_party/sigslot/sigslot.h"
 #include "rtc_base/thread.h"
 #include "rtc_base/virtual_socket_server.h"
+#include "test/create_test_environment.h"
 #include "test/gmock.h"
 #include "test/gtest.h"
 #include "test/wait_until.h"
@@ -189,7 +190,7 @@ class LocalNetworkAccessPortTest
   bool port_error_ = false;
 
   ScopedFakeClock fake_clock_;
-  const Environment env_ = CreateEnvironment();
+  const Environment env_ = CreateTestEnvironment();
   VirtualSocketServer ss_;
   AutoSocketServerThread thread_{&ss_};
   MockDnsResolvingPacketSocketFactory socket_factory_{&ss_};
@@ -200,7 +201,8 @@ class LocalNetworkAccessPortTest
                                                     : kLocalAddr};
   Network network_{"unittest", "unittest", local_address_.ipaddr(), 32};
 
-  TestTurnServer turn_server_{&thread_, &ss_, kTurnUdpIntAddr, kTurnUdpExtAddr};
+  TestTurnServer turn_server_{env_, &thread_, &ss_, kTurnUdpIntAddr,
+                              kTurnUdpExtAddr};
   TestStunServer::StunServerPtr stun_server_;
 };
 
