@@ -52,6 +52,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a8f02b_17c11bc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3346264
+      },
+      "writtenOn": "2025-09-09T07:45:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1641622d_46f9580a",
+      "revId": "700dbd2e26585f43a022cd89566b79b60fe6b33d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "292f6741_6ce41b26",
@@ -75,6 +93,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "580f8cc1_06b9d2d1",
+        "filename": "video/frame_encode_metadata_writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3346264
+      },
+      "writtenOn": "2025-09-09T07:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "292f6741_6ce41b26",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 58
+      },
+      "revId": "700dbd2e26585f43a022cd89566b79b60fe6b33d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19366656_f56a26b4",
@@ -88,6 +130,30 @@
       "writtenOn": "2025-09-08T09:12:00Z",
       "side": 1,
       "message": "This should be fine for the case you mention, but I wonder if we should add some validation that only one of `num_spatial_layers` and `svc_spatial_layers` may be greater than one. I don\u0027t think things will work if you try to e.g. set up simulcast streams if L2T2.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 76
+      },
+      "revId": "700dbd2e26585f43a022cd89566b79b60fe6b33d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e585e69_7802a362",
+        "filename": "video/frame_encode_metadata_writer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 3346264
+      },
+      "writtenOn": "2025-09-09T07:45:45Z",
+      "side": 1,
+      "message": "Thanks for the feedback, Erik! You\u0027re absolutely right to be concerned about this.\nAfter investigating further, I found that WebRTC actually has built-in protections against this scenario:\n1. SVC mode restriction: The code has RTC_DCHECK(!is_svc || streams.size() \u003c\u003d 1) which enforces that only one stream is allowed in SVC mode.\n2. My fix is still correct: Even with these protections, the std::max() approach ensures we don\u0027t run into array bounds issues in edge cases, and it maintains consistency with VP9\u0027s handling.\nWould you like me to add such validation, or do you think the current approach with the existing protections is sufficient?",
+      "parentUuid": "19366656_f56a26b4",
       "range": {
         "startLine": 97,
         "startChar": 0,
