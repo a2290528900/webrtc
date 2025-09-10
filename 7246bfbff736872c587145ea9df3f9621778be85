@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7967342e_cbb29416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-10T08:01:24Z",
+      "side": 1,
+      "message": "Nice alignment to https://abseil.io/tips/42 recommendation!",
+      "revId": "7246bfbff736872c587145ea9df3f9621778be85",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
