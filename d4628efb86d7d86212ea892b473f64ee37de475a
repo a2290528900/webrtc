@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d779366_16a09c12",
+        "filename": "video/frame_encode_metadata_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-10T08:18:52Z",
+      "side": 1,
+      "message": "From an API perspective, you can do kSVC by only having a single active encoding, but still have three encodings in total, e.g. {active,inactive,inactive}. This has caused edge case bugs in some cases, so I wanted to sanity check that there\u0027s nothing unexpceted here. And it looks good to me, this comment[1] says numberOfSimulcastStreams will never be greater than 1 unless we\u0027re actually doing simulcast. So we should be able to trust that we either have simulcast or we have kSVC but never both despite how it looks from the API layer in terms of number of SSRCs negotiated.\n\nThat means your std::max() logic should work as expected for both simulcast and kSVC and it makes it consistent with what we\u0027re already doing for VP9. LGTM.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/video_codecs/video_codec.h;l\u003d174;drc\u003d48d6f7175422b2c969c14258f9f8d5b196c28d18",
+      "revId": "d4628efb86d7d86212ea892b473f64ee37de475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d149ed5f_3e1e13c0",
@@ -31,6 +48,24 @@
       "writtenOn": "2025-09-10T07:55:40Z",
       "side": 1,
       "message": "nit: please separate this into two test cases, one for SVC and one for simulcast.",
+      "revId": "d4628efb86d7d86212ea892b473f64ee37de475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ec598c_ead6e733",
+        "filename": "video/frame_encode_metadata_writer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-10T08:18:52Z",
+      "side": 1,
+      "message": "Splitting up into two tests, one for SVC and one for simulcast, makes sense to me too. I\u0027ll approve the CL when this is addressed.",
+      "parentUuid": "d149ed5f_3e1e13c0",
       "revId": "d4628efb86d7d86212ea892b473f64ee37de475a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
