@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be01576_bf9dd01e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-10T08:21:24Z",
+      "side": 1,
+      "message": "Please give this CL description a title by having a short one-line description followed by two new line characters before the rest of the text",
+      "revId": "d4628efb86d7d86212ea892b473f64ee37de475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b35c7e69_d38afbbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-10T08:21:24Z",
+      "side": 1,
+      "message": "nit: suggestion for clarity: \"Update FrameEncodeMetadataWriter to be able to handle both simulcast and SVC for AV1. This makes the AV1 logic in OnEncoderInit consistent with the existing VP9 logic\"",
+      "revId": "d4628efb86d7d86212ea892b473f64ee37de475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e608eb_2e72c699",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-10T08:21:24Z",
+      "side": 1,
+      "message": "This can be written as `Bug: webrtc:442248341`",
+      "revId": "d4628efb86d7d86212ea892b473f64ee37de475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "54e3331b_618e6531",
