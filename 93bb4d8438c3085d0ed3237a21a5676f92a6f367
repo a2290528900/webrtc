@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de282b63_1357fcdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-11T09:36:01Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "93bb4d8438c3085d0ed3237a21a5676f92a6f367",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f0b8e2_e7ef8ab2",
+        "filename": "video/frame_encode_metadata_writer_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-11T09:36:01Z",
+      "side": 1,
+      "message": "nit: please remove the trailing whitespace on this line",
+      "fixSuggestions": [
+        {
+          "fixId": "738152a5_ec31a2ea",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/frame_encode_metadata_writer_unittest.cc",
+              "range": {
+                "startLine": 527,
+                "startChar": 0,
+                "endLine": 528,
+                "endChar": 0
+              },
+              "replacement": "  codec_settings.numberOfSimulcastStreams \u003d 1;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "93bb4d8438c3085d0ed3237a21a5676f92a6f367",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0754b797_be2712ea",
+        "filename": "video/frame_encode_metadata_writer_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-09-11T09:36:01Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be SetSimulcastIndex(i)?",
+      "fixSuggestions": [
+        {
+          "fixId": "53a430c8_71e4e315",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "video/frame_encode_metadata_writer_unittest.cc",
+              "range": {
+                "startLine": 549,
+                "startChar": 0,
+                "endLine": 550,
+                "endChar": 0
+              },
+              "replacement": "    image.SetSimulcastIndex(i);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "93bb4d8438c3085d0ed3237a21a5676f92a6f367",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
