@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5662c272_f8bd1ef0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 3346264
+      },
+      "writtenOn": "2025-09-11T05:29:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9be01576_bf9dd01e",
+      "revId": "d4628efb86d7d86212ea892b473f64ee37de475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b35c7e69_d38afbbd",
@@ -35,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7627f5a_b75e8c9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3346264
+      },
+      "writtenOn": "2025-09-11T05:29:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b35c7e69_d38afbbd",
+      "revId": "d4628efb86d7d86212ea892b473f64ee37de475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3e608eb_2e72c699",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-09-10T08:21:24Z",
       "side": 1,
       "message": "This can be written as `Bug: webrtc:442248341`",
+      "revId": "d4628efb86d7d86212ea892b473f64ee37de475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "386b6800_7ee9d78f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3346264
+      },
+      "writtenOn": "2025-09-11T05:29:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3e608eb_2e72c699",
       "revId": "d4628efb86d7d86212ea892b473f64ee37de475a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -86,6 +140,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a48d074_0c19a8fe",
+        "filename": "video/frame_encode_metadata_writer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3346264
+      },
+      "writtenOn": "2025-09-11T05:29:21Z",
+      "side": 1,
+      "message": "Thank you for the thorough review and explanation! I appreciate you taking the time to verify the edge cases around kSVC vs simulcast. The clarification about numberOfSimulcastStreams behavior helps confirm that the std::max() approach is indeed the right solution here.",
+      "parentUuid": "8d779366_16a09c12",
+      "revId": "d4628efb86d7d86212ea892b473f64ee37de475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d149ed5f_3e1e13c0",
@@ -117,6 +189,24 @@
       "side": 1,
       "message": "Splitting up into two tests, one for SVC and one for simulcast, makes sense to me too. I\u0027ll approve the CL when this is addressed.",
       "parentUuid": "d149ed5f_3e1e13c0",
+      "revId": "d4628efb86d7d86212ea892b473f64ee37de475a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38231775_246c48eb",
+        "filename": "video/frame_encode_metadata_writer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 3346264
+      },
+      "writtenOn": "2025-09-11T05:29:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "03ec598c_ead6e733",
       "revId": "d4628efb86d7d86212ea892b473f64ee37de475a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
