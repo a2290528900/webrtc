@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8340bd68_1e3c365f",
+        "filename": "video/frame_encode_metadata_writer_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 3346264
+      },
+      "writtenOn": "2025-09-12T01:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28f0b8e2_e7ef8ab2",
+      "revId": "93bb4d8438c3085d0ed3237a21a5676f92a6f367",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0754b797_be2712ea",
@@ -84,6 +102,24 @@
           ]
         }
       ],
+      "revId": "93bb4d8438c3085d0ed3237a21a5676f92a6f367",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb4d887b_a1b1b6f4",
+        "filename": "video/frame_encode_metadata_writer_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 3346264
+      },
+      "writtenOn": "2025-09-12T01:50:27Z",
+      "side": 1,
+      "message": "Good catch! You\u0027re absolutely right. For `Av1SimulcastSpatialLayersCalculation` test, we\u0027re using simulcast mode (numberOfSimulcastStreams \u003d 2) with kL1T1 scalability mode, so each stream represents a separate simulcast layer, not a spatial layer within SVC. \n\nThanks for the review!",
+      "parentUuid": "0754b797_be2712ea",
       "revId": "93bb4d8438c3085d0ed3237a21a5676f92a6f367",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
