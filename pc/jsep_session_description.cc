@@ -34,6 +34,7 @@
 #include "rtc_base/net_helper.h"
 #include "rtc_base/net_helpers.h"
 #include "rtc_base/socket_address.h"
+#include "rtc_base/thread.h"
 
 using webrtc::Candidate;
 using ::webrtc::SessionDescription;
@@ -207,13 +208,26 @@ JsepSessionDescription::~JsepSessionDescription() {}
 
 std::unique_ptr<SessionDescriptionInterface> JsepSessionDescription::Clone()
     const {
+  RTC_LOG(LS_ERROR) << "*** Clone() *** [" << this << "] "
+                    << Thread::Current()->name();
   RTC_DCHECK_RUN_ON(&sequence_checker_);
+#if 0
   return std::make_unique<JsepSessionDescription>(
       sdp_type(), description() ? description()->Clone() : nullptr, id(),
       version(), CloneCandidateCollection(candidate_collection_));
+#else
+  auto ret = std::make_unique<JsepSessionDescription>(
+      sdp_type(), description() ? description()->Clone() : nullptr, id(),
+      version(), CloneCandidateCollection(candidate_collection_));
+  RTC_LOG(LS_ERROR) << "*** ret: *** [" << ret.get() << "] "
+                    << ret->sequence_checker_.ExpectationToString();
+  return ret;
+#endif
 }
 
 bool JsepSessionDescription::AddCandidate(const IceCandidate* candidate) {
+  RTC_LOG(LS_ERROR) << "*** AddCandidate() *** [" << this << "] "
+                    << Thread::Current()->name();
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   if (!candidate)
     return false;
@@ -257,6 +271,8 @@ bool JsepSessionDescription::AddCandidate(const IceCandidate* candidate) {
 }
 
 bool JsepSessionDescription::RemoveCandidate(const IceCandidate* candidate) {
+  RTC_LOG(LS_ERROR) << "*** RemoveCandidate() *** [" << this << "] "
+                    << Thread::Current()->name();
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   size_t mediasection_index = 0u;
   if (!GetMediasectionIndex(candidate, &mediasection_index)) {
@@ -275,6 +291,8 @@ bool JsepSessionDescription::RemoveCandidate(const IceCandidate* candidate) {
 
 const IceCandidateCollection* JsepSessionDescription::candidates(
     size_t mediasection_index) const {
+  RTC_LOG(LS_ERROR) << "*** candidates() *** [" << this << "] "
+                    << Thread::Current()->name();
   RTC_DCHECK_RUN_ON(&sequence_checker_);
   if (mediasection_index >= candidate_collection_.size())
     return nullptr;

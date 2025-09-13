@@ -81,8 +81,9 @@ using ::testing::Pair;
 
 namespace {
 
-std::unique_ptr<Thread> CreateAndStartThread() {
+std::unique_ptr<Thread> CreateAndStartThread(absl::string_view name) {
   auto thread = Thread::Create();
+  thread->SetName(name, nullptr);
   thread->Start();
   return thread;
 }
@@ -94,7 +95,7 @@ class SdpMungingTest : public ::testing::Test {
   SdpMungingTest()
       // Note: We use a PeerConnectionFactory with a distinct
       // signaling thread, so that thread handling can be tested.
-      : signaling_thread_(CreateAndStartThread()),
+      : signaling_thread_(CreateAndStartThread("Signaling")),
         pc_factory_(CreatePeerConnectionFactory(
             nullptr,
             nullptr,
@@ -732,6 +733,8 @@ TEST_F(SdpMungingTest, TransceiverDirection) {
 }
 
 TEST_F(SdpMungingTest, Mid) {
+  RTC_LOG(LS_ERROR) << "***** SdpMungingTest.Mid **** "
+                    << Thread::Current()->name();
   auto pc = CreatePeerConnection();
   pc->AddAudioTrack("audio_track", {});
 
@@ -1437,7 +1440,11 @@ TEST_F(SdpMungingTest, NumberOfCandidates) {
   EXPECT_TRUE(offer->AddCandidate(&candidate));
 
   RTCError error;
+#if 0
+  EXPECT_TRUE(pc->SetLocalDescription(std::move(offer)->Clone(), &error));
+#else
   EXPECT_TRUE(pc->SetLocalDescription(std::move(offer), &error));
+#endif
   EXPECT_THAT(
       metrics::Samples("WebRTC.PeerConnection.SdpMunging.Offer.Initial"),
       ElementsAre(Pair(SdpMungingType::kIceCandidateCount, 1)));

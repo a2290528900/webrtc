@@ -1417,6 +1417,8 @@ void PeerConnection::RestartIce() {
 void PeerConnection::CreateOffer(CreateSessionDescriptionObserver* observer,
                                  const RTCOfferAnswerOptions& options) {
   RTC_DCHECK_RUN_ON(signaling_thread());
+  RTC_LOG(LS_ERROR) << "PeerConnection::CreateOffer: "
+                    << Thread::Current()->name();
   sdp_handler_->CreateOffer(observer, options);
 }
 

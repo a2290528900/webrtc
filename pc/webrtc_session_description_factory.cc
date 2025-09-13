@@ -401,8 +401,15 @@ void WebRtcSessionDescriptionFactory::PostCreateSessionDescriptionFailed(
 void WebRtcSessionDescriptionFactory::PostCreateSessionDescriptionSucceeded(
     CreateSessionDescriptionObserver* observer,
     std::unique_ptr<SessionDescriptionInterface> description) {
+  // TODO(tommi): Test creating a clone here of `description` to have a pristine
+  // non-attached offer object.
+  RTC_LOG(LS_ERROR) << "**** PostCreateSessionDescriptionSucceeded **** ["
+                    << description.get() << "] " << Thread::Current()->name();
+  auto copy = description->Clone();
   Post([observer = scoped_refptr<CreateSessionDescriptionObserver>(observer),
-        description = std::move(description)]() mutable {
+        description = std::move(copy)]() mutable {
+    RTC_LOG(LS_ERROR) << "**** CreateSessionDescriptionObserver **** ["
+                      << description.get() << "]" << Thread::Current()->name();
     observer->OnSuccess(description.release());
   });
 }

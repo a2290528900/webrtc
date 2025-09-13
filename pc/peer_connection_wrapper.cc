@@ -91,11 +91,31 @@ PeerConnectionWrapper::CreateOffer() {
 std::unique_ptr<SessionDescriptionInterface> PeerConnectionWrapper::CreateOffer(
     const PeerConnectionInterface::RTCOfferAnswerOptions& options,
     std::string* error_out) {
-  return CreateSdp(
+  RTC_LOG(LS_ERROR) << "*** PeerConnectionWrapper::CreateOffer: "
+                    << Thread::Current()->name();
+#if 0
+  auto ret = CreateSdp(
       [this, options](CreateSessionDescriptionObserver* observer) {
+        RTC_LOG(LS_ERROR) << "*** PeerConnectionWrapper::CreateOffer - lambda: "
+                          << Thread::Current()->name();
         pc()->CreateOffer(observer, options);
       },
       error_out);
+  if (ret) {
+    RTC_LOG(LS_ERROR) << "*** PeerConnectionWrapper::CreateOffer *** ["
+                      << ret.get() << "] " << Thread::Current()->name();
+    ret = ret->Clone();
+  }
+  return ret;
+#else
+  return CreateSdp(
+      [this, options](CreateSessionDescriptionObserver* observer) {
+        RTC_LOG(LS_ERROR) << "*** PeerConnectionWrapper::CreateOffer - lambda: "
+                          << Thread::Current()->name();
+        pc()->CreateOffer(observer, options);
+      },
+      error_out);
+#endif
 }
 
 std::unique_ptr<SessionDescriptionInterface>

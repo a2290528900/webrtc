@@ -275,6 +275,9 @@ class MockCreateSessionDescriptionObserver
         error_("MockCreateSessionDescriptionObserver not called") {}
   virtual ~MockCreateSessionDescriptionObserver() {}
   void OnSuccess(SessionDescriptionInterface* desc) override {
+    RTC_LOG(LS_ERROR)
+        << "*** MockCreateSessionDescriptionObserver::OnSuccess *** [" << desc
+        << "] " << Thread::Current()->name();
     MutexLock lock(&mutex_);
     called_ = true;
     error_ = "";
@@ -299,6 +302,9 @@ class MockCreateSessionDescriptionObserver
   }
   std::unique_ptr<SessionDescriptionInterface> MoveDescription() {
     MutexLock lock(&mutex_);
+    RTC_LOG(LS_ERROR)
+        << "*** MockCreateSessionDescriptionObserver::MoveDescription *** ["
+        << desc_.get() << "] " << Thread::Current()->name();
     return std::move(desc_);
   }
 
