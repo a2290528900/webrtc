@@ -317,4 +317,12 @@ int JsepSessionDescription::GetMediasectionIndex(absl::string_view mid) const {
                    [&](const auto& content) { return mid == content.mid(); });
   return it == contents.end() ? -1 : std::distance(contents.begin(), it);
 }
+
+void JsepSessionDescription::RelinquishThreadOwnership() {
+  SessionDescriptionInternal::RelinquishThreadOwnership();
+  for (IceCandidateCollection& collection : candidate_collection_) {
+    collection.RelinquishThreadOwnership();
+  }
+}
+
 }  // namespace webrtc
