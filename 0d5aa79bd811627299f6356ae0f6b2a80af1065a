@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "998e7f5d_abd5c794",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 22609
+      },
+      "writtenOn": "2025-09-18T04:44:09Z",
+      "side": 1,
+      "message": "FYI our team doesn\u0027t have the ability to approve, but if you make the suggested change below LGTM from security team.",
+      "revId": "0d5aa79bd811627299f6356ae0f6b2a80af1065a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6af54c4_0ac6ea6d",
+        "filename": "common_audio/third_party/spl_sqrt_floor/README.chromium",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 22609
+      },
+      "writtenOn": "2025-09-18T04:44:09Z",
+      "side": 1,
+      "message": "```suggestion\nUpdate Mechanism: Static (crbug.com/419413497)\n```",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "0d5aa79bd811627299f6356ae0f6b2a80af1065a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
