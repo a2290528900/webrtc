@@ -22,6 +22,47 @@
       },
       "revId": "5ce6995401aa4e0f55bef371470479a4bd33c986",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a24207_e62c0ba6",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-23T18:00:09Z",
+      "side": 1,
+      "message": "http://go/c-readability-advice#single-use-vars\n\"Don\u0027t define a local variable just to use it, once, in a test assertion. \"",
+      "range": {
+        "startLine": 1563,
+        "startChar": 27,
+        "endLine": 1563,
+        "endChar": 39
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "4164ff57_3ca9e7a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+              "range": {
+                "startLine": 1563,
+                "startChar": 0,
+                "endLine": 1566,
+                "endChar": 0
+              },
+              "replacement": "  EXPECT_THAT(transport_.last_sent_packet().payload(),\n              ElementsAreArray(kPayload));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5ce6995401aa4e0f55bef371470479a4bd33c986",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
