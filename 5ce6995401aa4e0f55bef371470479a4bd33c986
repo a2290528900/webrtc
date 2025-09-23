@@ -63,6 +63,30 @@
       ],
       "revId": "5ce6995401aa4e0f55bef371470479a4bd33c986",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7146bd0_a354f7f4",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-23T18:06:45Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d0a24207_e62c0ba6",
+      "range": {
+        "startLine": 1563,
+        "startChar": 27,
+        "endLine": 1563,
+        "endChar": 39
+      },
+      "revId": "5ce6995401aa4e0f55bef371470479a4bd33c986",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
