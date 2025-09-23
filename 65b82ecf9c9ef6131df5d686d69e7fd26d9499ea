@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "932e0ed6_aba6d3ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-23T17:52:31Z",
+      "side": 1,
+      "message": "Currently there\u0027s no way for the transformer to signal this anyway - the GetCodecType of a TransformableVideoSenderFrame isn\u0027t modifiable, only the payload. We already expect apps to configure raw packetization and negotiate with that if they\u0027re going to be modifying the payload.",
+      "parentUuid": "88a99739_865bf168",
+      "revId": "65b82ecf9c9ef6131df5d686d69e7fd26d9499ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "439a2edd_1ca9319e",
         "filename": "modules/rtp_rtcp/source/rtp_sender_video.h",
         "patchSetId": 3
@@ -59,6 +77,24 @@
           ]
         }
       ],
+      "revId": "65b82ecf9c9ef6131df5d686d69e7fd26d9499ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32fe9e7_96df2ba3",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 17470
+      },
+      "writtenOn": "2025-09-23T17:52:31Z",
+      "side": 1,
+      "message": "Sure, done",
+      "parentUuid": "439a2edd_1ca9319e",
       "revId": "65b82ecf9c9ef6131df5d686d69e7fd26d9499ea",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
