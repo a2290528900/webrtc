@@ -52,9 +52,7 @@ FakeAudioCaptureModule::FakeAudioCaptureModule()
       frames_received_(0) {}
 
 FakeAudioCaptureModule::~FakeAudioCaptureModule() {
-  if (process_thread_) {
-    process_thread_->Stop();
-  }
+  RTC_DCHECK(!initialized_);
 }
 
 webrtc::scoped_refptr<FakeAudioCaptureModule> FakeAudioCaptureModule::Create() {
@@ -85,17 +83,20 @@ int32_t FakeAudioCaptureModule::RegisterAudioCallback(
 
 int32_t FakeAudioCaptureModule::Init() {
   // Initialize is called by the factory method. Safe to ignore this Init call.
+  initialized_ = true;
   return 0;
 }
 
 int32_t FakeAudioCaptureModule::Terminate() {
-  // Clean up in the destructor. No action here, just success.
+  if (process_thread_) {
+    process_thread_->Stop();
+  }
+  initialized_ = false;
   return 0;
 }
 
 bool FakeAudioCaptureModule::Initialized() const {
-  RTC_DCHECK_NOTREACHED();
-  return 0;
+  return initialized_;
 }
 
 int16_t FakeAudioCaptureModule::PlayoutDevices() {
@@ -424,6 +425,7 @@ bool FakeAudioCaptureModule::ShouldStartProcessing() {
 }
 
 void FakeAudioCaptureModule::UpdateProcessing(bool start) {
+  RTC_DCHECK(initialized_);
   if (start) {
     if (!process_thread_) {
       process_thread_ = webrtc::Thread::Create();
