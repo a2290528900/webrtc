@@ -1,0 +1,66 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a99739_865bf168",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-23T13:37:55Z",
+      "side": 1,
+      "message": "How would that work with transforms that change packetization?\nE.g. packet was standard VP8, transform applied e2ee, and then packetization should become raw?\n\n(or do we always pre-configure packetization because we generally know what transform would do?)",
+      "revId": "65b82ecf9c9ef6131df5d686d69e7fd26d9499ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "439a2edd_1ca9319e",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-23T13:37:55Z",
+      "side": 1,
+      "message": "new members doesn\u0027t have to be the last.\n\nIt is better to put them together with other similar members.\n\nFor example, you can put it next to other const bools.",
+      "fixSuggestions": [
+        {
+          "fixId": "86a6d039_566743df",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video.h",
+              "range": {
+                "startLine": 252,
+                "startChar": 0,
+                "endLine": 252,
+                "endChar": 0
+              },
+              "replacement": "  const bool raw_packetization_;\n"
+            },
+            {
+              "path": "modules/rtp_rtcp/source/rtp_sender_video.h",
+              "range": {
+                "startLine": 261,
+                "startChar": 0,
+                "endLine": 263,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "65b82ecf9c9ef6131df5d686d69e7fd26d9499ea",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
