@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8849e634_f012ba94",
+        "filename": "modules/rtp_rtcp/source/rtp_sender_video.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-24T22:28:30Z",
+      "side": 1,
+      "message": "There seems to be an issue with this check:\n```\n#\n# Fatal error in: webrtc/modules/rtp_rtcp/source/rtp_sender_video.cc, line 503\n# last system error: 0\n# Check failed: raw_packetization_ || codec_type.has_value()\n# *** SIGABRT received by PID 10075 (TID 10106) on cpu 5, si_code\u003d-6, from PID 10075; stack trace: ***\nPC: @     0x7ff0e01b7981  (unknown)  gsignal\n    @     0x7ff1097b6a9b       1904  FailureSignalHandler()\n    @     0x7ff1866e3e80    2090928  (unknown)\n    @     0x7ff1a40ad176         48  webrtc::webrtc_checks_impl::WriteFatalLog()\n    @     0x7ff1a40ad9a6        352  webrtc::webrtc_checks_impl::FatalLog()\n    @     0x7ff6e96f2c3b        400  webrtc::RTPSenderVideo::SendVideo()\n```",
+      "revId": "fc1cbcf05221bf26b6fa94ecb018a5225060ddb4",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
