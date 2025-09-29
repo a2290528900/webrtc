@@ -119,6 +119,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3f5af162_3a3232e1",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-29T13:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5334ae22_3242b422",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "1dea46c0a3e6c169b2959dc5f4759c80735782b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29ef798_4cb29408",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-29T13:59:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78dacde2_3c7a84f0",
+      "range": {
+        "startLine": 75,
+        "startChar": 48,
+        "endLine": 75,
+        "endChar": 71
+      },
+      "revId": "1dea46c0a3e6c169b2959dc5f4759c80735782b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "66ff3fb6_23e6b091",
         "filename": "api/sequence_checker.h",
         "patchSetId": 6
