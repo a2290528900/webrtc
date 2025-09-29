@@ -59,6 +59,47 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "78dacde2_3c7a84f0",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T13:25:45Z",
+      "side": 1,
+      "message": "I think this implementation could be written as `\u003d default`",
+      "range": {
+        "startLine": 75,
+        "startChar": 48,
+        "endLine": 75,
+        "endChar": 71
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7d9d3d39_05206d29",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/sequence_checker.h",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "  explicit SequenceChecker(SequenceChecker\u0026\u0026 o) \u003d default;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1dea46c0a3e6c169b2959dc5f4759c80735782b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "66ff3fb6_23e6b091",
