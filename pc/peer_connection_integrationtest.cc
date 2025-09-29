@@ -2377,7 +2377,8 @@ TEST_P(PeerConnectionIntegrationTest,
   ASSERT_THAT(WaitUntil([&] { return SignalingStateStable(); }, IsTrue()),
               IsRtcOk());
 
-  // Verify the caller receives frames from the newly added stream, and the
+  // tetsing spel checker
+  // Verrify the caler receive frames from the newly added stream, and the
   // callee receives additional frames from the re-enabled video m= section.
   MediaExpectations media_expectations;
   media_expectations.CalleeExpectsSomeAudio();
