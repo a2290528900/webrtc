@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d729eb4_b98e3c7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-29T13:05:14Z",
+      "side": 1,
+      "message": "This seems like a much simpler CL than https://webrtc-review.googlesource.com/c/src/+/411782 and accomplishes the main goal of that CL.\n\nI approve.",
+      "revId": "1dea46c0a3e6c169b2959dc5f4759c80735782b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ff3fb6_23e6b091",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-29T13:05:14Z",
+      "side": 1,
+      "message": "I\u0027m surprised you got away with deleting these. I got a compile error when I tried to drop them. But good to not have them if we don\u0027t need them!",
+      "revId": "1dea46c0a3e6c169b2959dc5f4759c80735782b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
