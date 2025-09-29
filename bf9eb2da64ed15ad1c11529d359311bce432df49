@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3b6d4a_0f4fdf14",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-29T13:49:10Z",
+      "side": 1,
+      "message": "not needed?",
+      "range": {
+        "startLine": 296,
+        "startChar": 18,
+        "endLine": 296,
+        "endChar": 51
+      },
+      "revId": "bf9eb2da64ed15ad1c11529d359311bce432df49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a83de4_cde6fea7",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator_impl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-09-29T13:49:10Z",
+      "side": 1,
+      "message": "not needed?",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 58
+      },
+      "revId": "bf9eb2da64ed15ad1c11529d359311bce432df49",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
