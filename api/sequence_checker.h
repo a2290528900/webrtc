@@ -10,6 +10,8 @@
 #ifndef API_SEQUENCE_CHECKER_H_
 #define API_SEQUENCE_CHECKER_H_
 
+#include <utility>
+
 #include "api/task_queue/task_queue_base.h"
 #include "rtc_base/checks.h"
 #include "rtc_base/synchronization/sequence_checker_internal.h"
@@ -59,10 +61,15 @@ class RTC_LOCKABLE SequenceChecker
   //
   // But the problem with that is having the call to `Current()` exist for
   // `SequenceCheckerDoNothing`.
-  explicit SequenceChecker(InitialState initial_state = kAttached)
+  explicit SequenceChecker(InitialState initial_state = kDetached)
       : Impl(initial_state) {}
   explicit SequenceChecker(TaskQueueBase* attached_queue)
       : Impl(attached_queue) {}
+  explicit SequenceChecker(SequenceChecker&& o) : Impl(std::move(o)) {}
+
+  SequenceChecker(const SequenceChecker&) = delete;
+  SequenceChecker& operator=(const SequenceChecker&) = delete;
+  SequenceChecker& operator=(SequenceChecker&&) = delete;
 
   // Returns true if sequence checker is attached to the current sequence.
   bool IsCurrent() const { return Impl::IsCurrent(); }

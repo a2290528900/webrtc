@@ -33,6 +33,14 @@ class RTC_EXPORT SequenceCheckerImpl {
  public:
   explicit SequenceCheckerImpl(bool attach_to_current_thread);
   explicit SequenceCheckerImpl(TaskQueueBase* attached_queue);
+
+  // Allows an object with a sequence checker to be stored in a container
+  // such as std::vector<> that needs support for move semantics.
+  //
+  // Note:  The side effect (or perhaps, feature) of std::move(sequence_checker)
+  // will be that it will be detached from whatever context it was attached to.
+  // The newly constructed SequenceChecker will also be in a detached state.
+  explicit SequenceCheckerImpl(SequenceCheckerImpl&& o);
   ~SequenceCheckerImpl() = default;
 
   bool IsCurrent() const;
