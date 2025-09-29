@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e61e853e_3ff3ac87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-09-29T13:27:59Z",
+      "side": 1,
+      "message": "Should there be an additional change for changing all SequenceChecker() to (kAttached) and all SequenceChecker(kDetached) to ()?",
+      "revId": "1dea46c0a3e6c169b2959dc5f4759c80735782b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5334ae22_3242b422",
