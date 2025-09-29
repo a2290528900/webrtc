@@ -18,6 +18,47 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5334ae22_3242b422",
+        "filename": "api/sequence_checker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T13:23:26Z",
+      "side": 1,
+      "message": "move (and copy) constructors are implicit.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "043cc467_a3d996a7",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/sequence_checker.h",
+              "range": {
+                "startLine": 75,
+                "startChar": 0,
+                "endLine": 76,
+                "endChar": 0
+              },
+              "replacement": "  SequenceChecker(SequenceChecker\u0026\u0026 o) : Impl(std::move(o)) {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1dea46c0a3e6c169b2959dc5f4759c80735782b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "66ff3fb6_23e6b091",
@@ -31,6 +72,47 @@
       "writtenOn": "2025-09-29T13:05:14Z",
       "side": 1,
       "message": "I\u0027m surprised you got away with deleting these. I got a compile error when I tried to drop them. But good to not have them if we don\u0027t need them!",
+      "revId": "1dea46c0a3e6c169b2959dc5f4759c80735782b1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d8b2e7_6c35772f",
+        "filename": "rtc_base/synchronization/sequence_checker_internal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-09-29T13:23:26Z",
+      "side": 1,
+      "message": "I think move constructor should be implicit [even though it is a single-parameter constructor]",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "01bb64b9_9b04a975",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/synchronization/sequence_checker_internal.h",
+              "range": {
+                "startLine": 36,
+                "startChar": 0,
+                "endLine": 37,
+                "endChar": 0
+              },
+              "replacement": "  SequenceCheckerImpl(SequenceCheckerImpl\u0026\u0026 o);\n"
+            }
+          ]
+        }
+      ],
       "revId": "1dea46c0a3e6c169b2959dc5f4759c80735782b1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
