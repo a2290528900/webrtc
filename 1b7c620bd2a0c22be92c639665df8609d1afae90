@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1749a4eb_a9c3c135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-29T12:47:07Z",
+      "side": 1,
+      "message": "Here\u0027s an alternate take on:\nhttps://webrtc-review.googlesource.com/c/src/+/411782",
+      "revId": "1b7c620bd2a0c22be92c639665df8609d1afae90",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
