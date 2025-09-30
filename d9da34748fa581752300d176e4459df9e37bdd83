@@ -16,6 +16,23 @@
       "message": "CLs added to fix downstream usages.",
       "revId": "d9da34748fa581752300d176e4459df9e37bdd83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6832ea7b_6ae9b4a9",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-09-30T20:02:01Z",
+      "side": 1,
+      "message": "can the comment be clarified - not enough for what?",
+      "revId": "d9da34748fa581752300d176e4459df9e37bdd83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
