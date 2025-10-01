@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ffd48c_67444fa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-01T06:07:49Z",
+      "side": 1,
+      "message": "is the safety flag variable+dependency needed?",
+      "revId": "d9da34748fa581752300d176e4459df9e37bdd83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6832ea7b_6ae9b4a9",
@@ -31,6 +48,23 @@
       "writtenOn": "2025-09-30T20:02:01Z",
       "side": 1,
       "message": "can the comment be clarified - not enough for what?",
+      "revId": "d9da34748fa581752300d176e4459df9e37bdd83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82c743d_9beb125a",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-01T06:07:49Z",
+      "side": 1,
+      "message": "unused?",
       "revId": "d9da34748fa581752300d176e4459df9e37bdd83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
