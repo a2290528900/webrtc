@@ -69,6 +69,24 @@
       "parentUuid": "76722dd8_c3db48df",
       "revId": "92cab5c18a1f6d9f8c364b84b1cd98c73ddb639b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce58bcc5_c958e009",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-01T09:22:26Z",
+      "side": 1,
+      "message": "That\u0027s an interesting interpretation of the text - what I was trying to say was that if one were to blindly replace SignalSentPacket.connect() with SubscribeSentPacket() (which was my first try), this would fail - ie that if you were to change the code in that particular way, bad things might happen, but if you don\u0027t change the code in that way, nothing changes.\n\nThe good news here is that I think this is only an internal matter in libwebrtc - I have not found external users of this signal.\n\nAnother reformulation tried.",
+      "parentUuid": "e280a32c_2323c774",
+      "revId": "92cab5c18a1f6d9f8c364b84b1cd98c73ddb639b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
