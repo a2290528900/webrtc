@@ -16,6 +16,29 @@
       "message": "Better?",
       "revId": "569e9d47d13e7f208e436dbcc056b45c590b5338",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "866017eb_ced274e4",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-01T11:55:18Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"occurences\" is a possible misspelling of \"occurrences\".\n\nTo bypass Spellchecker...\n\n\"occurences\" is a possible misspelling of \"occurrences\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 112,
+        "startChar": 17,
+        "endLine": 112,
+        "endChar": 27
+      },
+      "revId": "569e9d47d13e7f208e436dbcc056b45c590b5338",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
