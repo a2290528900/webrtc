@@ -51,6 +51,24 @@
       "parentUuid": "13b35e06_608b6eb0",
       "revId": "92cab5c18a1f6d9f8c364b84b1cd98c73ddb639b",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e280a32c_2323c774",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-01T08:35:59Z",
+      "side": 1,
+      "message": "As written, the comments indicate new limitations to the code that can cause existing code to crash. Do you know of such cases?",
+      "parentUuid": "76722dd8_c3db48df",
+      "revId": "92cab5c18a1f6d9f8c364b84b1cd98c73ddb639b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
