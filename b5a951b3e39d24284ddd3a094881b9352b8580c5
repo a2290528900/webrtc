@@ -16,6 +16,24 @@
       "message": "Hi Mirko, can you PTAL at the DEPS/BUILD changes?",
       "revId": "b5a951b3e39d24284ddd3a094881b9352b8580c5",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4249eb98_9e5ba745",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-10-01T15:12:42Z",
+      "side": 1,
+      "message": "Sorry for the delay. LGTM.\n\nIf presubmit fails because of checkdeps please use `No-Presubmit: True` (CQ is green as I can see).",
+      "parentUuid": "74e10255_946ddcb1",
+      "revId": "b5a951b3e39d24284ddd3a094881b9352b8580c5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

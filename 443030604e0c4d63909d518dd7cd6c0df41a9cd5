@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60136cc3_3f8aac39",
+        "filename": "modules/audio_processing/aec3/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2025-10-01T15:12:42Z",
+      "side": 1,
+      "message": "I think you can move this to `public_configs` and maybe you will not have to add it as a `config` on code that depends on this.\n\nBut you can do that in a separate CL.",
+      "range": {
+        "startLine": 304,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 52
+      },
+      "revId": "443030604e0c4d63909d518dd7cd6c0df41a9cd5",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
