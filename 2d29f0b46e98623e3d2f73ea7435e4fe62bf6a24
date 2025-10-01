@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7a4fd72_31634450",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-01T08:14:05Z",
+      "side": 1,
+      "message": "OK, can we instead say that the callback will cause a crash if called recursively? Only saying \"not work\" doesn\u0027t convey that the process will be terminated.\n\nBut if that\u0027s a limitation for the implementation of the callback, it seems relevant to have that documented - not just detail for a bug. It\u0027s also unclear which bug that is (I\u0027m assuming it\u0027s not webrtc:42222066).\n\nAbout that test though - it seems to have been added when a PostTask() was introduced to RtpTransport::OnSentPacket to avoid recursion - and that implementation uses CallbackList. That implementation seems a bit strange too and have implicit detail in it around specific callback implementations. What is that test guarding?",
+      "parentUuid": "59f568c3_acb6a444",
+      "revId": "2d29f0b46e98623e3d2f73ea7435e4fe62bf6a24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "025eb27e_34a465fb",
         "filename": "p2p/base/packet_transport_internal.h",
         "patchSetId": 4

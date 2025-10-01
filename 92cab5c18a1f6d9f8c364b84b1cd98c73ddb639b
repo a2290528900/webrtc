@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b35e06_608b6eb0",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-01T08:14:05Z",
+      "side": 1,
+      "message": "Are you aware of code outside of webrtc that will or is crashing because of the SignalSentPacket limitation?",
+      "revId": "92cab5c18a1f6d9f8c364b84b1cd98c73ddb639b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
