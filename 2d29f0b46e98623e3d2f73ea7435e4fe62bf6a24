@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fbea947_1bf617eb",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-01T07:09:51Z",
+      "side": 1,
+      "message": "The comment is still unclear\n* What does \"work\" mean?\n* What cases specifically?",
+      "revId": "2d29f0b46e98623e3d2f73ea7435e4fe62bf6a24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025eb27e_34a465fb",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-01T07:09:51Z",
+      "side": 1,
+      "message": "Are \"recursive invocation\" the right terms or does this rather refer to re-entrancy perhaps?\n\nPresumably what is being described, is not new behavior, so using CallbackList isn\u0027t introducing new limitations to existing implementations, or?",
+      "revId": "2d29f0b46e98623e3d2f73ea7435e4fe62bf6a24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
