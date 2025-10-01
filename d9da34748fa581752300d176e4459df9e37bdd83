@@ -35,6 +35,41 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dbcdcc8_59de95ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-01T06:38:58Z",
+      "side": 1,
+      "message": "Removed. It will most likely return when solving the SignalSentPacket issue.",
+      "parentUuid": "a2ffd48c_67444fa8",
+      "revId": "d9da34748fa581752300d176e4459df9e37bdd83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8795af40_a6983b3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-01T06:38:58Z",
+      "side": 1,
+      "message": "Thanks. A separate bug is a Good Thing.",
+      "revId": "d9da34748fa581752300d176e4459df9e37bdd83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6832ea7b_6ae9b4a9",
@@ -52,6 +87,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ed2160_914f5cec",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-01T06:38:58Z",
+      "side": 1,
+      "message": "Clarifying, and making a separate bug.",
+      "parentUuid": "6832ea7b_6ae9b4a9",
+      "revId": "d9da34748fa581752300d176e4459df9e37bdd83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f82c743d_9beb125a",
@@ -65,6 +118,24 @@
       "writtenOn": "2025-10-01T06:07:49Z",
       "side": 1,
       "message": "unused?",
+      "revId": "d9da34748fa581752300d176e4459df9e37bdd83",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c411cbb1_eab33205",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-01T06:38:58Z",
+      "side": 1,
+      "message": "Leftover from attempting to solve the issue with SignalSentPacket. Removing.",
+      "parentUuid": "f82c743d_9beb125a",
       "revId": "d9da34748fa581752300d176e4459df9e37bdd83",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
