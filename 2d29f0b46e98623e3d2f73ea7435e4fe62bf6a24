@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da7a1e22_1c93fdd9",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-01T08:32:23Z",
+      "side": 1,
+      "message": "The callback list restriction is implemented here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/rtc_base/callback_list.cc;drc\u003d168090b0748301239627959e2d831fb05eba65f6;l\u003d75\n\n\"Not work\" is expanded by \"does not support\". I have replaced \"does not work\" with \"will cause a CHECK if recursion happens\".\n\nThe bug in the TODO line is now 448409800, I tried to make the bug description as clear as I could.\n\nAbout the test: It was added in 2023 due to a Chromium crash: https://issues.chromium.org/40075667",
+      "parentUuid": "e7a4fd72_31634450",
+      "revId": "2d29f0b46e98623e3d2f73ea7435e4fe62bf6a24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "025eb27e_34a465fb",
         "filename": "p2p/base/packet_transport_internal.h",
         "patchSetId": 4
