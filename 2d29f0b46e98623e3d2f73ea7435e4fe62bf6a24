@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c457b726_b28d93c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-01T07:24:56Z",
+      "side": 1,
+      "message": "Added pointer to the test that will fail.",
+      "revId": "2d29f0b46e98623e3d2f73ea7435e4fe62bf6a24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fbea947_1bf617eb",
@@ -20,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59f568c3_acb6a444",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-01T07:24:56Z",
+      "side": 1,
+      "message": "\"not work\" \u003d RTC_CHECK in CallbackList.\nThe specific test that fails is RtpTransportTest::RecorsiveOnSentPacketDoesNotCrash.\n\nAdded a pointer to the test, but normally I would say that this level of detail belongs in the bug, not in the code.",
+      "parentUuid": "7fbea947_1bf617eb",
+      "revId": "2d29f0b46e98623e3d2f73ea7435e4fe62bf6a24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "025eb27e_34a465fb",
         "filename": "p2p/base/packet_transport_internal.h",
         "patchSetId": 4
@@ -31,6 +66,24 @@
       "writtenOn": "2025-10-01T07:09:51Z",
       "side": 1,
       "message": "Are \"recursive invocation\" the right terms or does this rather refer to re-entrancy perhaps?\n\nPresumably what is being described, is not new behavior, so using CallbackList isn\u0027t introducing new limitations to existing implementations, or?",
+      "revId": "2d29f0b46e98623e3d2f73ea7435e4fe62bf6a24",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a2438c_f90999fb",
+        "filename": "p2p/base/packet_transport_internal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-01T07:24:56Z",
+      "side": 1,
+      "message": "In this case the problem is due to recursion (the function calling itself via a series of intermediate calls).\n\nUsing CallbackList is introducing a new limitation in the sense that code that was previously working will no longer work.",
+      "parentUuid": "025eb27e_34a465fb",
       "revId": "2d29f0b46e98623e3d2f73ea7435e4fe62bf6a24",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
