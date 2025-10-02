@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7a9011_28c5df7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4294631
+      },
+      "writtenOn": "2025-10-02T21:16:45Z",
+      "side": 1,
+      "message": "Replacing SubscribeConnectRequest signal in AsyncProxyServerSocket.",
+      "revId": "20cac244451fd2352d429fb524ec9b38fdc90a64",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
