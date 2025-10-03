@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ca0da86_7fea2aa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-03T07:59:53Z",
+      "side": 1,
+      "message": "PTAL :) \n\nasapersson: video/ review\njleconte: infra/ review. I did notice that the codegen tool updated the XCode version, I guess this is fine?",
+      "revId": "2f7d80c3727e0da1675f06f2ac6079ab29e24b4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
