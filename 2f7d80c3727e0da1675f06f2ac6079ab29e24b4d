@@ -80,6 +80,30 @@
       },
       "revId": "2f7d80c3727e0da1675f06f2ac6079ab29e24b4d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f6a9b5_92943617",
+        "filename": "video/timing/simulator/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-03T08:41:59Z",
+      "side": 1,
+      "message": "Re. TODO style: I don\u0027t really like the new style, and https://google.github.io/styleguide/cppguide.html#TODO_Comments doesn\u0027t seem to make the new one mandatory? But I can start using the new style, if that is preferred in libwebrtc.\n\nRe. the docs: wow, that is almost like it read my mind, just from the single line comment that I provided... I will use it with some modifications.",
+      "parentUuid": "1a13eda6_f7743d2b",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "2f7d80c3727e0da1675f06f2ac6079ab29e24b4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
