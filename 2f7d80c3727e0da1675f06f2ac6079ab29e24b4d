@@ -104,6 +104,30 @@
       },
       "revId": "2f7d80c3727e0da1675f06f2ac6079ab29e24b4d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88cc5053_df9f3e2b",
+        "filename": "video/timing/simulator/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-10-03T08:47:32Z",
+      "side": 1,
+      "message": "New style is the preferred one, hence it is at the top of the list.\n\nIt is not explicitly stated I\u0027d say it is mandatory for new code yes.",
+      "parentUuid": "42f6a9b5_92943617",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "2f7d80c3727e0da1675f06f2ac6079ab29e24b4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
