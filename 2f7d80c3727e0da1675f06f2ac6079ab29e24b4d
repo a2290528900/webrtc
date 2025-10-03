@@ -128,6 +128,30 @@
       },
       "revId": "2f7d80c3727e0da1675f06f2ac6079ab29e24b4d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20c86fb_779de8ab",
+        "filename": "video/timing/simulator/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 5023
+      },
+      "writtenOn": "2025-10-03T08:49:15Z",
+      "side": 1,
+      "message": "Ok, I will just accept the new style 😊\n\nThanks for quick review!",
+      "parentUuid": "88cc5053_df9f3e2b",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "2f7d80c3727e0da1675f06f2ac6079ab29e24b4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
