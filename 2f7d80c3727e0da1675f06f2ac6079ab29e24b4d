@@ -16,6 +16,70 @@
       "message": "PTAL :) \n\nasapersson: video/ review\njleconte: infra/ review. I did notice that the codegen tool updated the XCode version, I guess this is fine?",
       "revId": "2f7d80c3727e0da1675f06f2ac6079ab29e24b4d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1793cbc_e1928971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-10-03T08:33:36Z",
+      "side": 1,
+      "message": "infra looks good !\n\n\u003e the codegen tool updated the XCode version, I guess this is fine?\nindeed, this is \"expected\", unfortunately we don\u0027t have automatic rolls of chromium changes in this area so whoever launches the script gets some random changes",
+      "parentUuid": "4ca0da86_7fea2aa8",
+      "revId": "2f7d80c3727e0da1675f06f2ac6079ab29e24b4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee39e2b_0d47b5a5",
+        "filename": "video/timing/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-10-03T08:33:36Z",
+      "side": 1,
+      "message": "TODO: b/384950328 - Expand docs.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 18
+      },
+      "revId": "2f7d80c3727e0da1675f06f2ac6079ab29e24b4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a13eda6_f7743d2b",
+        "filename": "video/timing/simulator/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2025-10-03T08:33:36Z",
+      "side": 1,
+      "message": "was planning to comment on the todo style and then IA suggested this text:\n\nThis directory contains classes related to `RtcEventLog`-based simulation of video timing.\n\nThe simulator uses recorded `RtcEventLog` files, which contain time-stamped events from a WebRTC session, to\nreconstruct and simulate the timing aspects of video streams. This allows for:\n\n*   **Replaying Scenarios:** Analyzing how different timing algorithms or network conditions would affect video\n    performance by replaying logs from real-world sessions.\n*   **Algorithm Evaluation:** Testing and comparing different video pacing,\n    frame dropping, or other timing-sensitive algorithms offline using realistic event sequences.\n*   **Debugging:** Understanding timing-related issues observed in production by\n    stepping through the events as they occurred.\n\nThe simulation focuses on aspects like frame arrival times, decoding times, rendering times, and\nthe overall flow of video frames through a simulated pipeline, driven by the events logged in the `RtcEventLog`.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 31
+      },
+      "revId": "2f7d80c3727e0da1675f06f2ac6079ab29e24b4d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
