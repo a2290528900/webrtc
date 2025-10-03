@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9651a57e_e4db8ea5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-10-03T10:48:32Z",
+      "side": 1,
+      "message": "Thank you for the reviews!\n\nI\u0027ll wait for https://webrtc-review.googlesource.com/c/src/+/413601/ to land and then rebase+submit this change.",
+      "revId": "1ec6fe16165d112b61c98ca12a6c9cdbaeccbc5d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
