@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b7b8035_0d6210ae",
+        "filename": "sdk/android/src/jni/android_video_track_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 5613
+      },
+      "writtenOn": "2025-10-08T13:15:04Z",
+      "side": 1,
+      "message": "😊",
+      "revId": "86c60d439885b0d66ec9897b8666a7f2d1610b2e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
