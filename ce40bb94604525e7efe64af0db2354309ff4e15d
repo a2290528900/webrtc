@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "789f0aec_b7916a28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-08T21:46:42Z",
+      "side": 1,
+      "message": "LGTM except nits.",
+      "revId": "ce40bb94604525e7efe64af0db2354309ff4e15d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0578b493_318e08a9",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-08T21:46:42Z",
+      "side": 1,
+      "message": "This comment is not what MAINTAIN_FRAMERATE_AND_RESOLUTION says in the spec.\nThe spec says that neither framerate nor resolution will be changed - other changes (quality parameter tuning, frame dropping) will happen.",
+      "revId": "ce40bb94604525e7efe64af0db2354309ff4e15d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "865af64b_a651fedd",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-08T21:46:42Z",
+      "side": 1,
+      "message": "You can add [[deprecated]] somewhere in this definition to avoid regressions in webrtc and chrome.",
+      "revId": "ce40bb94604525e7efe64af0db2354309ff4e15d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
