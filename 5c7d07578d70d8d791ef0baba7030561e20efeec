@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f43e14_f5441d75",
+        "filename": "media/engine/fake_webrtc_call.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-10-08T13:05:01Z",
+      "side": 1,
+      "message": "iwyu keeps failing on media/engine/fake_webrtc_call.cc with \"- \u003ccstddef\u003e @Line:13\" error message.\n\nIt passes if I ran it on Linux:\n```\n$ gn gen --check out/release --args\u003d\u0027is_debug\u003dfalse\u0027 \u0026\u0026 rm out/release/compile_commands.json \u0026\u0026 tools_webrtc/iwyu/apply_include_cleaner.py -w out/release media/engine/fake_webrtc_call.cc\nGenerating compile_commands took 269ms\nDone. Made 3364 targets from 417 files in 2310ms\nGenerating compile commands file...\nSuccessfully ran include cleaner on media/engine/fake_webrtc_call.cc\nFinished. Check diff, compile, gn gen --check (tools_webrtc/gn_check_autofix.py can fix most of the issues)\nand git cl format before uploading.\n```\n\nIf I do the same on Mac I get:\n```\n$ gn gen --check out/release --args\u003d\u0027is_debug\u003dfalse\u0027 \u0026\u0026 rm out/release/compile_commands.json \u0026\u0026 python3 tools_webrtc/iwyu/apply_include_cleaner.py -w out/release media/engine/fake_webrtc_call.cc\nGenerating compile_commands took 164ms\nDone. Made 3155 targets from 416 files in 1209ms\nGenerating compile commands file...\nFailed to run include cleaner on media/engine/fake_webrtc_call.cc, stderr: In file included from ../../media/engine/fake_webrtc_call.cc:11:\n../../media/engine/fake_webrtc_call.h:23:10: fatal error: \u0027cstddef\u0027 file not found\n   23 | #include \u003ccstddef\u003e\n      |          ^~~~~~~~~\nSkipping file ../../media/engine/fake_webrtc_call.cc due to compiler errors. clang-include-cleaner expects to work on compilable source code.\n1 error generated.\n``\n\n\"File not found\". Seems that the tool can\u0027t locate cstddef. @jleconte@google.com, Any idea how to fix this?",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "5c7d07578d70d8d791ef0baba7030561e20efeec",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
