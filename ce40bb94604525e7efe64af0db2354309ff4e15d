@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e86dc5_5ae2f87b",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-10-09T07:22:56Z",
+      "side": 1,
+      "message": "Replaced with:\n\n// Maintain framerate and resolution regardless of video quality. Frames may\n// be dropped before encoding if necessary not to overuse network and encoder\n// resources.",
+      "parentUuid": "0578b493_318e08a9",
+      "revId": "ce40bb94604525e7efe64af0db2354309ff4e15d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "865af64b_a651fedd",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-10-08T21:46:42Z",
       "side": 1,
       "message": "You can add [[deprecated]] somewhere in this definition to avoid regressions in webrtc and chrome.",
+      "revId": "ce40bb94604525e7efe64af0db2354309ff4e15d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f09d1d38_c336d83b",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-10-09T07:22:56Z",
+      "side": 1,
+      "message": "Added here and in sdk/objc/api/peerconnection/RTCRtpParameters.h",
+      "parentUuid": "865af64b_a651fedd",
       "revId": "ce40bb94604525e7efe64af0db2354309ff4e15d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
