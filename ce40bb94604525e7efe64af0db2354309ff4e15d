@@ -104,6 +104,24 @@
       "parentUuid": "f09d1d38_c336d83b",
       "revId": "ce40bb94604525e7efe64af0db2354309ff4e15d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20a00bf_a87f9f1c",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-09T17:45:09Z",
+      "side": 1,
+      "message": "Yep, Chromium has to be fixed before one can land [[deprecated]]. Should eventually do that.",
+      "parentUuid": "ab6c59e1_46aca677",
+      "revId": "ce40bb94604525e7efe64af0db2354309ff4e15d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
