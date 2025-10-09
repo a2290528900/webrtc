@@ -86,6 +86,24 @@
       "parentUuid": "865af64b_a651fedd",
       "revId": "ce40bb94604525e7efe64af0db2354309ff4e15d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6c59e1_46aca677",
+        "filename": "api/rtp_parameters.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2025-10-09T09:02:13Z",
+      "side": 1,
+      "message": "This made chromium bots unhappy:\n\n../../third_party/blink/renderer/modules/peerconnection/rtc_rtp_sender.cc:750:43: error: \u0027DISABLED\u0027 is deprecated [-Werror,-Wdeprecated-declarations-switch-case]\n\nI removed \"deprecated\".",
+      "parentUuid": "f09d1d38_c336d83b",
+      "revId": "ce40bb94604525e7efe64af0db2354309ff4e15d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
