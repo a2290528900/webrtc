@@ -22,6 +22,30 @@
       },
       "revId": "bd9625c7cac620490c9a8d317b3320a0b42a1e9f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a953ec8d_33f0c122",
+        "filename": "api/jsep_session_description.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-10T14:58:51Z",
+      "side": 1,
+      "message": "The IWYU keep pragma is just to pass the iwyu bot for that particular include.\n\nI\u0027m keeping the include while there is downstream code that includes this file but actually only uses SessionDescriptionInterface. I\u0027ll remove jsep_session_description.h in an upcoming CL when I\u0027ve cleared up the dependency problem and can move the SessionDescriptionInterface implementation into the jsep target.",
+      "parentUuid": "78996bd6_d5a8c85a",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "bd9625c7cac620490c9a8d317b3320a0b42a1e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
