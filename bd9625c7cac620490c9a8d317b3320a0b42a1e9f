@@ -46,6 +46,30 @@
       },
       "revId": "bd9625c7cac620490c9a8d317b3320a0b42a1e9f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61b55df_e3f45cb5",
+        "filename": "api/jsep_session_description.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-10T15:01:22Z",
+      "side": 1,
+      "message": "I think generally it is better to bypass iwyu bot with pragma in the patch description.\n\nbut if you have short-term plan how to remove this file anyway, then it doesn\u0027t really matter.",
+      "parentUuid": "a953ec8d_33f0c122",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "bd9625c7cac620490c9a8d317b3320a0b42a1e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
