@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78996bd6_d5a8c85a",
+        "filename": "api/jsep_session_description.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-10-10T14:51:10Z",
+      "side": 1,
+      "message": "why IWYU keep?\n\nwithout the pragma, iwyu would replace current include with the \"api/jsep.h\" thus automate some work on removing references to this file.",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "bd9625c7cac620490c9a8d317b3320a0b42a1e9f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
