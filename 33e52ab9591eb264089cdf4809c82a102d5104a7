@@ -18,6 +18,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65f8ce6_e7f2c2f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-13T21:38:42Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "33e52ab9591eb264089cdf4809c82a102d5104a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4a9c9e7_fbf10e84",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-10-13T20:42:05Z",
       "side": 1,
       "message": "This API is not intuitive. I will add a comment to the header file since I had forgotten about the details. The min parameter defines the start of the main bucket range, while any value below it (including 0) is automatically captured in an underflow bucket.\n\nTo correctly capture values starting from 0, with individual buckets for the range `[1, 48]` and an overflow bucket for `49+`, the correct usage is:\n```\n// Captures \u003c1 (underflow), [1-48] (range), \u003e\u003d49 (overflow)\nRTC_HISTOGRAM_COUNTS_LINEAR(name, sample, 1, 49, 50);\n```\nThis creates 50 buckets: one for values `\u003c1`, 48 for the range `[1, 48]`, and one for values `\u003e\u003d49`.",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 74
+      },
+      "revId": "33e52ab9591eb264089cdf4809c82a102d5104a7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed96d47_9c4598df",
+        "filename": "pc/jsep_transport_collection.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-13T21:38:42Z",
+      "side": 1,
+      "message": "Thanks! I was wondering why all the stats seemed to start from 1....",
+      "parentUuid": "a4a9c9e7_fbf10e84",
       "range": {
         "startLine": 319,
         "startChar": 0,
