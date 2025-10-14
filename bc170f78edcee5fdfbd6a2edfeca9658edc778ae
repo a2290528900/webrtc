@@ -34,6 +34,23 @@
       "parentUuid": "88e72a67_52a1c94f",
       "revId": "bc170f78edcee5fdfbd6a2edfeca9658edc778ae",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b4752d_f4ed2367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7641
+      },
+      "writtenOn": "2025-10-14T20:02:02Z",
+      "side": 1,
+      "message": "I thought I had already approved this, but I must have been interrupted before sending the LGTM.",
+      "revId": "bc170f78edcee5fdfbd6a2edfeca9658edc778ae",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
