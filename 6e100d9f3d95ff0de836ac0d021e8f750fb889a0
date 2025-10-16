@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f3c896_a2e15d34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-16T21:02:55Z",
+      "side": 1,
+      "message": "After looking at ~PeerConnectionIntegrationBaseTest in integration_test_helpers.cc, it seems that this does explicit close of its PCs in the destructor. So it\u0027s only callee2 that we have to worry about here.\n\nApproving.",
+      "revId": "6e100d9f3d95ff0de836ac0d021e8f750fb889a0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
