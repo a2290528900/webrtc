@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae6798a_7cb941f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-16T20:56:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is bulletproof.\nBut seeing the spellchecker go bananas with Kalle in the description was hilarious!",
+      "revId": "c25241905adfcd93257746a5d21e6da78c141d9b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7aba99_948c942c",
+        "filename": "pc/pranswer_switch_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-16T20:56:20Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is moving them far enough. caller() and callee() are returning pointers to PCs that live in the test fixture (PeerConnectionIntegrationBaseTest).\ncallee2 is local, so should be destroyed before callee2_sent_on_dc, but I wonder if we should add caller()-\u003eClose() to the end of the test in order to stop further calls to the connection state change callback.",
+      "revId": "c25241905adfcd93257746a5d21e6da78c141d9b",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
