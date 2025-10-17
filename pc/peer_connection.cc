@@ -133,7 +133,13 @@ class CodecLookupHelperForPeerConnection : public CodecLookupHelper {
       : self_(self),
         codec_vendor_(self_->context()->media_engine(),
                       self_->context()->use_rtx(),
-                      self_->trials()) {}
+                      self_->trials()) {
+    // DO NOT SUBMIT: trying to trigger a clang warning.
+    std::string str = "Hello, world!\n";
+    std::vector<std::string> messages;
+    messages.emplace_back(std::move(str));
+    RTC_LOG(LS_INFO) << str;
+  }
 
   webrtc::PayloadTypeSuggester* PayloadTypeSuggester() override {
     return self_->transport_controller_s();
