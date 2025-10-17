@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29866e49_46117757",
+        "filename": "pc/connection_context.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2025-10-17T11:01:18Z",
+      "side": 1,
+      "message": "Nit, extend with !\u003d nullptr for readability.",
+      "range": {
+        "startLine": 102,
+        "startChar": 31,
+        "endLine": 102,
+        "endChar": 58
+      },
+      "revId": "db40faf8f82d0600a1889fd0229f1c385d46da1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b799b5bd_f690ff76",
+        "filename": "pc/connection_context.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2025-10-17T11:01:18Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"constrainted\" is a possible misspelling of \"constrained\".\n\nTo bypass Spellcheck...\n\n\"constrainted\" is a possible misspelling of \"constrained\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 64,
+        "startChar": 53,
+        "endLine": 64,
+        "endChar": 65
+      },
+      "revId": "db40faf8f82d0600a1889fd0229f1c385d46da1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
