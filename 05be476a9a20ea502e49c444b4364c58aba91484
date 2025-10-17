@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3b1b10_9ca9fecb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-10-17T12:24:06Z",
+      "side": 1,
+      "message": "Hi Gustaf, can you have a look at this bugfix?",
+      "revId": "05be476a9a20ea502e49c444b4364c58aba91484",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
