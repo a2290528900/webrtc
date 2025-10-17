@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df2be16_34f96753",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5116
+      },
+      "writtenOn": "2025-10-17T13:02:09Z",
+      "side": 1,
+      "message": "Does this mean \"bit-exact on many but not all aecdumps\" or \"bit-exact on all of the many tested aecdumps\"?",
+      "range": {
+        "startLine": 23,
+        "startChar": 43,
+        "endLine": 23,
+        "endChar": 83
+      },
+      "revId": "05be476a9a20ea502e49c444b4364c58aba91484",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ae3b1b10_9ca9fecb",
