@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db789357_1bdcb233",
+        "filename": "pc/connection_context.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-17T11:38:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29866e49_46117757",
+      "range": {
+        "startLine": 102,
+        "startChar": 31,
+        "endLine": 102,
+        "endChar": 58
+      },
+      "revId": "db40faf8f82d0600a1889fd0229f1c385d46da1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b799b5bd_f690ff76",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-10-17T11:01:18Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"constrainted\" is a possible misspelling of \"constrained\".\n\nTo bypass Spellcheck...\n\n\"constrainted\" is a possible misspelling of \"constrained\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 64,
+        "startChar": 53,
+        "endLine": 64,
+        "endChar": 65
+      },
+      "revId": "db40faf8f82d0600a1889fd0229f1c385d46da1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f75ea4a_bd95ccc0",
+        "filename": "pc/connection_context.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-10-17T11:38:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b799b5bd_f690ff76",
       "range": {
         "startLine": 64,
         "startChar": 53,
