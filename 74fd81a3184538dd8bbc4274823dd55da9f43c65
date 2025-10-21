@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "484c4d37_1298d20f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-10-21T07:49:38Z",
+      "side": 1,
+      "message": "seems like we should make build-peeps per-file owners for .clang-tidy?",
+      "revId": "74fd81a3184538dd8bbc4274823dd55da9f43c65",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
