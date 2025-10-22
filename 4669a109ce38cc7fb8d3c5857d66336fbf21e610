@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0687eeee_18936872",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-22T12:00:25Z",
+      "side": 1,
+      "message": "Let\u0027s disable it until we figure out what to do.",
+      "revId": "4669a109ce38cc7fb8d3c5857d66336fbf21e610",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
