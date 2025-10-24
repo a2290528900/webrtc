@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde2bc44_5dff8013",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-24T15:13:45Z",
+      "side": 1,
+      "message": "This is the first implementation part of the new speed controller. For reference, a full implementation can be seen here: https://webrtc-review.googlesource.com/c/src/+/419963",
+      "revId": "bea61effa5e60b9bdfcfec8b42aaa48cc1218db6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
