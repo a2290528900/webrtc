@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1e6218_92f69733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-10-24T07:17:48Z",
+      "side": 1,
+      "message": "There\u0027s an open spec issue (since 2021) on the topic:\n\nhttps://github.com/w3c/webrtc-encoded-transform/issues/119\n\nI don\u0027t think we have consensus on this point.",
+      "revId": "4f65b2e49710e7bf0ca6decc84a3c6911cbf1fb2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
