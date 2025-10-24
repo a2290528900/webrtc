@@ -233,6 +233,8 @@ enum SdpMungingType {
   kVideoCodecsAddedWithRawPacketization = 87,
   kVideoCodecsModifiedWithRawPacketization = 88,
   kVideoCodecsRtcpReducedSize = 89,
+  // Datachannel-related munging.
+  kDatachannelSctpInit = 100,
   kMaxValue,
 };
 
