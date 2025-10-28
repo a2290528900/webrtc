@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d39e8f4_d5d8b958",
+        "filename": "api/video_codecs/encoder_speed_controller.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-28T16:17:22Z",
+      "side": 1,
+      "message": "Then the issue is that `kMaxTemporalStreams` is 4, not 3.\n\nHowever, the use case treats all the layers except for the top and the bottom one as kMiddle. So it will work for any amount of layers.\n\nI still don\u0027t understand why this has to be external to the EncoderSpeedController. I would think that just passing the temporal Id to it would be enough. Then it should internally decide to treat all the middle layers with the same speed configuration. It would have to know the total number of temporal layers, though.\n\nWDYT about that?",
+      "parentUuid": "c0db4b7e_65eda859",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 72
+      },
+      "revId": "1e9ff4d4b282f6813bf27ea4217233af46670ae9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75ec8d75_db2b8f2a",
         "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
         "patchSetId": 3
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "There\u0027s a bunch more stuff going into that struct, which makes that hard. Also note that two of them are optional but the other two are mandatory. For context, there\u0027s a full integration in working implementation here: https://webrtc-review.googlesource.com/c/src/+/419963\n\nI\u0027ve update the code to not do the array lookup inside every case, which makes the code small enough that I don\u0027t think this is an issue anymore.",
       "parentUuid": "75ec8d75_db2b8f2a",
+      "range": {
+        "startLine": 172,
+        "startChar": 18,
+        "endLine": 172,
+        "endChar": 69
+      },
+      "revId": "1e9ff4d4b282f6813bf27ea4217233af46670ae9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a06a0f4_380a3961",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-28T16:17:22Z",
+      "side": 1,
+      "message": "Thank you, the code is quite readable now. \nHowever, I have some considerations about the design and spread of the logic.\n\nWhy would middle/top layers speed be optional? In the PoC above all the top/middle layers are always non-optional in the config.\n\nWould some other codec theoretically not make a distinction between temporal layers?\nThen, if the frame passed in as kMiddleLayer, the code would crash with a DCHECK if the middle_layer_speed is not set. So the codec will have to implement the logic to mark all the layers as kBaseLayer.\n\nIn that case, why not just copy the same value to base, middle and top layers in the config table? Then the logic to mark the frame middle/top/base can be the same and it can be inside the SpeedController, there will be no optionals, no checks, the code will be simpler, no need to copy-paste the same logic in all the codecs.\n\nIf all 4 values are always set, why not just replace 4 members of Config::SpeedLevel with an array, maybe even indexed by the enum, if you insist on keeping it?\n\nAs an added benifit, the actual intialization of the config would be readable as a table, there won\u0027t be need to add an extra comment like:\n```\n// Speeds:          PSNR Gain Limit:    QP Limit\n// 5x6x6x6          0.15                31\n// 5x6x7x7          x                   30\n// 5x6x8x10         x                   30\n// 5x6x9x11         0.20                29\n// 5x7x7x7          x                   29\n// 7x7x8x8          x                   28\n// 7x7x8x9          x                   28\n// 7x7x10x10        x                   28\n// 7x7x10x11        x                   27\n// 7x7x11x11        x                   26\n// 9x9x9x9          x                   26\n// 7x9x9x11         x                   25\n// 8x9x10x11        x                   25\n// 9x10x11x11       x                   x\n// 10x11x11x11      x                   x\n```",
+      "parentUuid": "fce6d56d_c84eccf2",
       "range": {
         "startLine": 172,
         "startChar": 18,
