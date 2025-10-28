@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9449f187_a3a74485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-28T14:59:43Z",
+      "side": 1,
+      "message": "This adaptation happens on a much smaller time scale and is designed to in normal circumstances not interact with the other adaptation mechanisms. E.g. if the QP goes high enough for long enough that the quality scaler kicks in, this logic should already be keeping the encoding speed as low as CPU can handle with the config used. Similarly the intent is to keep the speed fast enough the we don\u0027t creep into CPU adaptation territory (\u003e85% sustained utilization), since adjusting the speed incurs much less impact than changing the resolution. In the normal circumstances the slowest speed should still be faster than the fastest speed of the next higher resolution.\n\nThe initial target is AV1 but yes the hope is to extend this to other codecs as well. But we\u0027ll start small and expand the usage as we get more data.\n\nI should also note that we currently don\u0027t have a good API surface to let an application determine what it thinks is a good target speed. https://github.com/w3c/webrtc-extensions/issues/191 is intended to remedy this, but the initial experimentation will use a field trial instead.",
+      "parentUuid": "28eb6c3a_9ce72c7a",
+      "revId": "1e9ff4d4b282f6813bf27ea4217233af46670ae9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1d6b0d5_74e09221",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-10-28T09:03:29Z",
       "side": 1,
       "message": "kMaxSpatialLayers is defined as 5 in some places [1]. Should that be reflected anywhere here?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/video/video_codec_constants.h;l\u003d18;drc\u003db556b086688bb865a6e3c3005a0495b39f2df98d",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 72
+      },
+      "revId": "1e9ff4d4b282f6813bf27ea4217233af46670ae9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0db4b7e_65eda859",
+        "filename": "api/video_codecs/encoder_speed_controller.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-28T14:59:43Z",
+      "side": 1,
+      "message": "These are for temporal layers. The will be one `EncoderSpeedController` per spatial or simulcast layer, if used. I\u0027ll rename the enum to make that more clear.",
+      "parentUuid": "a1d6b0d5_74e09221",
       "range": {
         "startLine": 30,
         "startChar": 25,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fce6d56d_c84eccf2",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-28T14:59:43Z",
+      "side": 1,
+      "message": "There\u0027s a bunch more stuff going into that struct, which makes that hard. Also note that two of them are optional but the other two are mandatory. For context, there\u0027s a full integration in working implementation here: https://webrtc-review.googlesource.com/c/src/+/419963\n\nI\u0027ve update the code to not do the array lookup inside every case, which makes the code small enough that I don\u0027t think this is an issue anymore.",
+      "parentUuid": "75ec8d75_db2b8f2a",
+      "range": {
+        "startLine": 172,
+        "startChar": 18,
+        "endLine": 172,
+        "endChar": 69
+      },
+      "revId": "1e9ff4d4b282f6813bf27ea4217233af46670ae9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ef031f4_1a2be403",
         "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
         "patchSetId": 3
@@ -77,6 +143,30 @@
       "writtenOn": "2025-10-28T09:03:29Z",
       "side": 1,
       "message": "Could you please write these two functions in the same style. The early exits for trivial conditions in the ShouldIncreaseSpeed seem more readable to me.",
+      "range": {
+        "startLine": 279,
+        "startChar": 5,
+        "endLine": 279,
+        "endChar": 54
+      },
+      "revId": "1e9ff4d4b282f6813bf27ea4217233af46670ae9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e1d9a81_e52ba05b",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-28T14:59:43Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "5ef031f4_1a2be403",
       "range": {
         "startLine": 279,
         "startChar": 5,
@@ -100,6 +190,30 @@
       "writtenOn": "2025-10-28T09:03:29Z",
       "side": 1,
       "message": "Please fix this WARNING reported by Spellchecker: \"configred\" is a possible misspelling of \"configured\".\n\nTo bypass Spellchecker, ...\n\n\"configred\" is a possible misspelling of \"configured\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "1e9ff4d4b282f6813bf27ea4217233af46670ae9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e408b6_9d3d8e7a",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-28T14:59:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffe6b58b_dfdb0914",
       "range": {
         "startLine": 41,
         "startChar": 19,
