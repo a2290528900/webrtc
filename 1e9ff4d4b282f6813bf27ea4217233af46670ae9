@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28eb6c3a_9ce72c7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-28T09:03:29Z",
+      "side": 1,
+      "message": "How does it interract with adaptation mechanisms? Both encode time and QP values may trigger CPU or quality adapatations.\n\nThis seems like another, parallel adaptation mechanism.\n\nIt seems to be only implemented for AV1 encoder in the reference CL, is there plan to do it for other codecs?",
+      "revId": "1e9ff4d4b282f6813bf27ea4217233af46670ae9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d6b0d5_74e09221",
+        "filename": "api/video_codecs/encoder_speed_controller.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-28T09:03:29Z",
+      "side": 1,
+      "message": "kMaxSpatialLayers is defined as 5 in some places [1]. Should that be reflected anywhere here?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/video/video_codec_constants.h;l\u003d18;drc\u003db556b086688bb865a6e3c3005a0495b39f2df98d",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 72
+      },
+      "revId": "1e9ff4d4b282f6813bf27ea4217233af46670ae9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ec8d75_db2b8f2a",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-28T09:03:29Z",
+      "side": 1,
+      "message": "have you considered changing speed_levels to a 2D array? All the switch/cases will be replaced by a simple lookup.",
+      "range": {
+        "startLine": 172,
+        "startChar": 18,
+        "endLine": 172,
+        "endChar": 69
+      },
+      "revId": "1e9ff4d4b282f6813bf27ea4217233af46670ae9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef031f4_1a2be403",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-28T09:03:29Z",
+      "side": 1,
+      "message": "Could you please write these two functions in the same style. The early exits for trivial conditions in the ShouldIncreaseSpeed seem more readable to me.",
+      "range": {
+        "startLine": 279,
+        "startChar": 5,
+        "endLine": 279,
+        "endChar": 54
+      },
+      "revId": "1e9ff4d4b282f6813bf27ea4217233af46670ae9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe6b58b_dfdb0914",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-28T09:03:29Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"configred\" is a possible misspelling of \"configured\".\n\nTo bypass Spellchecker, ...\n\n\"configred\" is a possible misspelling of \"configured\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "1e9ff4d4b282f6813bf27ea4217233af46670ae9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
