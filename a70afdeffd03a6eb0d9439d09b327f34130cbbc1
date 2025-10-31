@@ -44,6 +44,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "520824df_3b6f283d",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-31T09:42:28Z",
+      "side": 1,
+      "message": "Good catch. Fixed.",
+      "parentUuid": "6db18bc8_22ec0af2",
+      "range": {
+        "startLine": 257,
+        "startChar": 6,
+        "endLine": 257,
+        "endChar": 60
+      },
+      "revId": "a70afdeffd03a6eb0d9439d09b327f34130cbbc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "129f8211_62e08d04",
         "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
         "patchSetId": 4
@@ -79,6 +103,30 @@
           ]
         }
       ],
+      "revId": "a70afdeffd03a6eb0d9439d09b327f34130cbbc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4c1f9e_5521e600",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-31T09:42:28Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "129f8211_62e08d04",
+      "range": {
+        "startLine": 265,
+        "startChar": 21,
+        "endLine": 265,
+        "endChar": 35
+      },
       "revId": "a70afdeffd03a6eb0d9439d09b327f34130cbbc1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -120,6 +168,30 @@
           ]
         }
       ],
+      "revId": "a70afdeffd03a6eb0d9439d09b327f34130cbbc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dde4f04_b566ade7",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-31T09:42:28Z",
+      "side": 1,
+      "message": "Yes it should, thanks. Not sure how I missed that...",
+      "parentUuid": "c051e1f8_150eb511",
+      "range": {
+        "startLine": 295,
+        "startChar": 23,
+        "endLine": 295,
+        "endChar": 38
+      },
       "revId": "a70afdeffd03a6eb0d9439d09b327f34130cbbc1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -171,6 +243,30 @@
           ]
         }
       ],
+      "revId": "a70afdeffd03a6eb0d9439d09b327f34130cbbc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "815a5039_2cd015a4",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2025-10-31T09:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "714b1f77_7cc55109",
+      "range": {
+        "startLine": 306,
+        "startChar": 9,
+        "endLine": 306,
+        "endChar": 13
+      },
       "revId": "a70afdeffd03a6eb0d9439d09b327f34130cbbc1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
