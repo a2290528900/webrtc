@@ -1,0 +1,103 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9575fba5_2392151e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-31T10:15:18Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d71d5617cc119e2a899ef5cca8420cbaeb7d4c44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41afdbcf_e721a84e",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-31T10:15:18Z",
+      "side": 1,
+      "message": "Please remove extra empty line",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 78
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0df45ce8_4a1fa34c",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+              "range": {
+                "startLine": 182,
+                "startChar": 0,
+                "endLine": 183,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d71d5617cc119e2a899ef5cca8420cbaeb7d4c44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7807d800_37ab6bd1",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2025-10-31T10:15:18Z",
+      "side": 1,
+      "message": "nit: these two can be combined in a single if.",
+      "range": {
+        "startLine": 254,
+        "startChar": 1,
+        "endLine": 259,
+        "endChar": 49
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "832afd71_54ec3dfa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+              "range": {
+                "startLine": 254,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "  if (!next_speed_level.min_qp.has_value() ||\n      filtered_qp_ \u003e\u003d *next_speed_level.min_qp) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d71d5617cc119e2a899ef5cca8420cbaeb7d4c44",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
