@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd0b3bc_8eeb5d96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-03T11:30:36Z",
+      "side": 1,
+      "message": "I don\u0027t think we can do that generally, since CallbackList is used as a publish/subscribe pattern - new objects are created with links to a preexisting object, and subscribe to notifications from this base object.\n\nAn advantage of having the Subscribe/Notify functions be local to each object is that if we suspect it\u0027s only subscribed once, we can put DCHECK into Subscribe to verify the theory; if the DCHECK never triggers, we can replace the CallbackList wiht a simple callback (which makes sense to restrict to construction-time only).",
+      "parentUuid": "915b1769_a21ed1b5",
+      "revId": "e5a423af197585f263f43266a13df78b635c2a87",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7ce718d_bc7d65a0",
@@ -63,6 +81,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd79db9f_045c5520",
+        "filename": "rtc_base/callback_list_with_locks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-03T11:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7ce718d_bc7d65a0",
+      "revId": "e5a423af197585f263f43266a13df78b635c2a87",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef6f2b26_565f3965",
@@ -98,6 +134,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f6397a_df90b1a1",
+        "filename": "rtc_base/callback_list_with_locks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-03T11:30:36Z",
+      "side": 1,
+      "message": "Makes some sense; we can tighten this considerably. I checked whether there were cases where we had \"init on one thread, events on another\", and there were such tests, so reproducing the existing behavior seemed reasonable.\n\nI don\u0027t like the design where we lock the object while calling the callbacks (the class has no control over what the callbacks do), but that turned out to be how sigslot did it, so retaining that will cause no new bugs.\n\nIssue filed.",
+      "parentUuid": "ef6f2b26_565f3965",
+      "revId": "e5a423af197585f263f43266a13df78b635c2a87",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c5852c9_b9fd5958",
@@ -129,6 +183,24 @@
           ]
         }
       ],
+      "revId": "e5a423af197585f263f43266a13df78b635c2a87",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5712ce1c_ac095896",
+        "filename": "rtc_base/callback_list_with_locks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-03T11:30:36Z",
+      "side": 1,
+      "message": "That\u0027s what the documentation of CallbackList already says (although I believe it may not be true any more), but no harm in repeating.",
+      "parentUuid": "5c5852c9_b9fd5958",
       "revId": "e5a423af197585f263f43266a13df78b635c2a87",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
