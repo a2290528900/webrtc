@@ -54,6 +54,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d331cf2_98562fd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-03T20:24:10Z",
+      "side": 1,
+      "message": "Agreed. Let\u0027s explore options in the bug.\nhttps://issues.webrtc.org/457303638",
+      "parentUuid": "99316114_c3220347",
+      "revId": "e5a423af197585f263f43266a13df78b635c2a87",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7ce718d_bc7d65a0",
@@ -237,6 +255,24 @@
       "side": 1,
       "message": "It\u0027s because because of the mutex in `CallbackListWithLocks`. `CallbackList` otoh does allow removing from within a callback. There\u0027s special support for that.",
       "parentUuid": "5712ce1c_ac095896",
+      "revId": "e5a423af197585f263f43266a13df78b635c2a87",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68dd3d48_b01b008c",
+        "filename": "rtc_base/callback_list_with_locks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-03T20:24:10Z",
+      "side": 1,
+      "message": "Ack. I think the comment at webrtc/rtc_base/callback_list.h;l\u003d203 could do with an update; I copied it into CallbackListWithLocks, and it\u0027s true there, but should probably be modified or deleted for CallbackList.",
+      "parentUuid": "f22ed44b_d184721b",
       "revId": "e5a423af197585f263f43266a13df78b635c2a87",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
