@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "915b1769_a21ed1b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-03T09:51:27Z",
+      "side": 1,
+      "message": "lgtm. Would be nice to somehow lock down how callbacks are registered. Ideally require them to be set during initialization (and not possible to change once callabacks start being issued) or consistently from the same thread.",
+      "revId": "e5a423af197585f263f43266a13df78b635c2a87",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7ce718d_bc7d65a0",
@@ -38,6 +55,76 @@
                 "endChar": 0
               },
               "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e5a423af197585f263f43266a13df78b635c2a87",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6f2b26_565f3965",
+        "filename": "rtc_base/callback_list_with_locks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-03T09:51:27Z",
+      "side": 1,
+      "message": "Since this is a workaround for a specific use of sigslot, it would be great to get rid of it and fix the design issues that lead to use of locks for the callbacks. Can we add a todo for that?",
+      "fixSuggestions": [
+        {
+          "fixId": "bfee9670_58cfdc48",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/callback_list_with_locks.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "// TODO(b/322816842): This is a workaround for a specific use of sigslot. We\n// should get rid of it and fix the design issues that lead to use of locks for\n// the callbacks.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e5a423af197585f263f43266a13df78b635c2a87",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5852c9_b9fd5958",
+        "filename": "rtc_base/callback_list_with_locks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-03T09:51:27Z",
+      "side": 1,
+      "message": "nit: Add \"Must not be called from within a callback.\"",
+      "fixSuggestions": [
+        {
+          "fixId": "584c9eb6_4528dcb2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/callback_list_with_locks.h",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 53,
+                "endChar": 0
+              },
+              "replacement": "  // Removes all receivers that were added with the given removal tag. Must not\n  // be called from within a callback.\n"
             }
           ]
         }
