@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ce718d_bc7d65a0",
+        "filename": "rtc_base/callback_list_with_locks.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2025-11-03T08:44:12Z",
+      "side": 1,
+      "message": "Put guards above includes",
+      "fixSuggestions": [
+        {
+          "fixId": "757a6220_fdd45c42",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/callback_list_with_locks.h",
+              "range": {
+                "startLine": 11,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": "#ifndef RTC_BASE_CALLBACK_LIST_WITH_LOCKS_H_\n#define RTC_BASE_CALLBACK_LIST_WITH_LOCKS_H_\n\n"
+            },
+            {
+              "path": "rtc_base/callback_list_with_locks.h",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "e5a423af197585f263f43266a13df78b635c2a87",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
