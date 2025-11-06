@@ -10,7 +10,7 @@ vars = {
   # chromium waterfalls. More info at: crbug.com/570091.
   'checkout_configuration': 'default',
   'checkout_instrumented_libraries': 'checkout_linux and checkout_configuration == "default"',
-  'chromium_revision': 'e59c63787a159e3e6123f31d5d5e0a2a33de6243',
+  'chromium_revision': '9b1895ffe13d1c11a611583858ee7b0551c3d976',
 
   # Fetch the prebuilt binaries for llvm-cov and llvm-profdata. Needed to
   # process the raw profiles produced by instrumented targets (built with
@@ -78,13 +78,13 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/ios': {
-    'url': 'https://chromium.googlesource.com/chromium/src/ios@8fd0843d335ad62353e12cc68d880daedf4437d3',
+    'url': 'https://chromium.googlesource.com/chromium/src/ios@2c7a52e0ec72688427371916f4c74c43b0c092b5',
     'condition': 'checkout_ios',
   },
   'src/testing':
-    'https://chromium.googlesource.com/chromium/src/testing@db817188581b79151df6a04e3f39db9cc161daf0',
+    'https://chromium.googlesource.com/chromium/src/testing@7459d44eae20f98130fdd5cb7a719f5903b1829e',
   'src/third_party':
-    'https://chromium.googlesource.com/chromium/src/third_party@6c6b01b30b04795cbf671292667c260baa757ce0',
+    'https://chromium.googlesource.com/chromium/src/third_party@5a8ce2769f80b7c80b2e22281a3c4ebbf0d2736c',
 
   'src/buildtools/linux64': {
     'packages': [
@@ -668,7 +668,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'src/tools':
-    'https://chromium.googlesource.com/chromium/src/tools@0f55b2bf71dcd545241bfc223ae7ca35f7d78c6d',
+    'https://chromium.googlesource.com/chromium/src/tools@4aec1e7217766790a6c2682fefd9dd55a20e67be',
 
   'src/third_party/espresso': {
       'packages': [
@@ -707,7 +707,7 @@ deps = {
     'packages': [
       {
           'package': 'chromium/third_party/androidx',
-          'version': 'eEjaIED-D559ncTG-EqmOXyspxh_q0zwLe4z3Le4Dh0C',
+          'version': 'Aa2GuIHAxnljx-7EAdN6_OYIH-TpKPMiyZiklB0VWx0C',
       },
     ],
     'condition': 'checkout_android and non_git_source',
@@ -842,7 +842,7 @@ deps = {
       'packages': [
           {
               'package': 'chromium/third_party/android_deps/autorolled',
-              'version': 'U4R97KHvHYW-mvppyKL8gkdD831U7yjZQobbiMse_8MC',
+              'version': 'qQA44X3iq06cTKfEuhK5xlsxMqThcV26-TpTMNrH2eoC',
           },
       ],
       'condition': 'checkout_android and non_git_source',
