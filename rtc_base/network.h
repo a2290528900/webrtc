@@ -224,10 +224,16 @@ class RTC_EXPORT Network {
           const IPAddress& prefix,
           int prefix_length,
           AdapterType type);
-  // Copying a Network only works if signal listeners have not been set.
-  Network(const Network& o);
-  Network(Network&&) = default;
+  // A Network is immovable.
+  Network(const Network&) = delete;
+  Network& operator=(const Network&) = delete;
+  Network(Network&&) = delete;
+  Network& operator=(Network&&) = delete;
   ~Network();
+
+  // The Clone operator creates a new network
+  // with the same configuration, but no connected signals.
+  std::unique_ptr<Network> Clone() const;
 
   // This signal is fired whenever type() or underlying_type_for_vpn() changes.
   // Mutable, to support connecting on the const Network passed to Port
