@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4e7212_dfbe21d6",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1606,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-07T08:49:13Z",
+      "side": 1,
+      "message": "question in the other direction. After\n`pc.addTransceiver(sometrack)` should `pc.getStats()` already show `media-source`?\nhttps://docs.google.com/presentation/d/11rr8X4aOao1AmvyoDLX8o9CPCmnDHkWGRM3nB4Q_104/edit?slide\u003did.g3657b20cdb2_3_18#slide\u003did.g3657b20cdb2_3_18 says Firefox only does them after nego.",
+      "revId": "46774ef44f4c0ea3c62c57ad72bf1fb1a87d0590",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
