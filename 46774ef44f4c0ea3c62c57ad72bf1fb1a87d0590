@@ -16,6 +16,24 @@
       "message": "question in the other direction. After\n`pc.addTransceiver(sometrack)` should `pc.getStats()` already show `media-source`?\nhttps://docs.google.com/presentation/d/11rr8X4aOao1AmvyoDLX8o9CPCmnDHkWGRM3nB4Q_104/edit?slide\u003did.g3657b20cdb2_3_18#slide\u003did.g3657b20cdb2_3_18 says Firefox only does them after nego.",
       "revId": "46774ef44f4c0ea3c62c57ad72bf1fb1a87d0590",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7406a8b_591f30e8",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1606,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-11-10T14:31:46Z",
+      "side": 1,
+      "message": "Answering that question seems somewhat related to https://github.com/w3c/webrtc-stats/issues/708.\n\nThe source was originally thought to represent the track, but the actual implementation was always just measuring input to webrtc, which happens to be AFTER adaptation so they\u0027re really \"per sender\" stats. I don\u0027t know if we want to spend the efforts to fix this or if there are backwards compat issues, so I am leaning towards just spec\u0027ing whatever we\u0027re doing already.\n\nI assume libwebrtc and Firefox behavior is the same on this but I haven\u0027t sanity checked.",
+      "parentUuid": "db4e7212_dfbe21d6",
+      "revId": "46774ef44f4c0ea3c62c57ad72bf1fb1a87d0590",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
