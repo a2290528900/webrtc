@@ -52,6 +52,24 @@
       "parentUuid": "d7406a8b_591f30e8",
       "revId": "46774ef44f4c0ea3c62c57ad72bf1fb1a87d0590",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11315386_4212bb2e",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1606,
+      "author": {
+        "id": 5142
+      },
+      "writtenOn": "2025-11-10T14:47:28Z",
+      "side": 1,
+      "message": "Oh, I see.\n\nWell, it might make sense to have media-source lifetime align with outbound-rtp lifetime (which is delayed until SLD) if we think of outbound-rtp as the closest thing we have to a sender object and media-source currently being a sender view of the source. So I\u0027m willing to have Chrome align with Firefox.\n\nBut that is only assuming we can decide once and for all that media-source is a sender blob and not a track-stats wannabe blob. If we were to double down on media-source being more akin to track-stats then changing this lifetime doesn\u0027t make sense.",
+      "parentUuid": "9fdbc0c6_89db30b7",
+      "revId": "46774ef44f4c0ea3c62c57ad72bf1fb1a87d0590",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
