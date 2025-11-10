@@ -34,6 +34,24 @@
       "parentUuid": "db4e7212_dfbe21d6",
       "revId": "46774ef44f4c0ea3c62c57ad72bf1fb1a87d0590",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fdbc0c6_89db30b7",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1606,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-10T14:43:58Z",
+      "side": 1,
+      "message": "Browsers don\u0027t agree, see the slide :-|\nGiven that we expose outbound-rtp immediately we should do the same for media-source like Chrome does unless we end up deciding that we should all wait until after negotiation for all of these.",
+      "parentUuid": "d7406a8b_591f30e8",
+      "revId": "46774ef44f4c0ea3c62c57ad72bf1fb1a87d0590",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
