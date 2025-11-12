@@ -16,6 +16,23 @@
       "message": "\"Gemini, do what Tommi said!\"\n\nI put the \"how to validate\" instructions into a GEMINI.md later but hey, still figuring this out.",
       "revId": "8a57d54a24ce132f79517d9c69bea5968b7e41e7",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a25b8a_0686ca8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-12T21:33:03Z",
+      "side": 1,
+      "message": "we really need to figure out a way to make Gemini contribus measurable!",
+      "revId": "8a57d54a24ce132f79517d9c69bea5968b7e41e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
