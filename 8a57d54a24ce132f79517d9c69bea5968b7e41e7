@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "825c3a0e_4ea699c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-12T20:12:00Z",
+      "side": 1,
+      "message": "\"Gemini, do what Tommi said!\"\n\nI put the \"how to validate\" instructions into a GEMINI.md later but hey, still figuring this out.",
+      "revId": "8a57d54a24ce132f79517d9c69bea5968b7e41e7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
