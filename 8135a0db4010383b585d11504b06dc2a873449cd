@@ -52,6 +52,24 @@
       "parentUuid": "37d1f192_b2c396d3",
       "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c919a4_6fafe2c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4436411
+      },
+      "writtenOn": "2025-11-13T08:25:29Z",
+      "side": 1,
+      "message": "Here is my case for this approach:\n\nWhen it comes to audio there are two main solutions currently for FEC:\n- There is RED for Opus, where each audio RTP packet includes a complete copy of the previous RTP packet, however it is under a field trial and not currently widely released.\n- There is also Opus inband FEC, where each audio frame includes a low-bitrate encoding of the previous frame, but since each audio frame generally fits inside an RTP packet, it\u0027s essentially like a lower quality RED.\n\nBoth these solutions have a flaw, which comes down to relying on the next audio frame: in order to get gapless audio playback, one needs to delay playback by the length of one audio frame, which is generally 20-40ms, since otherwise we won\u0027t have the redundant data from the next audio frame.\n\nIf there is a packet loss rate of `x`, I have observed under real-world conditions that simply sending each audio SRTP packet twice produces results very close to the mathematically expected net loss rate of `x**2`, which means a 1% loss rate effectively becomes a 0.01% loss rate, and without any additional latency.",
+      "parentUuid": "c78a772e_a9a164cb",
+      "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
