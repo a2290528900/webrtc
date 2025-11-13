@@ -70,6 +70,86 @@
       "parentUuid": "c78a772e_a9a164cb",
       "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ef421d_f9d05b5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T12:13:13Z",
+      "side": 1,
+      "message": "Thanks for clarifying.\n\nCan you (as a separate action) file an issue of type \"Feature request\", requesting that we officially support this form of \"FEC\"?\n\nCan you also tell me if the receiver in your application is in custom code, or if you\u0027re using the browser to receive? In the former case, a configuration flag to turn off this error may be appropriate; in the latter case, we need to make it a feature if we want this error to go away.",
+      "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b3d2cc_c277ed45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T12:13:13Z",
+      "side": 1,
+      "message": "What is the code that is sending the packets twice?\nAnd since you\u0027re the one who\u0027s having the problem - can you check",
+      "parentUuid": "56c919a4_6fafe2c0",
+      "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9444182c_8ffea445",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T12:13:13Z",
+      "side": 1,
+      "message": "What is the error code that\u0027s observed here?\nSince you\u0027re causing the duplicate packet report deliberately, it seems logical to limit the rate-limiting approach to the case where the error indicates a duplicate.",
+      "fixSuggestions": [
+        {
+          "fixId": "8355b4c9_76f203ca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/srtp_session.cc",
+              "range": {
+                "startLine": 364,
+                "startChar": 0,
+                "endLine": 365,
+                "endChar": 0
+              },
+              "replacement": "    // Only rate limit logging for replay failures.\n    if (err !\u003d srtp_err_status_replay_fail ||\n        decryption_failure_count_ % decryption_failure_log_throttle_ \u003d\u003d 0) {\n"
+            },
+            {
+              "path": "pc/srtp_session.cc",
+              "range": {
+                "startLine": 394,
+                "startChar": 0,
+                "endLine": 395,
+                "endChar": 0
+              },
+              "replacement": "    // Only rate limit logging for replay failures.\n    if (err !\u003d srtp_err_status_replay_fail ||\n        decryption_failure_count_ % decryption_failure_log_throttle_ \u003d\u003d 0) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
