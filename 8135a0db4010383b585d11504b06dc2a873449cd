@@ -16,6 +16,24 @@
       "message": "Would be worthwhile to explore further what the situation is when this happens.\nThe result of this failure should be that nothing gets delivered - audio and video freeze. If stuff still appears to be working, it\u0027s likely that you are processing every packet twice.\n\nIn what situation does it show up, and where did you file that bug?",
       "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d1f192_b2c396d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4436411
+      },
+      "writtenOn": "2025-11-13T07:51:30Z",
+      "side": 1,
+      "message": "So, SRTP\u0027s replay protection can be used as a form of FEC by having the same SRTP packet sent multiple times, similar to RED. SRTP will detect and drop the redundant packets, with the downside of triggering this log quite a bit. So it\u0027s more of a feature than a bug.",
+      "parentUuid": "2dc3a17b_1b3a0148",
+      "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
