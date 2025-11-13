@@ -34,6 +34,24 @@
       "parentUuid": "2dc3a17b_1b3a0148",
       "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78a772e_a9a164cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T08:04:40Z",
+      "side": 1,
+      "message": "The error log is one way of learning that we\u0027re under attack.\nIf you want FEC, you should be looking at FEC.",
+      "parentUuid": "37d1f192_b2c396d3",
+      "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
