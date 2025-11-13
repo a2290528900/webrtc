@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b8b97c7_3dccbc2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T21:02:15Z",
+      "side": 1,
+      "message": "Why hide the data?\n\nWhen first designing the stats, I thought they should be available for reading once you finished processing (such as by stopping things). Over the years, we\u0027ve dropped some items when some things stopped existing (candidate pairs), but we haven\u0027t instituted a general policy of hiding what the values were at the time things stopped.\n\nI\u0027d prefer not to do this.",
+      "revId": "46774ef44f4c0ea3c62c57ad72bf1fb1a87d0590",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db4e7212_dfbe21d6",
