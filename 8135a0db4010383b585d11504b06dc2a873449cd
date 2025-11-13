@@ -107,6 +107,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f511ea8_15509a0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4436411
+      },
+      "writtenOn": "2025-11-13T12:45:12Z",
+      "side": 1,
+      "message": "I\u0027ll be using the browser to receive, I don\u0027t expect the browser to send SRTP packets twice. As for the feature request issue, I\u0027ll be sure to make that, thanks for the tip.",
+      "parentUuid": "e1ef421d_f9d05b5f",
+      "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9444182c_8ffea445",
@@ -148,6 +166,24 @@
           ]
         }
       ],
+      "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ccb14a_294933c3",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 4436411
+      },
+      "writtenOn": "2025-11-13T12:45:12Z",
+      "side": 1,
+      "message": "That makes sense, I never considered the error code, I will do that. So would we be okay to spam the log for every case that is not replay fail? Would it be appropriate to instead leave the existing 100 throttle in place and just ignore replay fail errors?",
+      "parentUuid": "9444182c_8ffea445",
       "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
