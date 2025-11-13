@@ -125,6 +125,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb34c66b_f334b06f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T12:50:30Z",
+      "side": 1,
+      "message": "Looking forward to seeing the feature request!",
+      "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9444182c_8ffea445",
@@ -184,6 +201,24 @@
       "side": 1,
       "message": "That makes sense, I never considered the error code, I will do that. So would we be okay to spam the log for every case that is not replay fail? Would it be appropriate to instead leave the existing 100 throttle in place and just ignore replay fail errors?",
       "parentUuid": "9444182c_8ffea445",
+      "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4232437b_45ed6997",
+        "filename": "pc/srtp_session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-13T12:50:30Z",
+      "side": 1,
+      "message": "I\u0027d suggest leaving the 100 throttle in place for non-replay failures and adding code that counts the replay failures separately; when that count reaches 100, print a message saying \"we assume the sender is duplicating packets, not reporting replay failures\" (once), and then never log it again.",
+      "parentUuid": "64ccb14a_294933c3",
       "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
