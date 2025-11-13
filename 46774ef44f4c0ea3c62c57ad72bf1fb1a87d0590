@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c9fe3cc_53fe88d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-13T21:09:35Z",
+      "side": 1,
+      "message": "we hide everything but this (and peer-connection) after close and the timestamp of media-source increases so what do updates to the media-source after close mean? If the connection stops, so should the source\u0027s attachment to it?\n\nwebrtc-internals in particular suffers since it keeps on polling. JS apps that poll should be smart enough to stop polling when they detect the closed state.",
+      "parentUuid": "8b8b97c7_3dccbc2a",
+      "revId": "46774ef44f4c0ea3c62c57ad72bf1fb1a87d0590",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db4e7212_dfbe21d6",
         "filename": "pc/rtc_stats_collector.cc",
         "patchSetId": 2
