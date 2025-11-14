@@ -142,6 +142,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a809eb98_815b28b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-11-14T08:03:10Z",
+      "side": 1,
+      "message": "RED has been available by default for years, see e.g. on https://webrtc.github.io/samples/src/content/peerconnection/audio/\n\nAudio packet duplication is well-known hack described in https://www.facebook.com/watch/?v\u003d256114023356826\u0026ref\u003dsharing (~8:30) by Andy Yang from the rtc@scale 2022 conference. It has downsides, in particular the lack of statistics or not being able to take the duplicate packets into account for BWE.",
+      "parentUuid": "f4b3d2cc_c277ed45",
+      "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9444182c_8ffea445",
