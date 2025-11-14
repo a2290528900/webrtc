@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24aa3099_00114055",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4436411
+      },
+      "writtenOn": "2025-11-14T02:18:11Z",
+      "side": 1,
+      "message": "@hta@webrtc.org I\u0027m leaving the warning log in srtp_session.cc as is, since by default warning logs are not logged in release builds, only silencing the error logs in srtp_transport.cc",
+      "revId": "a6d21dd6555c73bcba303f620e8e9c13f10f5daa",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
