@@ -160,6 +160,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d33060_9e896971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4436411
+      },
+      "writtenOn": "2025-11-14T08:39:56Z",
+      "side": 1,
+      "message": "I see, glad to know RED is now available. I\u0027ll give it a shot but my worry is that older versions of Safari might be a blocker.\n\nInteresting to see that Meta has also dabbled in this approach. I\u0027m aware of the BWE issue, but for my application accurate BWE is not a requirement, so I can manage.",
+      "parentUuid": "a809eb98_815b28b5",
+      "revId": "8135a0db4010383b585d11504b06dc2a873449cd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9444182c_8ffea445",
