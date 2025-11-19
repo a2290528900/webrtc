@@ -1830,9 +1830,11 @@ RTCError SdpOfferAnswerHandler::ApplyLocalDescription(
     replaced_local_description = std::move(pending_local_description_);
     pending_local_description_ = std::move(desc);
   }
+
   if (!initial_offerer_) {
     initial_offerer_.emplace(type == SdpType::kOffer);
   }
+
   // The session description to apply now must be accessed by
   // `local_description()`.
   RTC_DCHECK(local_description());
