@@ -1,0 +1,94 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3f5ad02_b99067ca",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-20T20:33:49Z",
+      "side": 1,
+      "message": "Gemini pointed out in another CL I was working on that the references to local_result here should be to local_codec. Can you fix that as a sideswipe?",
+      "fixSuggestions": [
+        {
+          "fixId": "57ec4b65_720b0b23",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_controller.cc",
+              "range": {
+                "startLine": 320,
+                "startChar": 0,
+                "endLine": 321,
+                "endChar": 0
+              },
+              "replacement": "    if (local_codec.ok()) {\n"
+            },
+            {
+              "path": "pc/jsep_transport_controller.cc",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 329,
+                "endChar": 0
+              },
+              "replacement": "      RTC_DCHECK(local_codec.error().type() \u003d\u003d\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c132858623aab7065a6ddc239c335aa181e37c0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42651ab4_5427f08b",
+        "filename": "pc/jsep_transport_controller.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-20T20:33:49Z",
+      "side": 1,
+      "message": "This too should be local_codec.",
+      "fixSuggestions": [
+        {
+          "fixId": "614657d5_68555f54",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/jsep_transport_controller.cc",
+              "range": {
+                "startLine": 320,
+                "startChar": 0,
+                "endLine": 321,
+                "endChar": 0
+              },
+              "replacement": "    if (local_codec.ok()) {\n"
+            },
+            {
+              "path": "pc/jsep_transport_controller.cc",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 329,
+                "endChar": 0
+              },
+              "replacement": "      RTC_DCHECK(local_codec.error().type() \u003d\u003d\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8c132858623aab7065a6ddc239c335aa181e37c0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
