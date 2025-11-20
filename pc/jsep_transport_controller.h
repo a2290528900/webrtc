@@ -318,6 +318,14 @@ class JsepTransportController : public PayloadTypeSuggester {
   bool NeedsIceRestart_n(const std::string& mid) const
       RTC_RUN_ON(network_thread_);
 
+  bool RemoveRemoteCandidate_n(const IceCandidate* candidate)
+      RTC_RUN_ON(network_thread_);
+
+  RTCError RollbackTransports_n() RTC_RUN_ON(network_thread_);
+
+  bool SetLocalCertificate_n(const scoped_refptr<RTCCertificate>& certificate)
+      RTC_RUN_ON(network_thread_);
+
   RTCErrorOr<PayloadType> SuggestPayloadType_n(absl::string_view mid,
                                                const Codec& codec)
       RTC_RUN_ON(network_thread_);
