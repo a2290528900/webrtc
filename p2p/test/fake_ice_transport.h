@@ -666,13 +666,13 @@ class FakeIceTransportInternal : public IceTransportInternal {
 
 class FakeIceTransport : public IceTransportInterface {
  public:
-  explicit FakeIceTransport(std::unique_ptr<FakeIceTransportInternal> internal)
+  explicit FakeIceTransport(std::unique_ptr<IceTransportInternal> internal)
       : internal_(std::move(internal)) {}
 
   IceTransportInternal* internal() override { return internal_.get(); }
 
  private:
-  std::unique_ptr<FakeIceTransportInternal> internal_;
+  std::unique_ptr<IceTransportInternal> internal_;
 };
 
 }  //  namespace webrtc
