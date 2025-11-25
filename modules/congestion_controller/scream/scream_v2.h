@@ -63,7 +63,7 @@ class ScreamV2 {
  private:
   void UpdateL4SAlpha(const TransportPacketsFeedback& msg);
   void UpdateRefWindow(const TransportPacketsFeedback& msg);
-  DataRate CalculateTargetRate() const;
+  void UpdateTargetRate(const TransportPacketsFeedback& msg);
 
   // Ratio between `max_segment_size` and `ref_window_`.
   double ref_window_mss_ratio() const {
@@ -123,6 +123,12 @@ class ScreamV2 {
   // Last received feedback that contained a congestion event that may have
   // caused a reaction.
   Timestamp last_reaction_to_congestion_time_ = Timestamp::MinusInfinity();
+  // If estimated min queue delay is too high for too long, target rate is
+  // reduced for a period of time.
+  // If the min queue delay is still too high, the queue delay estimate is
+  // reset. This can happen if the one way delay increase for a
+  // longer period of time for other reasons than that a queue has build up.
+  Timestamp reaction_to_high_min_queue_delay_time_ = Timestamp::MinusInfinity();
 
   DelayBasedCongestionControl delay_based_congestion_control_;
 };
