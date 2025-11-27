@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "237165c1_e495ba50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T19:33:18Z",
+      "side": 1,
+      "message": "Looks good.",
+      "revId": "01939d02ed0e5b986c82de10c423d235c62b79c9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9cdcfa_e8d34c9e",
+        "filename": "pc/rtp_transport.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-27T19:33:18Z",
+      "side": 1,
+      "message": "Should this be an RTC_CHECK_NOTREACHED, or do you want to be able to use it as a type check function?",
+      "fixSuggestions": [
+        {
+          "fixId": "03b36b7b_460e5ec8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transport.h",
+              "range": {
+                "startLine": 52,
+                "startChar": 0,
+                "endLine": 52,
+                "endChar": 0
+              },
+              "replacement": "  // This method is used for safe downcasting. Subclasses like\n  // DtlsSrtpTransport will override this to return `this`.\n  // Returning nullptr in the base class indicates that this object is not\n  // of the derived type.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "01939d02ed0e5b986c82de10c423d235c62b79c9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
