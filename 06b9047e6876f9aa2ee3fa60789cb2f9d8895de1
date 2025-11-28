@@ -16,6 +16,24 @@
       "message": "(drive-by)\ncan you add a test to video_adapter_unittests.cc?",
       "revId": "06b9047e6876f9aa2ee3fa60789cb2f9d8895de1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e9943a_40e4e182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2025-11-28T12:42:20Z",
+      "side": 1,
+      "message": "missed that the original fix caused lots of undesired side effects. Updated patch and tests",
+      "parentUuid": "7008a673_9d126480",
+      "revId": "06b9047e6876f9aa2ee3fa60789cb2f9d8895de1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
