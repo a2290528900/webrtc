@@ -51,6 +51,24 @@
       ],
       "revId": "01939d02ed0e5b986c82de10c423d235c62b79c9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a28d921_77450695",
+        "filename": "pc/rtp_transport.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-11-28T08:07:07Z",
+      "side": 1,
+      "message": "nullptr is a valid return value so it also serves as a check. In JsepTransport that signals that we\u0027re using an unencrypted transport.",
+      "parentUuid": "8c9cdcfa_e8d34c9e",
+      "revId": "01939d02ed0e5b986c82de10c423d235c62b79c9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
