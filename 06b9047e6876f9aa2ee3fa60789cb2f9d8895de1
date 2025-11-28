@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7008a673_9d126480",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-11-28T10:24:43Z",
+      "side": 1,
+      "message": "(drive-by)\ncan you add a test to video_adapter_unittests.cc?",
+      "revId": "06b9047e6876f9aa2ee3fa60789cb2f9d8895de1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
