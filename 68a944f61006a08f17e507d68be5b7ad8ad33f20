@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad62796_41ee870e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-04T08:59:22Z",
+      "side": 1,
+      "message": "seems like this CL introduced what I\u0027d like to consider to be an anti pattern. Commenting here so that we can avoid this",
+      "revId": "68a944f61006a08f17e507d68be5b7ad8ad33f20",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348823f0_580a132e",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-04T08:59:22Z",
+      "side": 1,
+      "message": "instead of using an atomic flag, we should know what the state is on the network thread.",
+      "revId": "68a944f61006a08f17e507d68be5b7ad8ad33f20",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08083c4_ce7386f4",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2025-12-04T08:59:22Z",
+      "side": 1,
+      "message": "this mixes synchronization primitives where we already are using task queues. This is something we should not do.",
+      "revId": "68a944f61006a08f17e507d68be5b7ad8ad33f20",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
