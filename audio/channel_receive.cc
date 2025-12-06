@@ -777,20 +777,19 @@ void ChannelReceive::ReceivePacket(const uint8_t* packet,
   }
 }
 
-void ChannelReceive::ReceivedRTCPPacket(const uint8_t* data, size_t length) {
+void ChannelReceive::ReceivedRTCPPacket(const uint8_t* packet, size_t length) {
   RTC_DCHECK_RUN_ON(&worker_thread_checker_);
 
   // Store playout timestamp for the received RTCP packet
   UpdatePlayoutTimestamp(true, env_.clock().CurrentTime());
 
   // Deliver RTCP packet to RTP/RTCP module for parsing
-  rtp_rtcp_->IncomingRtcpPacket(MakeArrayView(data, length));
+  rtp_rtcp_->IncomingRtcpPacket(MakeArrayView(packet, length));
 
   std::optional<TimeDelta> rtt = rtp_rtcp_->LastRtt();
   if (!rtt.has_value()) {
-    // Waiting for valid RTT.
-    return;
   }
+  TimeDelta rtt_val = rtt.value_or(TimeDelta::Zero());
 
   std::optional<RtpRtcpInterface::SenderReportStats> last_sr =
       rtp_rtcp_->GetSenderReportStats();
@@ -801,7 +800,8 @@ void ChannelReceive::ReceivedRTCPPacket(const uint8_t* data, size_t length) {
 
   {
     MutexLock lock(&ts_stats_lock_);
-    ntp_estimator_.UpdateRtcpTimestamp(*rtt, last_sr->last_remote_ntp_timestamp,
+    ntp_estimator_.UpdateRtcpTimestamp(rtt_val,
+                                       last_sr->last_remote_ntp_timestamp,
                                        last_sr->last_remote_rtp_timestamp);
     std::optional<int64_t> remote_to_local_clock_offset =
         ntp_estimator_.EstimateRemoteToLocalClockOffset();

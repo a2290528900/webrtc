@@ -57,14 +57,24 @@ RemoteNtpTimeEstimator::RemoteNtpTimeEstimator(Clock* clock)
 bool RemoteNtpTimeEstimator::UpdateRtcpTimestamp(TimeDelta rtt,
                                                  NtpTime sender_send_time,
                                                  uint32_t rtp_timestamp) {
-  switch (rtp_to_ntp_.UpdateMeasurements(sender_send_time, rtp_timestamp)) {
-    case RtpToNtpEstimator::kInvalidMeasurement:
-      return false;
-    case RtpToNtpEstimator::kSameMeasurement:
-      // No new RTCP SR since last time this function was called.
-      return true;
-    case RtpToNtpEstimator::kNewMeasurement:
-      break;
+  RtpToNtpEstimator::UpdateResult result =
+      rtp_to_ntp_.UpdateMeasurements(sender_send_time, rtp_timestamp);
+  if (result == RtpToNtpEstimator::kInvalidMeasurement) {
+    RTC_LOG(LS_ERROR) << "RemoteNtpTimeEstimator::UpdateRtcpTimestamp: "
+                         "UpdateMeasurements failed. NTP="
+                      << sender_send_time.ToMs() << ", RTP=" << rtp_timestamp;
+    return false;
+  } else if (result == RtpToNtpEstimator::kSameMeasurement) {
+    // No new RTCP SR since last time this function was called.
+    RTC_LOG(LS_INFO) << "RemoteNtpTimeEstimator::UpdateRtcpTimestamp: "
+                        "UpdateMeasurements same. NTP="
+                     << sender_send_time.ToMs() << ", RTP=" << rtp_timestamp;
+    return true;
+  } else {  // kNewMeasurement
+    RTC_LOG(LS_INFO) << "RemoteNtpTimeEstimator::UpdateRtcpTimestamp: "
+                        "UpdateMeasurements success. NTP="
+                     << sender_send_time.ToMs() << ", RTP=" << rtp_timestamp
+                     << ", this=" << this;
   }
 
   // Assume connection is symmetric and thus time to deliver the packet is half
@@ -82,6 +92,9 @@ bool RemoteNtpTimeEstimator::UpdateRtcpTimestamp(TimeDelta rtt,
 NtpTime RemoteNtpTimeEstimator::EstimateNtp(uint32_t rtp_timestamp) {
   NtpTime sender_capture = rtp_to_ntp_.Estimate(rtp_timestamp);
   if (!sender_capture.Valid()) {
+    RTC_LOG(LS_ERROR) << "RemoteNtpTimeEstimator::EstimateNtp: EstimateNtp "
+                         "returned invalid NtpTime for RTP="
+                      << rtp_timestamp << ", this=" << this;
     return sender_capture;
   }
 

@@ -69,6 +69,9 @@ void RtpToNtpEstimator::UpdateParameters() {
   double k = covariance_xy / variance_x;
   double b = avg_y - k * avg_x;
   params_ = {{.slope = k, .offset = b}};
+  RTC_LOG(LS_INFO)
+      << "RtpToNtpEstimator::UpdateParameters: Updated params. slope="
+      << params_->slope << ", offset=" << params_->offset << " this=" << this;
 }
 
 RtpToNtpEstimator::UpdateResult RtpToNtpEstimator::UpdateMeasurements(
@@ -131,8 +134,12 @@ RtpToNtpEstimator::UpdateResult RtpToNtpEstimator::UpdateMeasurements(
 }
 
 NtpTime RtpToNtpEstimator::Estimate(uint32_t rtp_timestamp) const {
-  if (!params_)
+  if (!params_) {
+    RTC_LOG(LS_ERROR)
+        << "RtpToNtpEstimator::Estimate: No params. measurements_.size()="
+        << measurements_.size() << ", this=" << this;
     return NtpTime();
+  }
 
   double estimated =
       static_cast<double>(unwrapper_.Unwrap(rtp_timestamp)) * params_->slope +

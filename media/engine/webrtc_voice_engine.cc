@@ -2746,6 +2746,11 @@ bool WebRtcVoiceReceiveChannel::GetStats(VoiceMediaReceiveInfo* info,
     rinfo.decoding_plc_cng = stats.decoding_plc_cng;
     rinfo.decoding_muted_output = stats.decoding_muted_output;
     rinfo.capture_start_ntp_time_ms = stats.capture_start_ntp_time_ms;
+    RTC_LOG(LS_ERROR) << "WebRtcVoiceReceiveChannel::GetStats: "
+                         "ssrc="
+                      << ssrc << ", capture_start_ntp_time_ms="
+                      << rinfo.capture_start_ntp_time_ms
+                      << " stream=" << &stream.second;
     rinfo.last_packet_received = stats.last_packet_received;
     rinfo.estimated_playout_ntp_timestamp_ms =
         stats.estimated_playout_ntp_timestamp_ms;

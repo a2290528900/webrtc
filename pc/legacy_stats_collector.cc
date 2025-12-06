@@ -238,8 +238,20 @@ void ExtractStats(const VoiceReceiverInfo& info,
   }
   report->AddInt64(StatsReport::kStatsValueNameBytesReceived, bytes_received);
   if (info.capture_start_ntp_time_ms >= 0) {
+    RTC_LOG(LS_ERROR)
+        << "LegacyStatsCollector: ExtractStats (VoiceReceiverInfo): "
+           "ssrc="
+        << info.ssrc()
+        << ", capture_start_ntp_time_ms=" << info.capture_start_ntp_time_ms;
     report->AddInt64(StatsReport::kStatsValueNameCaptureStartNtpTimeMs,
                      info.capture_start_ntp_time_ms);
+  } else {
+    RTC_LOG(LS_ERROR)
+        << "LegacyStatsCollector: ExtractStats (VoiceReceiverInfo): "
+           "ssrc="
+        << info.ssrc()
+        << ", capture_start_ntp_time_ms=" << info.capture_start_ntp_time_ms
+        << " (negative)";
   }
   report->AddString(StatsReport::kStatsValueNameMediaType, "audio");
 }
