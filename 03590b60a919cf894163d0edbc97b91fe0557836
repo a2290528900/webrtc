@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4856e72d_25dcf033",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-07T06:59:39Z",
+      "side": 1,
+      "message": "Question - is there a design document for this path?\nI\u0027d like to understand how it\u0027s synced up with other efforts twiddling clocks.",
+      "revId": "03590b60a919cf894163d0edbc97b91fe0557836",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
