@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "120a13d0_9ccdf3c8",
+        "filename": "pc/rtp_transceiver.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-08T15:46:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "348823f0_580a132e",
+      "revId": "68a944f61006a08f17e507d68be5b7ad8ad33f20",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e08083c4_ce7386f4",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-12-04T08:59:22Z",
       "side": 1,
       "message": "this mixes synchronization primitives where we already are using task queues. This is something we should not do.",
+      "revId": "68a944f61006a08f17e507d68be5b7ad8ad33f20",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c3bce7_eeaaa9e3",
+        "filename": "pc/rtp_transceiver.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-08T15:46:28Z",
+      "side": 1,
+      "message": "f\u0027up in https://webrtc-review.googlesource.com/c/src/+/431823",
+      "parentUuid": "e08083c4_ce7386f4",
       "revId": "68a944f61006a08f17e507d68be5b7ad8ad33f20",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
