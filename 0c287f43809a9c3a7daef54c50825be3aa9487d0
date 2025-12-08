@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf92a82b_02dcf637",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-08T16:22:16Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "0c287f43809a9c3a7daef54c50825be3aa9487d0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c47b5f4_f4e9291a",
@@ -62,6 +79,30 @@
       "side": 1,
       "message": "I am not 100% because these group targets were already there when we started to restructure the build graph ~ 10 years ago (time flies!) but I suspect that the idea behind them was to have a quick way to tell GN to consider the whole package (e.g. here https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/BUILD.gn;l\u003d536-570;drc\u003d536c42dc85b52dd60304f3ecc3ecb65080f0da37 instead of listing all the targets like we do today, we were only adding /api and then delegate to this groups to list all the API targets).\n\nI think we can try to delete this, maybe in another CL so you don\u0027t risk a rollback on this one.",
       "parentUuid": "9b531225_b9eeb9bb",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "0c287f43809a9c3a7daef54c50825be3aa9487d0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e969cd_8b331f7b",
+        "filename": "api/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-08T16:22:16Z",
+      "side": 1,
+      "message": "Ack, will restore target content and do a separate CL to remove the group entirely.",
+      "parentUuid": "a77e0505_79686f81",
       "range": {
         "startLine": 19,
         "startChar": 0,
