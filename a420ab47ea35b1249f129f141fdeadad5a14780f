@@ -33,6 +33,24 @@
       "message": "looks good. But can this easily be tested in the integration tests you added for SDP negotiation?",
       "revId": "a420ab47ea35b1249f129f141fdeadad5a14780f",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa03aad4_36f32dd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-09T17:53:47Z",
+      "side": 1,
+      "message": "Should be easy, but in the congestion control integration tests - the pure negotiation tests don\u0027t establish a connection. Will do.",
+      "parentUuid": "276c3568_da0a4990",
+      "revId": "a420ab47ea35b1249f129f141fdeadad5a14780f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
