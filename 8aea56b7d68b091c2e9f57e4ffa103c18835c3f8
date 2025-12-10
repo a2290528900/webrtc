@@ -140,6 +140,24 @@
       "parentUuid": "3be4c31c_c0ff8c6c",
       "revId": "8aea56b7d68b091c2e9f57e4ffa103c18835c3f8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "050b1cf7_1398bec6",
+        "filename": "p2p/dtls/dtls_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5706
+      },
+      "writtenOn": "2025-12-10T13:45:25Z",
+      "side": 1,
+      "message": "So, what do we do? Are we sure this method runs on the same thread as the methods marked as RTC_DCHECK_RUN_ON(\u0026thread_checker_)?\nIf so, I think we should do it on a separate CL (this is not the only method lacking that).",
+      "parentUuid": "2a24d8d9_4ff5c780",
+      "revId": "8aea56b7d68b091c2e9f57e4ffa103c18835c3f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
