@@ -158,6 +158,24 @@
       "parentUuid": "2a24d8d9_4ff5c780",
       "revId": "8aea56b7d68b091c2e9f57e4ffa103c18835c3f8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c81440_a0d355d6",
+        "filename": "p2p/dtls/dtls_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T13:47:15Z",
+      "side": 1,
+      "message": "Let\u0027s do it on a separate CL.",
+      "parentUuid": "050b1cf7_1398bec6",
+      "revId": "8aea56b7d68b091c2e9f57e4ffa103c18835c3f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
