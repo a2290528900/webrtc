@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26b1847_cd8b0865",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 5706
+      },
+      "writtenOn": "2025-12-10T13:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52f8f747_fd870888",
+      "revId": "8aea56b7d68b091c2e9f57e4ffa103c18835c3f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4895102b_d4d0f620",
@@ -84,6 +102,24 @@
           ]
         }
       ],
+      "revId": "8aea56b7d68b091c2e9f57e4ffa103c18835c3f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be4c31c_c0ff8c6c",
+        "filename": "p2p/dtls/dtls_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5706
+      },
+      "writtenOn": "2025-12-10T13:35:12Z",
+      "side": 1,
+      "message": "Not guarding it because `set_dtls_state()` function doesn\u0027t have `RTC_DCHECK_RUN_ON(\u0026thread_checker_)`. \n\nI\u0027m assuming this is safe since none of the variables accessed in `set_dtls_state()` have guarded with `RTC_GUARDED_BY` or anything else for that matter.",
+      "parentUuid": "4895102b_d4d0f620",
       "revId": "8aea56b7d68b091c2e9f57e4ffa103c18835c3f8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
