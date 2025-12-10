@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57127ac1_1124099f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T12:43:44Z",
+      "side": 1,
+      "message": "Looks good, apart from thinking that we should do the client/server split.",
+      "revId": "8aea56b7d68b091c2e9f57e4ffa103c18835c3f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f8f747_fd870888",
+        "filename": "p2p/dtls/dtls_transport.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T12:43:44Z",
+      "side": 1,
+      "message": "Should we have two histograms - WebRTC.PeerConnection.DtlsClientRoleConnectionTime and WebRTC.PeerConnection.DtlsServerRoleConnectionTime?\n\nThey might show different numbers.",
+      "fixSuggestions": [
+        {
+          "fixId": "dba39224_fc97cf3d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_transport.cc",
+              "range": {
+                "startLine": 1108,
+                "startChar": 0,
+                "endLine": 1110,
+                "endChar": 0
+              },
+              "replacement": "    if (dtls_role_ \u0026\u0026 *dtls_role_ \u003d\u003d SSL_CLIENT) {\n      RTC_HISTOGRAM_COUNTS_1G(\n          \"WebRTC.PeerConnection.DtlsClientRoleConnectionTime\",\n          connection_time_delta.us());\n    } else if (dtls_role_ \u0026\u0026 *dtls_role_ \u003d\u003d SSL_SERVER) {\n      RTC_HISTOGRAM_COUNTS_1G(\n          \"WebRTC.PeerConnection.DtlsServerRoleConnectionTime\",\n          connection_time_delta.us());\n    } else {\n      // Fallback for when the role is not set, though it should be.\n      RTC_HISTOGRAM_COUNTS_1G(\"WebRTC.PeerConnection.DtlsConnectionTimeDelta\",\n                              connection_time_delta.us());\n    }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8aea56b7d68b091c2e9f57e4ffa103c18835c3f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4895102b_d4d0f620",
+        "filename": "p2p/dtls/dtls_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T12:43:44Z",
+      "side": 1,
+      "message": "Should this be RTC_GUARDED_BY thread_checker_?",
+      "fixSuggestions": [
+        {
+          "fixId": "442302b7_e4ce5e87",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "p2p/dtls/dtls_transport.h",
+              "range": {
+                "startLine": 305,
+                "startChar": 0,
+                "endLine": 306,
+                "endChar": 0
+              },
+              "replacement": "  Timestamp connecting_state_timestamp_ RTC_GUARDED_BY(thread_checker_) \u003d\n      Timestamp::Micros(0);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8aea56b7d68b091c2e9f57e4ffa103c18835c3f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
