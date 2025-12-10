@@ -122,6 +122,24 @@
       "parentUuid": "4895102b_d4d0f620",
       "revId": "8aea56b7d68b091c2e9f57e4ffa103c18835c3f8",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a24d8d9_4ff5c780",
+        "filename": "p2p/dtls/dtls_transport.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2025-12-10T13:39:14Z",
+      "side": 1,
+      "message": "That\u0027s a footgun assumption ... RTC_DCHECK_RUN_ON statements are a way to have an assurance that we know what the threading story is.",
+      "parentUuid": "3be4c31c_c0ff8c6c",
+      "revId": "8aea56b7d68b091c2e9f57e4ffa103c18835c3f8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
