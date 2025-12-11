@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07b6c71_38f25864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2025-12-11T06:08:19Z",
+      "side": 1,
+      "message": "I know I am late but you could... ask ;-)\n\nTypically I prefer measuring DTDLS connection time at peerconnection level as the time between the connecting and connected states. It can actually be represented in multiples of the ice connection time there which is typically more meaningful.",
+      "revId": "e1392cbd21cb755eabb104bf11f7e75bcf359351",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
