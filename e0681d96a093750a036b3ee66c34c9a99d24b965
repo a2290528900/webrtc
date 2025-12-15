@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd85c78c_6f1eb305",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5119
+      },
+      "writtenOn": "2025-12-15T13:24:29Z",
+      "side": 1,
+      "message": "Are we sure this does not lead to allocation?\n\nWe call the TfLite API like this:\n```\n                tflite_interpreter-\u003einput_tensor_by_signature(kLstmStateInput,\n                                                              kServingDefault)\n```\nwhere\n```\nconstexpr char kLstmStateInput[] \u003d \"lstm_state\";\n```\n\nSo the kLstmStateInput we pass is a `char *`\n\n`input_tensor_by_signature` internally ends up calling this:\n```\n // Helper method that return the tensor index that corresponds to\n  // a name in a SignatureDef. Defined by \u0027signature_key\u0027, and\n  // \u0027signature_tensor_name\u0027.\n  // If \u0027is_input\u0027 is true then the tensor is checked in input tensors,\n  // otherwise it will be checked in output tensors.\n  // Returns -1 if the tensor is not found.\n  int GetTensorIndexFromSignature(const char* signature_tensor_name,\n                                  const char* signature_key,\n                                  bool is_input) const {\n    // Iterate directly and don\u0027t use other methods to avoid extra allocation.\n    for (const auto\u0026 signature : signature_defs_) {\n      if (signature.signature_key !\u003d signature_key) continue;\n      auto\u0026 signature_list \u003d (is_input ? signature.inputs : signature.outputs);\n      auto tensor_iter \u003d signature_list.find(signature_tensor_name);\n      if (tensor_iter \u003d\u003d signature_list.end()) return -1;\n      return tensor_iter-\u003esecond;\n    }\n    return -1;\n  }\n```\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/tflite/src/tensorflow/lite/core/interpreter.h;l\u003d904;drc\u003db62302554a75f11c55a399d210aa21b2eb441301\n\nHere, we pass `const char *` into `std::map\u003cstd::string, uint32_t\u003e::find()`:\n```\nauto tensor_iter \u003d signature_list.find(signature_tensor_name);\n```\n\n`std::map::find` has several definitions. If the std::string comparison operator is not `transparent`, our `const char *` is implicitly converted to the key type (`std::string`) which has heap allocated memory.\nhttps://en.cppreference.com/w/cpp/container/map/find.html\n\nSince we do this on a the audio thread, can we verify we hit the \"transparent\" branch and avoid the allocation?\n\nI do see there\u0027s a comment about extra allocations, so someone likely has already thought about this. But still nice to make sure. It looks like we hit the \"construct `std::string`\" branch when I try this in LLDB.",
+      "range": {
+        "startLine": 87,
+        "startChar": 19,
+        "endLine": 87,
+        "endChar": 65
+      },
+      "revId": "e0681d96a093750a036b3ee66c34c9a99d24b965",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
