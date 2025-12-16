@@ -22,6 +22,30 @@
       },
       "revId": "e0681d96a093750a036b3ee66c34c9a99d24b965",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc539bc_f8be4806",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-12-16T12:16:49Z",
+      "side": 1,
+      "message": "thanks for pointing this out. I have made changes to access the tensors by their index during inference. \n\nI have left this code here as that is used for checking the model\u0027s signature before creating the tflite runner. In the runner, we do not use this type of access at inference anymore.",
+      "parentUuid": "cd85c78c_6f1eb305",
+      "range": {
+        "startLine": 87,
+        "startChar": 19,
+        "endLine": 87,
+        "endChar": 65
+      },
+      "revId": "e0681d96a093750a036b3ee66c34c9a99d24b965",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
