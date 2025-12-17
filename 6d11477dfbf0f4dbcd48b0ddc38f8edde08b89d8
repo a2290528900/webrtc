@@ -41,6 +41,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a608ad60_cd27a2aa",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-12-17T20:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db5a8328_8bb797ca",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 51
+      },
+      "revId": "6d11477dfbf0f4dbcd48b0ddc38f8edde08b89d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c7fbc45_be77c9be",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-12-17T14:40:08Z",
       "side": 1,
       "message": "docs warn against using `data.raw`:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/tflite/src/tensorflow/lite/core/c/common.h;l\u003d399-400;drc\u003d7666bc1983c2a5b98e5dc6fa6c28f8f53c07d06f\n\ncan we use `data.data` instead?",
+      "range": {
+        "startLine": 255,
+        "startChar": 33,
+        "endLine": 255,
+        "endChar": 55
+      },
+      "revId": "6d11477dfbf0f4dbcd48b0ddc38f8edde08b89d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea2a3ee_e26301fa",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_residual_echo_estimator_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 6876
+      },
+      "writtenOn": "2025-12-17T20:10:25Z",
+      "side": 1,
+      "message": "well spotted, thanks",
+      "parentUuid": "6c7fbc45_be77c9be",
       "range": {
         "startLine": 255,
         "startChar": 33,
