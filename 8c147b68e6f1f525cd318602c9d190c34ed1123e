@@ -16,6 +16,24 @@
       "message": "There\u0027s still some code in WebRTC that sets and reads these fields, despite being deprecated for 7 years. Should that code be removed?\n\nChromium currently has to carry a protobuf patch to suppress the `[[deprecated]]` C++ attribute that these generate, because it otherwise causes deprecation warnings. I\u0027m wondering what we should do to remove the need for that patch.",
       "revId": "8c147b68e6f1f525cd318602c9d190c34ed1123e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d601e061_3788b90b",
+        "filename": "modules/audio_processing/debug.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 6280
+      },
+      "writtenOn": "2026-01-08T08:59:31Z",
+      "side": 1,
+      "message": "Hi David, thank you for flagging this. We should remove usage and reserve the field numbers. They\u0027ll be removed as part of the work in https://g-issues.webrtc.org/issues/379762006 .\n\nOnce that is done, is any manual work needed to clean up the Chromium patch? If so, can you share a link to it / some bug for it?",
+      "parentUuid": "4a137bd2_d9bd1bd6",
+      "revId": "8c147b68e6f1f525cd318602c9d190c34ed1123e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
