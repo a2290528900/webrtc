@@ -34,6 +34,24 @@
       "parentUuid": "4a137bd2_d9bd1bd6",
       "revId": "8c147b68e6f1f525cd318602c9d190c34ed1123e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "872449a9_63753097",
+        "filename": "modules/audio_processing/debug.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5602
+      },
+      "writtenOn": "2026-01-08T18:29:35Z",
+      "side": 1,
+      "message": "Ah nice. If that code is all going away soon, that sounds great!\n\nManual work to clean up the Chromium patch would be to revert and remove third_party/protobuf/patches/0022-Allow-deprecated-fields.patch, though I\u0027m not sure if these fields are the only offending ones.",
+      "parentUuid": "d601e061_3788b90b",
+      "revId": "8c147b68e6f1f525cd318602c9d190c34ed1123e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
