@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe87eb0_579a489d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-09T13:13:27Z",
+      "side": 1,
+      "message": "Seems like we need to do this on a regular basis... it\u0027s mostly named initializers.",
+      "revId": "426870ba7bd15f884beea99f5bcae4422f2059cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bdff6a1_087e9678",
+        "filename": "tools_webrtc/apply_clang_tidy.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-09T13:13:27Z",
+      "side": 1,
+      "message": "This is the only non-tidy-generated change in this CL.",
+      "revId": "426870ba7bd15f884beea99f5bcae4422f2059cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
