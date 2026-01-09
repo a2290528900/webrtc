@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a680a4_0cf3ba81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-01-09T11:41:07Z",
+      "side": 1,
+      "message": "looks like a good change\nthere are some more places I think `IsKey` or `IsDelta` can be used, but otherwise lgtm",
+      "revId": "7f1b22373f0a2a20575f9936e89d6ac7af1ee4df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d019c0fe_f12b86cf",
+        "filename": "modules/video_coding/codecs/h264/h264_encoder_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-01-09T11:41:07Z",
+      "side": 1,
+      "message": "this can be `IsKey()` too?",
+      "range": {
+        "startLine": 607,
+        "startChar": 33,
+        "endLine": 608,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a0de677f_f1a4eeab",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/codecs/h264/h264_encoder_impl.cc",
+              "range": {
+                "startLine": 607,
+                "startChar": 0,
+                "endLine": 609,
+                "endChar": 0
+              },
+              "replacement": "          if (encoded_images_[i].IsKey()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7f1b22373f0a2a20575f9936e89d6ac7af1ee4df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3313b370_5432889c",
+        "filename": "modules/video_coding/codecs/vp9/test/vp9_impl_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-01-09T11:41:07Z",
+      "side": 1,
+      "message": "Looks like this and the other instances below in this class can use `IsDelta()`",
+      "range": {
+        "startLine": 1444,
+        "startChar": 2,
+        "endLine": 1444,
+        "endChar": 77
+      },
+      "revId": "7f1b22373f0a2a20575f9936e89d6ac7af1ee4df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd90613_f11d597e",
+        "filename": "modules/video_coding/deprecated/decoding_state.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5524
+      },
+      "writtenOn": "2026-01-09T11:41:07Z",
+      "side": 1,
+      "message": "`IsKey()`",
+      "range": {
+        "startLine": 113,
+        "startChar": 22,
+        "endLine": 113,
+        "endChar": 68
+      },
+      "revId": "7f1b22373f0a2a20575f9936e89d6ac7af1ee4df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
