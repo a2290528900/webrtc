@@ -35,6 +35,41 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a0d666_9e0c70dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-09T13:29:51Z",
+      "side": 1,
+      "message": "Thanks! (always a bit scary)",
+      "revId": "426870ba7bd15f884beea99f5bcae4422f2059cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "314fe8a5_c2122b76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-09T13:29:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dd1f8116_6e47c20d",
+      "revId": "426870ba7bd15f884beea99f5bcae4422f2059cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bdff6a1_087e9678",
@@ -66,6 +101,24 @@
       "side": 1,
       "message": "Thanks.\n\nI saw on StackOverflow another potential workaround that is adding a `third_party/.clang-tidy` that disables all the checks. But we would still need this as a workaround.",
       "parentUuid": "4bdff6a1_087e9678",
+      "revId": "426870ba7bd15f884beea99f5bcae4422f2059cb",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82f6a93_f1bd67f2",
+        "filename": "tools_webrtc/apply_clang_tidy.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-09T13:29:51Z",
+      "side": 1,
+      "message": "It turned out that 1) there are multiple directories impacted, not just third_party, and 2) putting in a third_party/.clang-tidy didn\u0027t work (that was patchset 2 of this CL). Sad....",
+      "parentUuid": "6cc10a96_dd768a9f",
       "revId": "426870ba7bd15f884beea99f5bcae4422f2059cb",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
