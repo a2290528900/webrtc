@@ -115,6 +115,60 @@
       "message": "The first question is .... how do you test this?",
       "revId": "4f65b2e49710e7bf0ca6decc84a3c6911cbf1fb2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b7d6f2_6e523cb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4009697
+      },
+      "writtenOn": "2026-01-10T11:03:43Z",
+      "side": 1,
+      "message": "I simulated a weak network environment with packet loss and then compared the timestamps. If the timestamps are strictly increasing, it meets expectations. Previously, they would arrive out of order.",
+      "parentUuid": "86ae1fde_54b367ff",
+      "revId": "4f65b2e49710e7bf0ca6decc84a3c6911cbf1fb2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e53bd571_25dd1507",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4009697
+      },
+      "writtenOn": "2026-01-10T11:03:43Z",
+      "side": 1,
+      "message": "I simulated a weak network environment with packet loss and then compared the timestamps. If the timestamps are strictly increasing, it meets expectations. Previously, they would arrive out of order.",
+      "parentUuid": "86ae1fde_54b367ff",
+      "revId": "4f65b2e49710e7bf0ca6decc84a3c6911cbf1fb2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34bf28bb_d9932325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4009697
+      },
+      "writtenOn": "2026-01-10T11:03:43Z",
+      "side": 1,
+      "message": "I simulated a weak network environment with packet loss and then compared the timestamps. If the timestamps are strictly increasing, it meets expectations. Previously, they would arrive out of order.",
+      "parentUuid": "86ae1fde_54b367ff",
+      "revId": "4f65b2e49710e7bf0ca6decc84a3c6911cbf1fb2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
