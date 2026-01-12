@@ -223,6 +223,29 @@
       "parentUuid": "77beb662_e4416045",
       "revId": "4f65b2e49710e7bf0ca6decc84a3c6911cbf1fb2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd56bce0_d2597a74",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-01-12T11:27:43Z",
+      "side": 1,
+      "message": "This won\u0027t solve the problem of frame ordering unfortunately, completed frames (frames for which all packets have been received and dependencies are known) are not necessarily ordered.\n\nOnly at the very moment when you extract a decodable frame from the FrameBuffer (https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/api/video/frame_buffer.cc;l\u003d130;drc\u003df199a6313ae8a20e87bfe40924910dadcbf9e43c) do you have an ordered stream.",
+      "range": {
+        "startLine": 981,
+        "startChar": 30,
+        "endLine": 981,
+        "endChar": 46
+      },
+      "revId": "4f65b2e49710e7bf0ca6decc84a3c6911cbf1fb2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
