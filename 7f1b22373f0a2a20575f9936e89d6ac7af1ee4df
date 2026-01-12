@@ -59,6 +59,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3cf1fc_e43ff540",
+        "filename": "modules/video_coding/codecs/h264/h264_encoder_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-12T07:48:51Z",
+      "side": 1,
+      "message": "Updated this place. Also found more similar places and updated them.",
+      "parentUuid": "d019c0fe_f12b86cf",
+      "range": {
+        "startLine": 607,
+        "startChar": 33,
+        "endLine": 608,
+        "endChar": 44
+      },
+      "revId": "7f1b22373f0a2a20575f9936e89d6ac7af1ee4df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3313b370_5432889c",
@@ -82,6 +106,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f295e036_19ff976d",
+        "filename": "modules/video_coding/codecs/vp9/test/vp9_impl_unittest.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-12T07:48:51Z",
+      "side": 1,
+      "message": "update this and similar places.",
+      "parentUuid": "3313b370_5432889c",
+      "range": {
+        "startLine": 1444,
+        "startChar": 2,
+        "endLine": 1444,
+        "endChar": 77
+      },
+      "revId": "7f1b22373f0a2a20575f9936e89d6ac7af1ee4df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cd90613_f11d597e",
@@ -95,6 +143,30 @@
       "writtenOn": "2026-01-09T11:41:07Z",
       "side": 1,
       "message": "`IsKey()`",
+      "range": {
+        "startLine": 113,
+        "startChar": 22,
+        "endLine": 113,
+        "endChar": 68
+      },
+      "revId": "7f1b22373f0a2a20575f9936e89d6ac7af1ee4df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb442ed_38ac53be",
+        "filename": "modules/video_coding/deprecated/decoding_state.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-01-12T07:48:51Z",
+      "side": 1,
+      "message": "`frame` here is an instance of VCMFrameBuffer which has its own frame_type() implementation: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/video_coding/deprecated/frame_buffer.cc;l\u003d38.\n\nPotentially EncodedImage::frame_type() can be marked as virtual and IsKey/Delta() can access frame type via the getter. But, given that VCMFrameBuffer is a part of deprecated code (modules/video_coding/deprecated/..), I suggest we keep it as is.",
+      "parentUuid": "8cd90613_f11d597e",
       "range": {
         "startLine": 113,
         "startChar": 22,
