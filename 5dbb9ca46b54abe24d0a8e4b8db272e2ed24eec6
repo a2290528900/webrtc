@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ad7cd8_d02c7619",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-12T07:03:12Z",
+      "side": 1,
+      "message": "C++ wants its linkage style! ;-)",
+      "revId": "5dbb9ca46b54abe24d0a8e4b8db272e2ed24eec6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
