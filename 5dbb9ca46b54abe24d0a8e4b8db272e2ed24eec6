@@ -51,6 +51,24 @@
       "parentUuid": "ae3f8290_f5336018",
       "revId": "5dbb9ca46b54abe24d0a8e4b8db272e2ed24eec6",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3535529_3243016a",
+        "filename": "rtc_base/openssl_stream_adapter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-12T08:42:39Z",
+      "side": 1,
+      "message": "that would explain a lot about openssl!",
+      "parentUuid": "0d12d444_aaae1b9c",
+      "revId": "5dbb9ca46b54abe24d0a8e4b8db272e2ed24eec6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
