@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "911b8ec1_d96466e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-15T09:55:39Z",
+      "side": 1,
+      "message": "Even though it is a move, I think code in \u0027api\u0027 deserves a bit higher quality than webrtc private code, thus put some polishing suggestions.",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 33
+      },
+      "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "90d355d9_972dd0b6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -14,6 +37,355 @@
       "writtenOn": "2026-01-15T09:02:05Z",
       "side": 1,
       "message": "part of my thinkng about PTs (and SSRCs) is that they are minted by specific factories and have a requirement for uniqueness, which means that just generating them everywhere is a Bad Idea. StrongAlias may help document that expectation.",
+      "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a6dbfe_2c9aeb64",
+        "filename": "api/payload_type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-15T09:55:39Z",
+      "side": 1,
+      "message": "it is 2026 already",
+      "range": {
+        "startLine": 2,
+        "startChar": 14,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0828e122_f5157b8b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 2,
+                "startChar": 0,
+                "endLine": 3,
+                "endChar": 0
+              },
+              "replacement": " *  Copyright 2026 The WebRTC Project Authors. All rights reserved.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a90382_b849dc29",
+        "filename": "api/payload_type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-15T09:55:39Z",
+      "side": 1,
+      "message": "I would prefer a different name.\nTo me \u0027PayloadType\u0027 describes what payload format is (\u0027e.g., \u0027RTX\u0027, \u0027(standard)VP8\u0027, \u0027SFrame(VP8)\u0027, ...).\n\nThis type represents the payload type _id_, so would prefer this type to be named something like \u0027PayloadTypeId\u0027.",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "49d66fc3_eadd4e11",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "class PayloadTypeId : public StrongAlias\u003cclass PayloadTypeIdTag, uint8_t\u003e {\n"
+            },
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "  PayloadTypeId() { value_ \u003d 0; }\n"
+            },
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 29,
+                "endChar": 0
+              },
+              "replacement": "  PayloadTypeId(uint8_t pt) { value_ \u003d pt; }                // NOLINT: explicit\n"
+            },
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  static bool IsValid(PayloadTypeId id, bool rtcp_mux) {\n"
+            },
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  friend void AbslStringify(Sink\u0026 sink, const PayloadTypeId pt) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5f3c02_60fa1560",
+        "filename": "api/payload_type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-15T09:55:39Z",
+      "side": 1,
+      "message": "may be keep them private to WebRTC \ne.g., introduce here type PayloadTypeId where those conversions are only explicit,\n\nkeep type \u0027PayloadType\u0027 in call/ that derives from the PayloadTypeId with the existent api.\n\nif external users would start rely on the implicit conversion (often without realizing they do), it would be harder to clean that up than when all such usages are internal to WebRTC.",
+      "range": {
+        "startLine": 26,
+        "startChar": 51,
+        "endLine": 26,
+        "endChar": 67
+      },
+      "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcee50c6_9bb9dc24",
+        "filename": "api/payload_type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-15T09:55:39Z",
+      "side": 1,
+      "message": "aka \u0027implicit\u0027",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e8a8ca69_15b05c83",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "  // Implicit conversions from and to ints are to be deprecated and\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfef5ed_1b0590db",
+        "filename": "api/payload_type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-15T09:55:39Z",
+      "side": 1,
+      "message": "why uint8_t? I would prefer this to be \u0027int\u0027 [or \u0027int8_t\u0027].\n\u0027IsValid\u0027 describes valid range, that doesn\u0027t perfectly match \u0027uint8_t\u0027\n\n\"https://google.github.io/styleguide/cppguide.html#Integer_Types\n\n“You should not use the unsigned integer types such as uint32_t, unless there is a valid reason such as representing a bit pattern rather than a number, or you need defined overflow modulo 2^N.”",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fae6c9b9_d198b95a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "class PayloadType : public StrongAlias\u003cclass PayloadTypeTag, int\u003e {\n"
+            },
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "  // emulates the behavior of an int.\n"
+            },
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "  PayloadType(int pt) { value_ \u003d pt; }                // NOLINT: explicit\n  constexpr operator int() const\u0026 { return value_; }  // NOLINT: Explicit\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "460a3bfa_80de3a6e",
+        "filename": "api/payload_type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-15T09:55:39Z",
+      "side": 1,
+      "message": "why make it static instead of member function?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "33394994_f5993fcd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  bool IsValid(bool rtcp_mux) const {\n"
+            },
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 35,
+                "endChar": 0
+              },
+              "replacement": "    if (rtcp_mux \u0026\u0026 (value_ \u003e 63 \u0026\u0026 value_ \u003c 96)) {\n"
+            },
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 37,
+                "startChar": 0,
+                "endLine": 38,
+                "endChar": 0
+              },
+              "replacement": "    return value_ \u003c\u003d 127;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b71b483_e061d1a8",
+        "filename": "api/payload_type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-01-15T09:55:39Z",
+      "side": 1,
+      "message": "either pass by const reference, or by value.\n(as is it feels like a mistype)",
+      "range": {
+        "startLine": 40,
+        "startChar": 40,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c514493f_11f4d3d8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/payload_type.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 0,
+                "endLine": 41,
+                "endChar": 0
+              },
+              "replacement": "  friend void AbslStringify(Sink\u0026 sink, PayloadType pt) {\n"
+            }
+          ]
+        }
+      ],
       "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
