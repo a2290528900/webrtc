@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d355d9_972dd0b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-15T09:02:05Z",
+      "side": 1,
+      "message": "part of my thinkng about PTs (and SSRCs) is that they are minted by specific factories and have a requirement for uniqueness, which means that just generating them everywhere is a Bad Idea. StrongAlias may help document that expectation.",
+      "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
