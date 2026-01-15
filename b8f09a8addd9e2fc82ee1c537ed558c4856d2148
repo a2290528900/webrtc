@@ -41,6 +41,23 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27aac11f_0cd57f77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-15T11:00:06Z",
+      "side": 1,
+      "message": "Good discussion. https://chromium-review.googlesource.com/c/chromium/src/+/7483471 shows examples of why conversion operators don\u0027t solve all compatibility problems.\n\nMay want to think more about this.",
+      "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76a6dbfe_2c9aeb64",
@@ -165,6 +182,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fdb34d4a_b7d0d965",
+        "filename": "api/payload_type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-15T11:00:06Z",
+      "side": 1,
+      "message": "The problem with that is that the term \"payload type\" has been used pretty consistently for this field since RFC 1889 (1996). So there\u0027s a very large prior usage of this name to refer to the ID, not what it represents. Unfortunately!",
+      "parentUuid": "95a90382_b849dc29",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "af5f3c02_60fa1560",
         "filename": "api/payload_type.h",
         "patchSetId": 2
@@ -229,6 +270,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ed5ea27c_852a5241",
+        "filename": "api/payload_type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-15T11:00:06Z",
+      "side": 1,
+      "message": "Cursed if you do and damned if you don\u0027t ... external users are using the functions where we want to convert the API already, and thinking it\u0027s an uint8_t. For function arguments, we can use overloads, but for function return values, we can\u0027t.",
+      "parentUuid": "af5f3c02_60fa1560",
+      "range": {
+        "startLine": 26,
+        "startChar": 51,
+        "endLine": 26,
+        "endChar": 67
+      },
+      "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2dfef5ed_1b0590db",
         "filename": "api/payload_type.h",
         "patchSetId": 2
@@ -284,6 +349,30 @@
           ]
         }
       ],
+      "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86da47ce_11e69118",
+        "filename": "api/payload_type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-15T11:00:06Z",
+      "side": 1,
+      "message": "Good question. We have a certain amount of code that uses -1 to mean \"unset\" - this is not an idiom we want to carry forward, but decorating this type with \"constants\" like PayloadType::kUnset would be simple if we\u0027re decorating an int.",
+      "parentUuid": "2dfef5ed_1b0590db",
+      "range": {
+        "startLine": 28,
+        "startChar": 14,
+        "endLine": 28,
+        "endChar": 21
+      },
       "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -386,6 +475,30 @@
           ]
         }
       ],
+      "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8356edcf_fa6b57e6",
+        "filename": "api/payload_type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-15T11:00:06Z",
+      "side": 1,
+      "message": "Since it\u0027s effectively an int, I think pass-by-value is appropriate.",
+      "parentUuid": "0b71b483_e061d1a8",
+      "range": {
+        "startLine": 40,
+        "startChar": 40,
+        "endLine": 40,
+        "endChar": 60
+      },
       "revId": "b8f09a8addd9e2fc82ee1c537ed558c4856d2148",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
