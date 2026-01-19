@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6714c643_278615a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T22:19:34Z",
+      "side": 1,
+      "message": "Looks good, but some code comments.",
+      "revId": "9ceb07ba765a57bedc582d1e05dd02d6b49e3045",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94cf713e_62d266f8",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T22:19:34Z",
+      "side": 1,
+      "message": "I prefer if/return; if/return over else branches. Couldn\u0027t find the style guide statement that says so, though.",
+      "fixSuggestions": [
+        {
+          "fixId": "0f68f603_f49a96a5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 288,
+                "startChar": 0,
+                "endLine": 289,
+                "endChar": 0
+              },
+              "replacement": "  }\n  if (ssrc_ \u003d\u003d 0) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9ceb07ba765a57bedc582d1e05dd02d6b49e3045",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed981bfd_169e7e7a",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T22:19:34Z",
+      "side": 1,
+      "message": "Early return?",
+      "revId": "9ceb07ba765a57bedc582d1e05dd02d6b49e3045",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "515566be_ece6f970",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T22:19:34Z",
+      "side": 1,
+      "message": "Not mentioning the \"with_all_layers\u003dfalse\" makes the code harder to comprehend.",
+      "fixSuggestions": [
+        {
+          "fixId": "e1064ce6_91d53e1f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_sender.cc",
+              "range": {
+                "startLine": 346,
+                "startChar": 0,
+                "endLine": 347,
+                "endChar": 0
+              },
+              "replacement": "  RtpParameters result \u003d GetParametersInternal(/*may_use_cache\u003d*/false,\n                                               /*with_all_layers\u003d*/false);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9ceb07ba765a57bedc582d1e05dd02d6b49e3045",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c10839_1ae0e631",
+        "filename": "pc/rtp_sender.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-19T22:19:34Z",
+      "side": 1,
+      "message": "Consider not using defaults for these arguments. It makes the calling code easier to understand.",
+      "revId": "9ceb07ba765a57bedc582d1e05dd02d6b49e3045",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
