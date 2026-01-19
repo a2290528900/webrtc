@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0985c885_c69e6172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-01-19T21:06:52Z",
+      "side": 1,
+      "message": "I don\u0027t \"like\" the removal of \n    \":payload_type\",\n    \":payload_type_picker\",\nbut ... all bots pass?",
+      "revId": "8589fa866a807fd746842b9784dfe8dbb74eee10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
