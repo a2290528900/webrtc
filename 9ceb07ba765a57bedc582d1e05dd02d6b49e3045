@@ -53,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d75c42_9813ed65",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-20T09:47:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94cf713e_62d266f8",
+      "revId": "9ceb07ba765a57bedc582d1e05dd02d6b49e3045",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed981bfd_169e7e7a",
@@ -66,6 +84,24 @@
       "writtenOn": "2026-01-19T22:19:34Z",
       "side": 1,
       "message": "Early return?",
+      "revId": "9ceb07ba765a57bedc582d1e05dd02d6b49e3045",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c13d07f4_205369d0",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-20T09:47:05Z",
+      "side": 1,
+      "message": "The call to `RemoveEncodingLayers` must still be considered below.",
+      "parentUuid": "ed981bfd_169e7e7a",
       "revId": "9ceb07ba765a57bedc582d1e05dd02d6b49e3045",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -105,6 +141,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea35313_631e1224",
+        "filename": "pc/rtp_sender.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-20T09:47:05Z",
+      "side": 1,
+      "message": "Done.\n\nIronically, my original intention with the default values was actually to make the code easier to understand since the defaults are basically how the function used to work and all call sites expected it to work. Optionally bypassing the cache and the internal `disabled_rids_` filter, was more of an internal implementation detail (although the function is clearly for internal use).",
+      "parentUuid": "515566be_ece6f970",
+      "revId": "9ceb07ba765a57bedc582d1e05dd02d6b49e3045",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95c10839_1ae0e631",
@@ -118,6 +172,24 @@
       "writtenOn": "2026-01-19T22:19:34Z",
       "side": 1,
       "message": "Consider not using defaults for these arguments. It makes the calling code easier to understand.",
+      "revId": "9ceb07ba765a57bedc582d1e05dd02d6b49e3045",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "401e4c8d_b55c7068",
+        "filename": "pc/rtp_sender.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-20T09:47:05Z",
+      "side": 1,
+      "message": "Done. Made may_use_cache mandatory. Setting `with_all_layers` is more of an exception case so left the default there.",
+      "parentUuid": "95c10839_1ae0e631",
       "revId": "9ceb07ba765a57bedc582d1e05dd02d6b49e3045",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
