@@ -1,0 +1,168 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c72a2f_3752fd43",
+        "filename": "api/video_codecs/encoder_speed_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-01-21T13:26:20Z",
+      "side": 1,
+      "message": "did you mean `baseline_comparison_speed`?",
+      "range": {
+        "startLine": 124,
+        "startChar": 30,
+        "endLine": 124,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dc067c5c_4776bbe0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/encoder_speed_controller.h",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "    // the second ecoding if `baseline_comparison_speed` is set.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7dd484659d7b81030727056508ce6617d8997a47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6110a82_24433826",
+        "filename": "api/video_codecs/encoder_speed_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-01-21T13:26:20Z",
+      "side": 1,
+      "message": "typo: encoding",
+      "range": {
+        "startLine": 124,
+        "startChar": 18,
+        "endLine": 124,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "312bdc33_1b39d689",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "api/video_codecs/encoder_speed_controller.h",
+              "range": {
+                "startLine": 124,
+                "startChar": 0,
+                "endLine": 125,
+                "endChar": 0
+              },
+              "replacement": "    // the second encoding if `alternate_speed` is set.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7dd484659d7b81030727056508ce6617d8997a47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b943ae68_dfc4139c",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-01-21T13:26:20Z",
+      "side": 1,
+      "message": "rephrase. Perhaps, is it missing \"for\"?",
+      "range": {
+        "startLine": 132,
+        "startChar": 20,
+        "endLine": 132,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "14936acc_1b6bef2a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+              "range": {
+                "startLine": 132,
+                "startChar": 0,
+                "endLine": 134,
+                "endChar": 0
+              },
+              "replacement": "    // performed at - no need for further re-checks of the gain until the speed\n    // is decreased again.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7dd484659d7b81030727056508ce6617d8997a47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d0d9d4_e2f9823c",
+        "filename": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-01-21T13:26:20Z",
+      "side": 1,
+      "message": "If the timestamp is infinite, that means that there was no previous check, right?\n\nSo we should always return true? Or Am I missing something?",
+      "range": {
+        "startLine": 435,
+        "startChar": 6,
+        "endLine": 435,
+        "endChar": 51
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6eb38b3d_6675ffee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/utility/encoder_speed_controller_impl.cc",
+              "range": {
+                "startLine": 434,
+                "startChar": 0,
+                "endLine": 436,
+                "endChar": 0
+              },
+              "replacement": "  if (last_psnr_gain_check_-\u003espeed_level \u003e current_speed_index_) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7dd484659d7b81030727056508ce6617d8997a47",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
