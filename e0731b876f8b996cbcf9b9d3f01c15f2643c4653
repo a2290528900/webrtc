@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "008b99e9_4447ecb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-26T13:10:10Z",
+      "side": 1,
+      "message": "Now that Chromium wants to build with checks always on, we might want to revisit this CL.",
+      "revId": "e0731b876f8b996cbcf9b9d3f01c15f2643c4653",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
