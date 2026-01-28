@@ -76,6 +76,7 @@ class MockEchoControl : public EchoControl {
               (override));
   MOCK_METHOD(Metrics, GetMetrics, (), (const, override));
   MOCK_METHOD(void, SetAudioBufferDelay, (int delay_ms), (override));
+  MOCK_METHOD(void, SetAudioBufferDelay, (TimeDelta delay), (override));
   MOCK_METHOD(bool, ActiveProcessing, (), (const, override));
 };
 
