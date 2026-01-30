@@ -33,6 +33,41 @@
       "message": "This is now removed since this was changed behavior.",
       "revId": "d90e87659c99aa39802158402b7d8f152925ee45",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5d54c46_bcae560b",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-01-30T15:36:03Z",
+      "side": 1,
+      "message": "This change was the fix from the previous CL. Is it now safe to remove it again?",
+      "fixSuggestions": [
+        {
+          "fixId": "3c5ccb9a_6f494cf3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtc_stats_collector.cc",
+              "range": {
+                "startLine": 1469,
+                "startChar": 0,
+                "endLine": 1470,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d90e87659c99aa39802158402b7d8f152925ee45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
