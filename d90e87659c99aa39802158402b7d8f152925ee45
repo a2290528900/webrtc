@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a949d4c3_ac15f9a7",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1297,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-30T08:05:15Z",
+      "side": 1,
+      "message": "this whole block is now below the `if (collection_context_) {` early return.",
+      "revId": "d90e87659c99aa39802158402b7d8f152925ee45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2856f773_6c84c34b",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-30T08:05:15Z",
+      "side": 1,
+      "message": "This is now removed since this was changed behavior.",
+      "revId": "d90e87659c99aa39802158402b7d8f152925ee45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

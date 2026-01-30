@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3950f56_e17ac6f5",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1291,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-30T08:05:15Z",
+      "side": 1,
+      "message": "This change avoids mutating the `requests_` array for requests that have been deemed to use the cached report. This is a preventetive change due to the more asynchronous behavior now. What I want to avoid is this time-of-check to time-of-use situation:\n* getStats called\n* We get here, already have a report ready to go, post a callback.\n* Before the callback arrives, `ClearCachedStatsReport` is called (which clears the cached_report_ variable).\n\nHere, since we\u0027ve checked the cached report and decided it should satisfy the getStats request, we queue up the matching callback together with the arguments that belong to it. ClearCachedStatsReport() works as before in relation to the internally cached state.",
+      "revId": "f57bea271203dd4d9de5944bdae6da1bee272ac6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51478ccd_b8e0e6b2",
+        "filename": "pc/rtc_stats_collector_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4014,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-30T08:05:15Z",
+      "side": 1,
+      "message": "the changes in this test probably explain best the changes in patchset #2.",
+      "revId": "f57bea271203dd4d9de5944bdae6da1bee272ac6",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
