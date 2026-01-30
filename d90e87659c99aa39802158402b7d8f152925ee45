@@ -68,6 +68,24 @@
       ],
       "revId": "d90e87659c99aa39802158402b7d8f152925ee45",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81b71a6_66615236",
+        "filename": "pc/rtc_stats_collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-30T17:10:26Z",
+      "side": 1,
+      "message": "Yes (knock on wood). This CL also removes WaitForPendingRequest which is what was what caused two calls to this function to happen previously. Now there\u0027s only one place where OnNetworkReportReady() is called from and that call site is the last part of the operation chain that\u0027s started when collection_context_ is set to a valid value.",
+      "parentUuid": "e5d54c46_bcae560b",
+      "revId": "d90e87659c99aa39802158402b7d8f152925ee45",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

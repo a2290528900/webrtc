@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "06ac3a10_12eb20b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-30T17:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe8695a1_d85b0b69",
+      "revId": "dec42a50a33cb205aacdfdb3124a004707a3dd75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d99eb823_03d327e0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2026-01-30T15:33:22Z",
       "side": 1,
       "message": "Looks like patchset #4 snarfed up a lot of things it shouldn\u0027t have ... cleanup?",
+      "revId": "dec42a50a33cb205aacdfdb3124a004707a3dd75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b23656_1fa4bbcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-30T17:10:26Z",
+      "side": 1,
+      "message": "ugh - yes. The parent branch was merged and something strange happened during rebase. Fixed now.",
+      "parentUuid": "d99eb823_03d327e0",
       "revId": "dec42a50a33cb205aacdfdb3124a004707a3dd75",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2026-01-30T15:33:22Z",
       "side": 1,
       "message": "This looks like it\u0027s a mixin from somewhere else. Rebase?",
+      "revId": "dec42a50a33cb205aacdfdb3124a004707a3dd75",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e35b30b_00971e55",
+        "filename": "modules/audio_processing/aec3/neural_residual_echo_estimator/neural_feature_extractor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-01-30T17:10:26Z",
+      "side": 1,
+      "message": "rebased now",
+      "parentUuid": "27b95414_2bf7334c",
       "revId": "dec42a50a33cb205aacdfdb3124a004707a3dd75",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
