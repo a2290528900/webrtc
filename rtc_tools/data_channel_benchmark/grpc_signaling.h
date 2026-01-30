@@ -52,7 +52,11 @@ class GrpcSignalingClientInterface {
   virtual ~GrpcSignalingClientInterface() = default;
 
   // Connect the client to the gRPC server.
+  virtual bool Connect() = 0;
+  // Starts the reading thread. Must be connected.
   virtual bool Start() = 0;
+  // While connected, returns a pointer to the signaling client.
+  // If not connected, returns nullptr.
   virtual SignalingInterface* signaling_client() = 0;
 
   // Create a client to connnect to a server at |server_address|.
