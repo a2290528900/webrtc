@@ -154,6 +154,7 @@ class ChannelReceiveInterface : public RtpPacketSinkInterface {
   virtual AudioMixer::Source::AudioFrameInfo GetAudioFrameWithInfo(
       int sample_rate_hz,
       AudioFrame* audio_frame) = 0;
+  virtual float GetGain() = 0;
 
   virtual int PreferredSampleRate() const = 0;
 

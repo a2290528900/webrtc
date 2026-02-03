@@ -276,6 +276,184 @@ TEST(FrameCombiner, CombiningOneFrameShouldNotChangeFrame) {
   }
 }
 
+TEST(FrameCombiner, CombiningOneFrameWithGainScalesSamples) {
+  FrameCombiner combiner(false);
+  constexpr int rate = 48000;
+  constexpr int number_of_channels = 1;
+  constexpr size_t samples = rate / 100;
+
+  SetUpFrames(rate, number_of_channels);
+  int16_t* frame1_data = frame1.mutable_data();
+  // Fill with a known value.
+  for (size_t i = 0; i < samples; ++i) {
+    frame1_data[i] = 1000;
+  }
+
+  // Gain = 0.5 should halve the samples.
+  {
+    std::vector<FrameCombiner::FrameAndGain> frames_to_combine = {
+        {&frame1, 0.5f}};
+    AudioFrame audio_frame_for_mixing;
+    // number_of_streams=2 forces the float mixing path.
+    combiner.Combine(frames_to_combine, number_of_channels, rate, 2,
+                     &audio_frame_for_mixing);
+    const int16_t* mixed = audio_frame_for_mixing.data();
+    for (size_t i = 0; i < samples; ++i) {
+      EXPECT_EQ(mixed[i], 500) << "at sample " << i;
+    }
+  }
+
+  // Gain = 2.0 should double the samples (no limiter).
+  {
+    std::vector<FrameCombiner::FrameAndGain> frames_to_combine = {
+        {&frame1, 2.0f}};
+    AudioFrame audio_frame_for_mixing;
+    combiner.Combine(frames_to_combine, number_of_channels, rate, 2,
+                     &audio_frame_for_mixing);
+    const int16_t* mixed = audio_frame_for_mixing.data();
+    for (size_t i = 0; i < samples; ++i) {
+      EXPECT_EQ(mixed[i], 2000) << "at sample " << i;
+    }
+  }
+}
+
+TEST(FrameCombiner, GainOfOneDoesNotChangeFrame) {
+  FrameCombiner combiner(false);
+  constexpr int rate = 48000;
+  constexpr int number_of_channels = 1;
+  constexpr size_t samples = rate / 100;
+
+  SetUpFrames(rate, number_of_channels);
+  int16_t* frame1_data = frame1.mutable_data();
+  std::iota(frame1_data, frame1_data + samples, 0);
+
+  std::vector<FrameCombiner::FrameAndGain> frames_to_combine = {
+      {&frame1, 1.0f}};
+  AudioFrame audio_frame_for_mixing;
+  combiner.Combine(frames_to_combine, number_of_channels, rate, 1,
+                   &audio_frame_for_mixing);
+
+  const int16_t* mixed = audio_frame_for_mixing.data();
+  for (size_t i = 0; i < samples; ++i) {
+    EXPECT_EQ(mixed[i], static_cast<int16_t>(i)) << "at sample " << i;
+  }
+}
+
+TEST(FrameCombiner, SingleSourceGainBypassesFastPath) {
+  // When gain != 1.0 for a single source, the fast path
+  // (MixFewFramesWithNoLimiter) should be bypassed and gain applied.
+  FrameCombiner combiner(false);
+  constexpr int rate = 48000;
+  constexpr int number_of_channels = 1;
+  constexpr size_t samples = rate / 100;
+
+  SetUpFrames(rate, number_of_channels);
+  int16_t* frame1_data = frame1.mutable_data();
+  for (size_t i = 0; i < samples; ++i) {
+    frame1_data[i] = 100;
+  }
+
+  // number_of_streams=1 but gain=0.5: should NOT take the fast path.
+  std::vector<FrameCombiner::FrameAndGain> frames_to_combine = {
+      {&frame1, 0.5f}};
+  AudioFrame audio_frame_for_mixing;
+  combiner.Combine(frames_to_combine, number_of_channels, rate, 1,
+                   &audio_frame_for_mixing);
+
+  const int16_t* mixed = audio_frame_for_mixing.data();
+  for (size_t i = 0; i < samples; ++i) {
+    EXPECT_EQ(mixed[i], 50) << "at sample " << i;
+  }
+}
+
+TEST(FrameCombiner, LimiterEngagesForSingleSourceWithHighGain) {
+  // With limiter enabled and gain > 1.0 on a single source, the limiter
+  // should engage and prevent samples from exceeding int16 range.
+  FrameCombiner combiner(true);
+  // Limiter requires rate divisible by 2000.
+  constexpr int rate = 48000;
+  constexpr int number_of_channels = 1;
+  constexpr size_t samples = rate / 100;
+
+  SetUpFrames(rate, number_of_channels);
+  int16_t* frame1_data = frame1.mutable_data();
+  // Fill with near-max values; gain=2.0 would clip without limiter.
+  for (size_t i = 0; i < samples; ++i) {
+    frame1_data[i] = 20000;
+  }
+
+  std::vector<FrameCombiner::FrameAndGain> frames_to_combine = {
+      {&frame1, 2.0f}};
+  AudioFrame audio_frame_for_mixing;
+  // Run several iterations to let the limiter converge.
+  for (int i = 0; i < 10; ++i) {
+    combiner.Combine(frames_to_combine, number_of_channels, rate, 1,
+                     &audio_frame_for_mixing);
+  }
+
+  // All output samples should be within int16 bounds and not simply
+  // 40000 (which would overflow).
+  const int16_t* mixed = audio_frame_for_mixing.data();
+  for (size_t i = 0; i < samples; ++i) {
+    EXPECT_LE(mixed[i], 32767) << "at sample " << i;
+    EXPECT_GE(mixed[i], -32768) << "at sample " << i;
+    // The limiter should have reduced the signal below what gain*input
+    // would produce (40000 -> clamped/limited).
+    EXPECT_LT(mixed[i], 32767)
+        << "limiter should reduce signal at sample " << i;
+  }
+}
+
+TEST(FrameCombiner, MixingTwoFramesWithDifferentGains) {
+  FrameCombiner combiner(false);
+  constexpr int rate = 48000;
+  constexpr int number_of_channels = 1;
+  constexpr size_t samples = rate / 100;
+
+  SetUpFrames(rate, number_of_channels);
+  int16_t* frame1_data = frame1.mutable_data();
+  int16_t* frame2_data = frame2.mutable_data();
+  for (size_t i = 0; i < samples; ++i) {
+    frame1_data[i] = 1000;
+    frame2_data[i] = 1000;
+  }
+
+  // frame1 at gain=1.0, frame2 at gain=0.5 -> mixed = 1000 + 500 = 1500
+  std::vector<FrameCombiner::FrameAndGain> frames_to_combine = {
+      {&frame1, 1.0f}, {&frame2, 0.5f}};
+  AudioFrame audio_frame_for_mixing;
+  combiner.Combine(frames_to_combine, number_of_channels, rate, 2,
+                   &audio_frame_for_mixing);
+
+  const int16_t* mixed = audio_frame_for_mixing.data();
+  for (size_t i = 0; i < samples; ++i) {
+    EXPECT_EQ(mixed[i], 1500) << "at sample " << i;
+  }
+}
+
+TEST(FrameCombiner, BackwardsCompatOverloadWorksWithoutGain) {
+  // The old Combine(ArrayView<AudioFrame*>) overload should work identically
+  // to the new one with gain=1.0.
+  FrameCombiner combiner(false);
+  constexpr int rate = 48000;
+  constexpr int number_of_channels = 1;
+  constexpr size_t samples = rate / 100;
+
+  SetUpFrames(rate, number_of_channels);
+  int16_t* frame1_data = frame1.mutable_data();
+  std::iota(frame1_data, frame1_data + samples, 0);
+
+  const std::vector<AudioFrame*> frames_to_combine = {&frame1};
+  AudioFrame audio_frame_for_mixing;
+  combiner.Combine(frames_to_combine, number_of_channels, rate,
+                   frames_to_combine.size(), &audio_frame_for_mixing);
+
+  const int16_t* mixed = audio_frame_for_mixing.data();
+  for (size_t i = 0; i < samples; ++i) {
+    EXPECT_EQ(mixed[i], static_cast<int16_t>(i)) << "at sample " << i;
+  }
+}
+
 // Send a sine wave through the FrameCombiner, and check that the
 // difference between input and output varies smoothly. Also check
 // that it is inside reasonable bounds. This is to catch issues like

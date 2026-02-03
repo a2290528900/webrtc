@@ -194,6 +194,7 @@ class ChannelReceive : public ChannelReceiveInterface,
   AudioMixer::Source::AudioFrameInfo GetAudioFrameWithInfo(
       int sample_rate_hz,
       AudioFrame* audio_frame) override;
+  float GetGain() override;
 
   int PreferredSampleRate() const override;
 
@@ -453,13 +454,6 @@ AudioMixer::Source::AudioFrameInfo ChannelReceive::GetAudioFrameWithInfo(
     }
   }
 
-  // Output volume scaling
-  float output_gain = output_gain_.load();
-  if (output_gain < 0.99f || output_gain > 1.01f) {
-    // TODO(solenberg): Combine with mute state - this can cause clicks!
-    AudioFrameOperations::ScaleWithSat(output_gain, audio_frame);
-  }
-
   // Measure audio level (0-9)
   // TODO(henrik.lundin) Use the `muted` information here too.
   // TODO(deadbeef): Use RmsLevel for `output_audio_level_` (see
@@ -546,10 +540,14 @@ AudioMixer::Source::AudioFrameInfo ChannelReceive::GetAudioFrameWithInfo(
     }));
   }
 
-  TRACE_EVENT_END2("webrtc", "ChannelReceive::GetAudioFrameWithInfo", "gain",
-                   output_gain, "muted", audio_frame->muted());
+  TRACE_EVENT_END1("webrtc", "ChannelReceive::GetAudioFrameWithInfo", "muted",
+                   audio_frame->muted());
   return audio_frame->muted() ? AudioMixer::Source::AudioFrameInfo::kMuted
                               : AudioMixer::Source::AudioFrameInfo::kNormal;
+}
+
+float ChannelReceive::GetGain() {
+  return output_gain_;
 }
 
 int ChannelReceive::PreferredSampleRate() const {

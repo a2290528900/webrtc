@@ -27,12 +27,24 @@ class FrameCombiner {
   explicit FrameCombiner(bool use_limiter);
   ~FrameCombiner();
 
+  struct FrameAndGain {
+    AudioFrame* frame;
+    float gain;
+  };
+
   // Combine several frames into one. Assumes sample_rate,
   // samples_per_channel of the input frames match the parameters. The
   // parameters 'number_of_channels' and 'sample_rate' are needed
   // because 'mix_list' can be empty. The parameter
   // 'number_of_streams' is used for determining whether to pass the
   // data through a limiter.
+  void Combine(ArrayView<FrameAndGain> mix_list,
+               size_t number_of_channels,
+               int sample_rate,
+               size_t number_of_streams,
+               AudioFrame* audio_frame_for_mixing);
+
+  // Backwards-compat overload without gain support
   void Combine(ArrayView<AudioFrame* const> mix_list,
                size_t number_of_channels,
                int sample_rate,

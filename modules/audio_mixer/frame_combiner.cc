@@ -32,7 +32,7 @@
 namespace webrtc {
 namespace {
 
-void SetAudioFrameFields(ArrayView<const AudioFrame* const> mix_list,
+void SetAudioFrameFields(ArrayView<FrameCombiner::FrameAndGain> mix_list,
                          size_t number_of_channels,
                          int sample_rate,
                          size_t /* number_of_streams */,
@@ -51,11 +51,13 @@ void SetAudioFrameFields(ArrayView<const AudioFrame* const> mix_list,
   if (mix_list.empty()) {
     audio_frame_for_mixing->elapsed_time_ms_ = -1;
   } else {
-    audio_frame_for_mixing->timestamp_ = mix_list[0]->timestamp_;
-    audio_frame_for_mixing->elapsed_time_ms_ = mix_list[0]->elapsed_time_ms_;
-    audio_frame_for_mixing->ntp_time_ms_ = mix_list[0]->ntp_time_ms_;
+    audio_frame_for_mixing->timestamp_ = mix_list[0].frame->timestamp_;
+    audio_frame_for_mixing->elapsed_time_ms_ =
+        mix_list[0].frame->elapsed_time_ms_;
+    audio_frame_for_mixing->ntp_time_ms_ = mix_list[0].frame->ntp_time_ms_;
     std::vector<RtpPacketInfo> packet_infos;
-    for (const auto& frame : mix_list) {
+    for (const auto& item : mix_list) {
+      auto frame = item.frame;
       audio_frame_for_mixing->timestamp_ =
           std::min(audio_frame_for_mixing->timestamp_, frame->timestamp_);
       audio_frame_for_mixing->ntp_time_ms_ =
@@ -70,7 +72,7 @@ void SetAudioFrameFields(ArrayView<const AudioFrame* const> mix_list,
   }
 }
 
-void MixFewFramesWithNoLimiter(ArrayView<const AudioFrame* const> mix_list,
+void MixFewFramesWithNoLimiter(ArrayView<FrameCombiner::FrameAndGain> mix_list,
                                AudioFrame* audio_frame_for_mixing) {
   if (mix_list.empty()) {
     audio_frame_for_mixing->Mute();
@@ -78,11 +80,12 @@ void MixFewFramesWithNoLimiter(ArrayView<const AudioFrame* const> mix_list,
   }
   RTC_DCHECK_LE(mix_list.size(), 1);
   InterleavedView<int16_t> dst = audio_frame_for_mixing->mutable_data(
-      mix_list[0]->samples_per_channel_, mix_list[0]->num_channels_);
-  CopySamples(dst, mix_list[0]->data_view());
+      mix_list[0].frame->samples_per_channel_,
+      mix_list[0].frame->num_channels_);
+  CopySamples(dst, mix_list[0].frame->data_view());
 }
 
-void MixToFloatFrame(ArrayView<const AudioFrame* const> mix_list,
+void MixToFloatFrame(ArrayView<FrameCombiner::FrameAndGain> mix_list,
                      DeinterleavedView<float>& mixing_buffer) {
   const size_t number_of_channels = NumChannels(mixing_buffer);
   // Clear the mixing buffer.
@@ -90,12 +93,13 @@ void MixToFloatFrame(ArrayView<const AudioFrame* const> mix_list,
 
   // Convert to FloatS16 and mix.
   for (size_t i = 0; i < mix_list.size(); ++i) {
-    InterleavedView<const int16_t> frame_data = mix_list[i]->data_view();
+    InterleavedView<const int16_t> frame_data = mix_list[i].frame->data_view();
+    float gain = mix_list[i].gain;
     RTC_CHECK(!frame_data.empty());
     for (size_t j = 0; j < number_of_channels; ++j) {
       MonoView<float> channel = mixing_buffer[j];
       for (size_t k = 0; k < SamplesPerChannel(channel); ++k) {
-        channel[k] += frame_data[number_of_channels * k + j];
+        channel[k] += frame_data[number_of_channels * k + j] * gain;
       }
     }
   }
@@ -133,7 +137,7 @@ FrameCombiner::FrameCombiner(bool use_limiter)
 
 FrameCombiner::~FrameCombiner() = default;
 
-void FrameCombiner::Combine(ArrayView<AudioFrame* const> mix_list,
+void FrameCombiner::Combine(ArrayView<FrameAndGain> mix_list,
                             size_t number_of_channels,
                             int sample_rate,
                             size_t number_of_streams,
@@ -154,19 +158,21 @@ void FrameCombiner::Combine(ArrayView<AudioFrame* const> mix_list,
   size_t samples_per_channel = SampleRateToDefaultChannelSize(sample_rate);
 
 #if RTC_DCHECK_IS_ON
-  for (const auto* frame : mix_list) {
-    RTC_DCHECK_EQ(samples_per_channel, frame->samples_per_channel_);
-    RTC_DCHECK_EQ(sample_rate, frame->sample_rate_hz_);
+  for (const auto item : mix_list) {
+    RTC_DCHECK_EQ(samples_per_channel, item.frame->samples_per_channel_);
+    RTC_DCHECK_EQ(sample_rate, item.frame->sample_rate_hz_);
   }
 #endif
 
   // The 'num_channels_' field of frames in 'mix_list' could be
   // different from 'number_of_channels'.
-  for (auto* frame : mix_list) {
-    RemixFrame(number_of_channels, frame);
+  for (auto item : mix_list) {
+    RemixFrame(number_of_channels, item.frame);
   }
 
-  if (number_of_streams <= 1) {
+  float singleGain = mix_list.size() == 1 ? mix_list[0].gain : 1.f;
+
+  if (number_of_streams <= 1 && singleGain == 1.f) {
     MixFewFramesWithNoLimiter(mix_list, audio_frame_for_mixing);
     return;
   }
@@ -183,11 +189,27 @@ void FrameCombiner::Combine(ArrayView<AudioFrame* const> mix_list,
       mixing_buffer_.data(), samples_per_channel, number_of_channels);
   MixToFloatFrame(mix_list, deinterleaved);
 
-  if (use_limiter_) {
+  if (use_limiter_ && (number_of_streams > 1 || singleGain > 1.f)) {
     RunLimiter(deinterleaved, &limiter_);
   }
 
   InterleaveToAudioFrame(deinterleaved, audio_frame_for_mixing);
+}
+
+void FrameCombiner::Combine(ArrayView<AudioFrame* const> frames,
+                            size_t number_of_channels,
+                            int sample_rate,
+                            size_t number_of_streams,
+                            AudioFrame* audio_frame_for_mixing) {
+  std::vector<FrameAndGain> mix_list;
+  for (auto frame : frames) {
+    mix_list.push_back({frame, 1.0});
+  }
+
+  Combine(
+      ArrayView<FrameCombiner::FrameAndGain>(mix_list.data(), mix_list.size()),
+      number_of_channels, sample_rate, number_of_streams,
+      audio_frame_for_mixing);
 }
 
 }  // namespace webrtc

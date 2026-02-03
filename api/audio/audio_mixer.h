@@ -41,6 +41,9 @@ class AudioMixer : public RefCountInterface {
     virtual AudioFrameInfo GetAudioFrameWithInfo(int sample_rate_hz,
                                                  AudioFrame* audio_frame) = 0;
 
+    // Gain value for the mixer to apply
+    virtual float GetGain() { return 1; }
+
     // A way for a mixer implementation to distinguish participants.
     virtual int Ssrc() const = 0;
 

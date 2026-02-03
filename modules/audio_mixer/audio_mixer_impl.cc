@@ -59,7 +59,7 @@ struct AudioMixerImpl::HelperContainers {
     preferred_rates.resize(size);
   }
 
-  std::vector<AudioFrame*> audio_to_mix;
+  std::vector<FrameCombiner::FrameAndGain> audio_to_mix;
   std::vector<int> preferred_rates;
 };
 
@@ -129,7 +129,7 @@ void AudioMixerImpl::RemoveSource(Source* audio_source) {
   audio_source_list_.erase(iter);
 }
 
-ArrayView<AudioFrame* const> AudioMixerImpl::GetAudioFromSources(
+ArrayView<FrameCombiner::FrameAndGain> AudioMixerImpl::GetAudioFromSources(
     int output_frequency) {
   int audio_to_mix_count = 0;
   for (auto& source_and_status : audio_source_list_) {
@@ -144,12 +144,14 @@ ArrayView<AudioFrame* const> AudioMixerImpl::GetAudioFromSources(
       case Source::AudioFrameInfo::kMuted:
         break;
       case Source::AudioFrameInfo::kNormal:
-        helper_containers_->audio_to_mix[audio_to_mix_count++] =
-            &source_and_status->audio_frame;
+        helper_containers_->audio_to_mix[audio_to_mix_count++] = {
+            .frame = &source_and_status->audio_frame,
+            .gain = source_and_status->audio_source->GetGain(),
+        };
     }
   }
-  return ArrayView<AudioFrame* const>(helper_containers_->audio_to_mix.data(),
-                                      audio_to_mix_count);
+  return ArrayView<FrameCombiner::FrameAndGain>(
+      helper_containers_->audio_to_mix.data(), audio_to_mix_count);
 }
 
 void AudioMixerImpl::UpdateSourceCountStats() {

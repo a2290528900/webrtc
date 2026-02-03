@@ -83,6 +83,7 @@ class MockMixerAudioSource : public ::testing::NiceMock<AudioMixer::Source> {
             Invoke(this, &MockMixerAudioSource::FakeAudioFrameWithInfo));
     ON_CALL(*this, PreferredSampleRate())
         .WillByDefault(Return(kDefaultSampleRateHz));
+    ON_CALL(*this, GetGain()).WillByDefault(Return(1.0f));
   }
 
   MOCK_METHOD(AudioFrameInfo,
@@ -90,6 +91,7 @@ class MockMixerAudioSource : public ::testing::NiceMock<AudioMixer::Source> {
               (int sample_rate_hz, AudioFrame* audio_frame),
               (override));
 
+  MOCK_METHOD(float, GetGain, (), (override));
   MOCK_METHOD(int, PreferredSampleRate, (), (const, override));
   MOCK_METHOD(int, Ssrc, (), (const, override));
 
@@ -478,6 +480,64 @@ TEST(AudioMixer, ShouldIncludeRtpPacketInfoFromAllMixedSources) {
   mixer->Mix(/*number_of_channels=*/1, &frame_for_mixing);
 
   EXPECT_THAT(frame_for_mixing.packet_infos_, UnorderedElementsAre(p0, p1, p2));
+}
+
+TEST(AudioMixer, SourceGainIsAppliedDuringMixing) {
+  const auto mixer = AudioMixerImpl::Create();
+
+  MockMixerAudioSource participant;
+  ResetFrame(participant.fake_frame());
+  const size_t n_samples = participant.fake_frame()->samples_per_channel_;
+
+  // Fill with a known value.
+  int16_t* fake_frame_data = participant.fake_frame()->mutable_data();
+  for (size_t j = 0; j < n_samples; ++j) {
+    fake_frame_data[j] = 1000;
+  }
+
+  // Set gain to 0.5.
+  ON_CALL(participant, GetGain()).WillByDefault(Return(0.5f));
+
+  EXPECT_TRUE(mixer->AddSource(&participant));
+
+  // Two mix iterations: first for ramp-up, second for stable output.
+  AudioFrame audio_frame;
+  for (int i = 0; i < 2; ++i) {
+    mixer->Mix(1, &audio_frame);
+  }
+
+  // With a single source at gain=0.5, the fast path (no limiter, single
+  // stream) is bypassed and the gain is applied in float domain.
+  const int16_t* mixed = audio_frame.data();
+  for (size_t j = 0; j < n_samples; ++j) {
+    EXPECT_EQ(mixed[j], 500) << "at sample " << j;
+  }
+}
+
+TEST(AudioMixer, DefaultGainIsOne) {
+  const auto mixer = AudioMixerImpl::Create();
+
+  MockMixerAudioSource participant;
+  ResetFrame(participant.fake_frame());
+  const size_t n_samples = participant.fake_frame()->samples_per_channel_;
+
+  int16_t* fake_frame_data = participant.fake_frame()->mutable_data();
+  for (size_t j = 0; j < n_samples; ++j) {
+    fake_frame_data[j] = static_cast<int16_t>(j);
+  }
+
+  // Don't override GetGain - it should default to 1.0.
+  EXPECT_TRUE(mixer->AddSource(&participant));
+
+  AudioFrame audio_frame;
+  for (int i = 0; i < 2; ++i) {
+    mixer->Mix(1, &audio_frame);
+  }
+
+  const int16_t* mixed = audio_frame.data();
+  for (size_t j = 0; j < n_samples; ++j) {
+    EXPECT_EQ(mixed[j], static_cast<int16_t>(j));
+  }
 }
 
 class HighOutputRateCalculator : public OutputRateCalculator {

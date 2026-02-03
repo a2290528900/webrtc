@@ -409,6 +409,10 @@ AudioReceiveStreamImpl::GetAudioFrameWithInfo(int sample_rate_hz,
   return channel_receive_->GetAudioFrameWithInfo(sample_rate_hz, audio_frame);
 }
 
+float AudioReceiveStreamImpl::GetGain() {
+  return channel_receive_->GetGain();
+}
+
 int AudioReceiveStreamImpl::Ssrc() const {
   return remote_ssrc();
 }

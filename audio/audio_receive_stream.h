@@ -117,6 +117,7 @@ class AudioReceiveStreamImpl final : public webrtc::AudioReceiveStreamInterface,
   // AudioMixer::Source
   AudioFrameInfo GetAudioFrameWithInfo(int sample_rate_hz,
                                        AudioFrame* audio_frame) override;
+  float GetGain() override;
   int Ssrc() const override;
   int PreferredSampleRate() const override;
 
