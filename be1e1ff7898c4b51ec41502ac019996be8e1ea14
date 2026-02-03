@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6c33c2_a5c88ff2",
+        "filename": "modules/congestion_controller/scream/delay_based_congestion_control.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-02-03T13:11:19Z",
+      "side": 1,
+      "message": "It looks like this is clamped to 0.1 in the spec, or do I miss something?",
+      "range": {
+        "startLine": 87,
+        "startChar": 22,
+        "endLine": 87,
+        "endChar": 25
+      },
+      "revId": "be1e1ff7898c4b51ec41502ac019996be8e1ea14",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
