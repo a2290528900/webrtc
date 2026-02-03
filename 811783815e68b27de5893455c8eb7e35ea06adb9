@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de130d4_0c6a8b50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-02-03T15:44:33Z",
+      "side": 1,
+      "message": "Is it even possible to set a gain \u003e 1? It seems like the web spec mandates 0 \u003c\u003d gain \u003c\u003d1.\nCould you describe the use-case a bit?",
+      "revId": "811783815e68b27de5893455c8eb7e35ea06adb9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
