@@ -22,6 +22,30 @@
       },
       "revId": "be1e1ff7898c4b51ec41502ac019996be8e1ea14",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a66c496_46176095",
+        "filename": "modules/congestion_controller/scream/delay_based_congestion_control.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-02-03T16:05:56Z",
+      "side": 1,
+      "message": "No, as discussed offline, The value is clamped further where used.",
+      "parentUuid": "af6c33c2_a5c88ff2",
+      "range": {
+        "startLine": 87,
+        "startChar": 22,
+        "endLine": 87,
+        "endChar": 25
+      },
+      "revId": "be1e1ff7898c4b51ec41502ac019996be8e1ea14",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
