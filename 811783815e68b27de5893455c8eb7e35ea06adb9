@@ -16,6 +16,24 @@
       "message": "Is it even possible to set a gain \u003e 1? It seems like the web spec mandates 0 \u003c\u003d gain \u003c\u003d1.\nCould you describe the use-case a bit?",
       "revId": "811783815e68b27de5893455c8eb7e35ea06adb9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48290bb1_1993e426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4504748
+      },
+      "writtenOn": "2026-02-06T12:41:43Z",
+      "side": 1,
+      "message": "As I understand it the native WebRTC API allows volume in [0, 10]. The Android SDK and iOS SDK both pass the value straight through without clamping. The W3C Web spec constraint of [0, 1] is enforced by browsers at the JavaScript binding layer, not in the native library.\n\nAlso see the bug report for some additional context",
+      "parentUuid": "7de130d4_0c6a8b50",
+      "revId": "811783815e68b27de5893455c8eb7e35ea06adb9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
