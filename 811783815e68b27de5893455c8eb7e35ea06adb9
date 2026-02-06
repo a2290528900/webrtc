@@ -34,6 +34,24 @@
       "parentUuid": "7de130d4_0c6a8b50",
       "revId": "811783815e68b27de5893455c8eb7e35ea06adb9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17faface_ec545398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-06T17:52:21Z",
+      "side": 1,
+      "message": "That\u0027s correct.\n\nJakob - that range is used in Chrome as a workaround due to the way audio is mixed in webrtc pre-rendering (before Chrome receives it). The effect that had for tracks was that if you render a track, clone it and then also assign the clone to a media element, the volume would incorrectly remain unchanged.\n\nSee this bug: https://issues.chromium.org/issues/40351792\n\nand here where that range is used:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/modules/webrtc/webrtc_audio_renderer.cc;l\u003d669",
+      "parentUuid": "48290bb1_1993e426",
+      "revId": "811783815e68b27de5893455c8eb7e35ea06adb9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
