@@ -52,6 +52,41 @@
       "parentUuid": "48290bb1_1993e426",
       "revId": "811783815e68b27de5893455c8eb7e35ea06adb9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb91947_975d6c78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-02-09T09:50:02Z",
+      "side": 1,
+      "message": "Ah right, now I remember. It is actually possible to get volume\u003e1 in Chrome by duplicating audio elements :)",
+      "parentUuid": "17faface_ec545398",
+      "revId": "811783815e68b27de5893455c8eb7e35ea06adb9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "132570b9_400508c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8038
+      },
+      "writtenOn": "2026-02-09T09:50:02Z",
+      "side": 1,
+      "message": "One thing I\u0027m worried about is compatibility with alternative mixer implementations. They need to be upgraded to apply the gain. We can\u0027t submit this and then change the other implementations since they would miss this feature for a while. One way to solve this could be to keep the existing behavior in ChannelReceive and then add a temporary \"DoNotApplyGain\" function that the mixer can call. Other ideas are welcome :)",
+      "revId": "811783815e68b27de5893455c8eb7e35ea06adb9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
