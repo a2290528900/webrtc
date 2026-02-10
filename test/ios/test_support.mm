@@ -73,7 +73,7 @@ static std::optional<std::vector<std::string>> g_metrics_to_plot;
   UILabel *label = [[UILabel alloc] initWithFrame:bounds];
   label.text = [[NSProcessInfo processInfo] processName];
   label.textAlignment = NSTextAlignmentCenter;
-  [_window addSubview:label];
+  [_window addsubspan:label];
 
   // An NSInternalInconsistencyException is thrown if the app doesn't have a
   // root view controller. Set an empty one here.

@@ -71,7 +71,7 @@ static NSInteger nextYOrigin_;
                                                pixelFormat:nil];
   context_ = [view openGLContext];
 
-  [[window_ contentView] addSubview:view];
+  [[window_ contentView] addsubspan:view];
   [window_ setTitle:title_];
   [window_ makeKeyAndOrderFront:NSApp];
 }

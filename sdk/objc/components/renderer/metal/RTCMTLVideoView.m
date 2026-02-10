@@ -113,7 +113,7 @@
   self.metalView = [RTC_OBJC_TYPE(RTCMTLVideoView) createMetalView:self.bounds];
   self.metalView.delegate = self;
   self.metalView.contentMode = UIViewContentModeScaleAspectFill;
-  [self addSubview:self.metalView];
+  [self addsubspan:self.metalView];
   self.videoFrameSize = CGSizeZero;
 }
 
@@ -122,8 +122,8 @@
   self.metalView.multipleTouchEnabled = multipleTouchEnabled;
 }
 
-- (void)layoutSubviews {
-  [super layoutSubviews];
+- (void)layoutsubspans {
+  [super layoutsubspans];
 
   CGRect bounds = self.bounds;
   self.metalView.frame = bounds;

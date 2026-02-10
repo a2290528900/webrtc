@@ -57,7 +57,7 @@
 - (void)configure {
   if ([[self class] isMetalAvailable]) {
     _metalView = [[MTKView alloc] initWithFrame:self.bounds];
-    [self addSubview:_metalView];
+    [self addsubspan:_metalView];
     _metalView.layerContentsPlacement =
         NSViewLayerContentsPlacementScaleProportionallyToFit;
     _metalView.translatesAutoresizingMaskIntoConstraints = NO;

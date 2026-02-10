@@ -113,7 +113,7 @@
   _glkView.delegate = self;
   _glkView.layer.masksToBounds = YES;
   _glkView.enableSetNeedsDisplay = NO;
-  [self addSubview:_glkView];
+  [self addsubspan:_glkView];
 
   // Listen to application state in order to clean up OpenGL before app goes
   // away.
@@ -175,8 +175,8 @@
   _isDirty = YES;
 }
 
-- (void)layoutSubviews {
-  [super layoutSubviews];
+- (void)layoutsubspans {
+  [super layoutsubspans];
   _glkView.frame = self.bounds;
 }
 
