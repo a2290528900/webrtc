@@ -16,6 +16,24 @@
       "message": "Is PS2 the downstream fix?",
       "revId": "f76a21a61ee8e84efa10f99218001b283b447bdf",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ac2a36_4d7492fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-02-13T13:03:56Z",
+      "side": 1,
+      "message": "Yes. PS1 is the original CL.",
+      "parentUuid": "0f8e9ff3_f252d095",
+      "revId": "f76a21a61ee8e84efa10f99218001b283b447bdf",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
