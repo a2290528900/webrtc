@@ -16,6 +16,29 @@
       "message": "Seems to compile fine...",
       "revId": "e34e548a82737683e789c3f54b0c9a62daa3a11a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d483e02_0c8c11a9",
+        "filename": "api/array_view.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 5087
+      },
+      "writtenOn": "2026-02-16T15:01:44Z",
+      "side": 1,
+      "message": "Let\u0027s remove this part (now that we are not linked to absl)?",
+      "range": {
+        "startLine": 271,
+        "startChar": 17,
+        "endLine": 271,
+        "endChar": 40
+      },
+      "revId": "e34e548a82737683e789c3f54b0c9a62daa3a11a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
