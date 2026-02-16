@@ -56,6 +56,24 @@
       "message": "I think we also need its webrtc.gni toggle (e.g. https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/webrtc.gni;l\u003d59;drc\u003d36df3ba0f1ee3c299d181018ced5e058cd3e39e4) coupled with the macro definition (https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/BUILD.gn;l\u003d162-164;drc\u003d19cb520ef686900a7d9f2a69c26cf180314cd206).\n\nBut I am not sure we want to tie this to absl. I see absl as separated and Chromium needs to set both this WebRTC config and absl to have hardening in both.",
       "revId": "e0731b876f8b996cbcf9b9d3f01c15f2643c4653",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64bd2007_3ad736db",
+        "filename": "rtc_base/checks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-02-16T09:09:11Z",
+      "side": 1,
+      "message": "So change it to just RTC_CHECK(x)?\n\nThe gni flag is in Kalvin\u0027s follow-on CL.",
+      "parentUuid": "939c1686_95f04cd8",
+      "revId": "e0731b876f8b996cbcf9b9d3f01c15f2643c4653",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
