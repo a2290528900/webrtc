@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a03fade_713dbf45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-02-19T17:54:34Z",
+      "side": 1,
+      "message": "can you include information about the diff? typically you\u0027d upload the base CL first then apply on top of that for review",
+      "revId": "e31e677ace268c4879465f4143646003687aa6d8",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
