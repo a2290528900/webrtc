@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fdcfe28_225180a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-02-20T04:28:34Z",
+      "side": 1,
+      "message": "@mbonadei@webrtc.org @tommi@webrtc.org \nHi Tommi and Mirko,\n\nI have updated the event_log_visualizer with two main changes:\n\nFeature: Added support for external WAV files in NetEq simulations. This allows for more precise jitter buffer analysis using custom audio data.\n\nBuild: Removed testonly \u003d true from the event_log_visualizer target to make the tool more accessible for general debugging/development builds.\n\nI also refactored LazyNetEqSimulator to use replacement_audio_data_ to better reflect that we are now passing raw bytes instead of just a file path.\n\nPTAL!",
+      "revId": "9b19bfbbf65ed6cda11eae6539db00b950626c55",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
