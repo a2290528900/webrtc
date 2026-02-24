@@ -33,6 +33,24 @@
       "message": "this isn\u0027t landable",
       "revId": "3a218a77ae7fa2c901d4c8372c05973247b76de9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f6cd13_fe81387d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-02-24T19:48:26Z",
+      "side": 1,
+      "message": "Hi @tommi@webrtc.org, I have resolved the merge conflicts and rebased the branch onto the latest main. The patchset is now up to date and should be landable. PTAL",
+      "parentUuid": "6c1561c4_59379998",
+      "revId": "3a218a77ae7fa2c901d4c8372c05973247b76de9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
