@@ -34,6 +34,24 @@
       "parentUuid": "92bca3ea_848398bd",
       "revId": "c59c1597377dfd97f3953164796ade26e463a6e9",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "772aa7b0_7ca7131b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4511433
+      },
+      "writtenOn": "2026-02-26T13:46:54Z",
+      "side": 1,
+      "message": "@terelius@webrtc.org Hi Björn, I understand the concern. The large diff in the latest Patchset  is due to the 32-commit rebase onto main; specifically, the SimulateNetEq logic shown in the diff is already part of the main branch.\n\nI have manually reviewed the final code line-by-line and verified the visualization locally. The tool correctly loads the external WAV files and generates the expected plots without any regressions from the rebase. The build is green and the feature works as intended. PTAL!",
+      "parentUuid": "4e970db9_82ba9616",
+      "revId": "c59c1597377dfd97f3953164796ade26e463a6e9",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
