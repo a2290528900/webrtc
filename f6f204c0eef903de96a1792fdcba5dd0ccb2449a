@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43a06d96_27a8e65d",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-02-27T20:29:32Z",
+      "side": 1,
+      "message": "I contributed into WebRTC before, but did not add myself into this file.\nhttps://webrtc-review.googlesource.com/c/src/+/279222",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "f6f204c0eef903de96a1792fdcba5dd0ccb2449a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a92a8d7_45f542b9",
         "filename": "api/rtp_packet_info.cc",
         "patchSetId": 1
