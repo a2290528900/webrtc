@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2f9ef76_300b5efa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-27T22:09:53Z",
+      "side": 1,
+      "message": "please add an issue\n\nBug: webrtc:\u003cnumber\u003e\nif you have an OSS one,\nor \nBug: b/\u003cnumber\u003e\nIf you have a private one.",
+      "revId": "f6f204c0eef903de96a1792fdcba5dd0ccb2449a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43a06d96_27a8e65d",
         "filename": "AUTHORS",
         "patchSetId": 1
@@ -14,6 +31,30 @@
       "writtenOn": "2026-02-27T20:29:32Z",
       "side": 1,
       "message": "I contributed into WebRTC before, but did not add myself into this file.\nhttps://webrtc-review.googlesource.com/c/src/+/279222",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "f6f204c0eef903de96a1792fdcba5dd0ccb2449a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948d7b42_1c57d34f",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-27T22:09:53Z",
+      "side": 1,
+      "message": "Don\u0027t add yourself, you are already here at line #186.",
+      "parentUuid": "43a06d96_27a8e65d",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -49,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e2a0c75_b8fe7003",
+        "filename": "api/rtp_packet_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-27T22:09:53Z",
+      "side": 1,
+      "message": "adding to the end with default value would be error prone. and is not recommended  by the style guide:\nhttps://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs\n“do not add new parameters to the end of the function just because they are new”\n\nIf we want sequence number to be always available, then it shouldn\u0027t be optional in the constructor.\nOne way to do that is to add a new constructor with parameters ordered in some logical (not historical) order and declare this constructor deprecated.\n\nPersonally I think it would be more robust to add a different new constructor:\n`explicit RtpPacketInfo(const RtpPacketReceived\u0026 rtp_packet)`\nand migrate all callers to it. There are not that many, only one in WebRTC itself.\nMoreover, such constructor can replace `RtpPacketInfo(const RTPheader\u0026 rtp_Header, Timestamp, receive_time)` too - something I would like to do eventually (https://crbug.com/webrtc/42225366)\n\nEither way, it seems better to deprecate this constructor. But it is up to you how much time do you want to spend on migrating users of this constructor to something that includes the RTP sequence number",
+      "parentUuid": "1a92a8d7_45f542b9",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "f6f204c0eef903de96a1792fdcba5dd0ccb2449a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "250b8512_d41ae70a",
         "filename": "api/rtp_packet_info.cc",
         "patchSetId": 1
@@ -66,6 +131,47 @@
         "endLine": 59,
         "endChar": 60
       },
+      "revId": "f6f204c0eef903de96a1792fdcba5dd0ccb2449a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f76d73a_d4cda75a",
+        "filename": "api/rtp_packet_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-27T22:09:53Z",
+      "side": 1,
+      "message": "Looks like it should be here, though with c++20 this operator likely should be simplified:\n\n`bool operator\u003d\u003d(const RtpPacketInfo\u0026 lhs, const RtpPacketInfo\u0026 rhs) \u003d default;`\n\nFeel free to do it, or leave it as you are proposing.",
+      "parentUuid": "250b8512_d41ae70a",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "f6f204c0eef903de96a1792fdcba5dd0ccb2449a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f43faa_34694d67",
+        "filename": "api/rtp_packet_info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-02-27T22:09:53Z",
+      "side": 1,
+      "message": "for consistency with other fields might be good to add a setter too",
       "revId": "f6f204c0eef903de96a1792fdcba5dd0ccb2449a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
