@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a92a8d7_45f542b9",
+        "filename": "api/rtp_packet_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-02-27T20:27:23Z",
+      "side": 1,
+      "message": "Note: I didn\u0027t add the constructor that takes a sequence number as well. Let me know if I should.\n\nIf I should: should it better to add sequence number to the end of the parameter list with a default value?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "f6f204c0eef903de96a1792fdcba5dd0ccb2449a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250b8512_d41ae70a",
+        "filename": "api/rtp_packet_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-02-27T20:27:23Z",
+      "side": 1,
+      "message": "I am not sure that this line should be added. I added it for consistency. Let me know if it should be deleted.",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "f6f204c0eef903de96a1792fdcba5dd0ccb2449a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
