@@ -1,0 +1,25 @@
+depot_tools/siso.py: ninja -C out/Default -v --quiet --metrics_labels type=developer,tool=siso,host_os=linux --enable_cloud_monitoring --enable_cloud_profiler --enable_cloud_trace --enable_cloud_logging --metrics_project=rbe-webrtc-developer
+ld.lld: [0;31merror: [0mundefined symbol: webrtc$rs$cxxbridge1$194$create_rate_tracker
+>>> referenced by rate_tracker.rs.cc
+>>>               rate_tracker.rs.o:(webrtc::rs::create_rate_tracker(webrtc::TimeDelta, unsigned long)) in archive obj/libwebrtc.a
+
+ld.lld: [0;31merror: [0mundefined symbol: webrtc$rs$cxxbridge1$194$RateTracker$rate
+>>> referenced by rate_tracker.rs.cc
+>>>               rate_tracker.rs.o:(webrtc::rs::RateTracker::rate(webrtc::Timestamp) const) in archive obj/libwebrtc.a
+
+ld.lld: [0;31merror: [0mundefined symbol: webrtc$rs$cxxbridge1$194$RateTracker$total_sample_count
+>>> referenced by rate_tracker.rs.cc
+>>>               rate_tracker.rs.o:(webrtc::rs::RateTracker::total_sample_count() const) in archive obj/libwebrtc.a
+
+ld.lld: [0;31merror: [0mundefined symbol: webrtc$rs$cxxbridge1$194$RateTracker$update
+>>> referenced by rate_tracker.rs.cc
+>>>               rate_tracker.rs.o:(webrtc::rs::RateTracker::update(long, webrtc::Timestamp)) in archive obj/libwebrtc.a
+
+ld.lld: [0;31merror: [0mundefined symbol: cxxbridge1$box$webrtc$rs$RateTracker$drop
+>>> referenced by rate_tracker.rs.cc
+>>>               rate_tracker.rs.o:(rust::cxxbridge1::Box<webrtc::rs::RateTracker>::drop()) in archive obj/libwebrtc.a
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+
+ 5.01s Build Failure: 1 done, 1 failed, 4 remaining - 0.20/s
+ 1 steps failed: exit=1
+Adding --quiet because we're running under gemini-cli (GEMINI_CLI=1)
