@@ -139,8 +139,10 @@ DtlsStunPiggybackController::GetDataToPiggyback(
   // No longer writing packets...since we're now about to send them.
   RTC_DCHECK(!writing_packets_);
 
+  // In confirmed state include an empty data attribute. In unconfirmed
+  // and pending states do not include the attribute.
   if (pending_packets_.empty()) {
-    return std::nullopt;
+    return state_ == State::CONFIRMED ? "" : std::nullopt;
   }
 
   const auto packet = pending_packets_.GetNext();
