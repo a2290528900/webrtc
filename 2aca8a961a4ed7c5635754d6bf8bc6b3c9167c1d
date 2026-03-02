@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30c45ea_b05c07ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-03-02T10:37:03Z",
+      "side": 1,
+      "message": "LGTM assuming I understood this right, per the comment.",
+      "revId": "2aca8a961a4ed7c5635754d6bf8bc6b3c9167c1d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7702e939_83d0558d",
+        "filename": "modules/video_capture/linux/video_capture_pipewire.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 8178
+      },
+      "writtenOn": "2026-03-02T10:37:03Z",
+      "side": 1,
+      "message": "So normally the lock above prevents OnStreamParamChanged, but `pw_stream_destroy` may explicitly trigger it anyway -- is that correct?\nReentrancy is fantastic.",
+      "revId": "2aca8a961a4ed7c5635754d6bf8bc6b3c9167c1d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
