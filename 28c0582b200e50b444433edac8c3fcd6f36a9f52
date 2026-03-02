@@ -16,6 +16,24 @@
       "message": "Keep the comment? The serialized check on `capture_checker_` is still around.",
       "revId": "28c0582b200e50b444433edac8c3fcd6f36a9f52",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7194e656_e2897b16",
+        "filename": "modules/video_capture/linux/video_capture_pipewire.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 8046
+      },
+      "writtenOn": "2026-03-02T13:59:50Z",
+      "side": 1,
+      "message": "Indeed, it was not intentional.",
+      "parentUuid": "cebafe32_4f89465a",
+      "revId": "28c0582b200e50b444433edac8c3fcd6f36a9f52",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
