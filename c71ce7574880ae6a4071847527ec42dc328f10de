@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a208be1c_209e9a41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-03T11:55:54Z",
+      "side": 1,
+      "message": "This has an impact on the benchmark (largely lower numbers but higher numbers in some cases) but the benchmark never hits the DCHECK.\n\nEven two runs of the same code produce such variance which is surprising.",
+      "revId": "c71ce7574880ae6a4071847527ec42dc328f10de",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
