@@ -34,6 +34,23 @@
       "parentUuid": "a208be1c_209e9a41",
       "revId": "c71ce7574880ae6a4071847527ec42dc328f10de",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69bc2188_c7a15de2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-03T11:57:25Z",
+      "side": 1,
+      "message": "Can you add an unit test that shows that the empty ack is NOT treated as an acknowledgement?",
+      "revId": "c71ce7574880ae6a4071847527ec42dc328f10de",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
