@@ -51,6 +51,24 @@
       "message": "Can you add an unit test that shows that the empty ack is NOT treated as an acknowledgement?",
       "revId": "c71ce7574880ae6a4071847527ec42dc328f10de",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ab1969_dbf9671e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-03T11:59:26Z",
+      "side": 1,
+      "message": "an empty ack is still a signal of support and should be signaled to the piggybacking controller. Commonly used in binding requests from the DTLS server right now.",
+      "parentUuid": "69bc2188_c7a15de2",
+      "revId": "c71ce7574880ae6a4071847527ec42dc328f10de",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
