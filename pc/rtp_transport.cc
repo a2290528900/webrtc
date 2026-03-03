@@ -185,9 +185,28 @@ bool RtpTransport::SendPacket(bool rtcp,
   return true;
 }
 
-void RtpTransport::UpdateRtpHeaderExtensionMap(
+void RtpTransport::RegisterRtpHeaderExtensionMap(
+    absl::string_view mid,
     const RtpHeaderExtensions& header_extensions) {
-  header_extension_map_ = RtpHeaderExtensionMap(header_extensions);
+  header_extensions_by_mid_[std::string(mid)] = header_extensions;
+  RtpHeaderExtensionMap merged_map;
+  for (const auto& [_, extensions] : header_extensions_by_mid_) {
+    for (const auto& extension : extensions) {
+      merged_map.RegisterByUri(extension.id, extension.uri);
+    }
+  }
+  header_extension_map_ = std::move(merged_map);
+}
+
+void RtpTransport::UnregisterRtpHeaderExtensionMap(absl::string_view mid) {
+  header_extensions_by_mid_.erase(std::string(mid));
+  RtpHeaderExtensionMap merged_map;
+  for (const auto& [_, extensions] : header_extensions_by_mid_) {
+    for (const auto& extension : extensions) {
+      merged_map.RegisterByUri(extension.id, extension.uri);
+    }
+  }
+  header_extension_map_ = std::move(merged_map);
 }
 
 bool RtpTransport::RegisterRtpDemuxerSink(const RtpDemuxerCriteria& criteria,
