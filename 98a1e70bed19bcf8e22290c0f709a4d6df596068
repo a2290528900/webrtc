@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0283469a_38ca901c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-06T09:39:43Z",
+      "side": 1,
+      "message": "remove this empty line, \u0027presubmit\u0027 bot doesn\u0027t notice the Bug tag otherwise.",
+      "revId": "98a1e70bed19bcf8e22290c0f709a4d6df596068",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caab59cb_9fa6b9a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-06T09:39:43Z",
+      "side": 1,
+      "message": "This change become large, and thus won\u0027t be easy to polish to be landable.\n\nIn spirit of https://google.github.io/eng-practices/review/developer/small-cls.html\nlets address your immediate need, and postpone all other changes to other CLs.\n\nso I suggest to minimize this change to\na) add sequence_number getter\u0026setter to RtpPacketInfo\nb) populate sequence_number from the existent RtpPacketInfo(RTPHeader) constructor\nc) cleanup the equality operator ( \u003ddefault)\nd) [simple] unittest for the new behavior.\n\nPlus few optional small changes, do not do them if they would start require lots of changes:\n1) may be use RtpPacketInfo::set_sequence_number in the video code that doesn\u0027t use RtpPacketInfo, but not RtpPacketInfo(RTPHeader) constructor.\n2) may be add RtpPacket(const RtpPacketReceived\u0026) constructor if you want to switch your project to it.\n3) may be add TODOs (but not changes) with more plans or rather desired directions for code to evolve.",
+      "revId": "98a1e70bed19bcf8e22290c0f709a4d6df596068",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ecfad37_89cb5aca",
+        "filename": "api/neteq/neteq.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-06T09:39:43Z",
+      "side": 1,
+      "message": "tldr; avoid chaning NetEQ api as part of this change.\n\nmy vision that one and only \u0027InsertPacket\u0027 should have signature\n\u0027virtual int InsertPacket(const RtpPacketReceived\u0026 packet) \u003d 0`\n\nI would prefer not to spread scope of the RtpPacketInfo as it then would become the new RTPHeader - collection of the RTP packet properties that is needed by some of the classes that choose to use it.\n\nHowever that is my personal view. I\u0027m not an owner of the audio code and neteq in particular, so change in that api better be coordinate with neteq owners.",
+      "revId": "98a1e70bed19bcf8e22290c0f709a4d6df596068",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "794445ae_a88ea477",
+        "filename": "api/neteq/neteq.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-06T09:39:43Z",
+      "side": 1,
+      "message": "note that this is not a safe way to introduce new function in the api:\nThere are implementations of this interface downstream, so new virtual function can\u0027t be immidiately pure virtual. Such change needs multiple steps:\n- add virtual function with a default implementation that uses existent function\n- go downstream and implement it everywhere\n- change virtual function to be pure virtual",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 65
+      },
+      "revId": "98a1e70bed19bcf8e22290c0f709a4d6df596068",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74329fc2_277bade5",
+        "filename": "api/rtp_packet_info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-06T09:39:43Z",
+      "side": 1,
+      "message": "prefer not to to add this variant.\nIf some code path haven\u0027t set rtp_packet.arrival_time, it really should.",
+      "revId": "98a1e70bed19bcf8e22290c0f709a4d6df596068",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "341aa511_0c50c358",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-06T09:39:43Z",
+      "side": 1,
+      "message": "I mean line just below that one - \"Google Inc. \u003c*@google.com\u003e\"\nThere are no other @google.com addresses in this file.",
+      "parentUuid": "d98ee241_364135a7",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "f6f204c0eef903de96a1792fdcba5dd0ccb2449a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a92a8d7_45f542b9",
         "filename": "api/rtp_packet_info.cc",
         "patchSetId": 1
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "I have added `explicit RtpPacketInfo(const RtpPacketReceived\u0026 rtp_packet)` constructor and marked all of the others (except no params constructor) deprecated.\n\nThe deprecation forces to avoid the calls in WebRTC and it\u0027s why this CL has a lot of changes here. This is a draft. However, if you could start taking a look, it would be great.\n\nRtpPacketInfo unit tests have to be rewritten due to new API.\n\nAlso, regarding the `audio_lvl` and `audio_level_level` names - nothing better comes into my mind. Feel free to suggest.\n\nAlso, as far as I understand, only API are visible to the users of the library and rest of the codebase could be changed more freely.",
       "parentUuid": "3e2a0c75_b8fe7003",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "f6f204c0eef903de96a1792fdcba5dd0ccb2449a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f3b154_a8bfa8da",
+        "filename": "api/rtp_packet_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-06T09:39:43Z",
+      "side": 1,
+      "message": "For the deprecation yes, that turns out to be a warning becoming an error, yet, it is not required to fix all of them in one go. \nyou can disable this warning with the pragma, \nsee https://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md#deprecation\n\nregarding the API, in theory yes, code outside WebRTC should avoid using anything outside api/ but in practice exception list is long.\nIn practice - run try bots (including internal ones) to see if your change breaks chromium or downstream.\nBut still be more careful with changes in api, make them backward compatible.",
+      "parentUuid": "b11a777a_9cdbf3ce",
       "range": {
         "startLine": 30,
         "startChar": 0,
