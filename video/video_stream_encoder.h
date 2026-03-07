@@ -306,7 +306,7 @@ class VideoStreamEncoder : public VideoStreamEncoderInterface,
   const int number_of_cores_;
 
   EncoderSink* sink_ = nullptr;
-  VideoStreamEncoderSettings settings_;
+  const VideoStreamEncoderSettings settings_;
   EncoderSwitchRequestCallback encoder_switch_request_callback_;
   const BitrateAllocationCallbackType allocation_cb_type_;
   const RateControlSettings rate_control_settings_;
