@@ -71,6 +71,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d8b2da2_57e30221",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-03-09T23:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18c16672_2bc8c423",
+      "revId": "f6f204c0eef903de96a1792fdcba5dd0ccb2449a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43a06d96_27a8e65d",
@@ -166,6 +184,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a90f29f_542193a7",
+        "filename": "AUTHORS",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-03-09T23:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "341aa511_0c50c358",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "f6f204c0eef903de96a1792fdcba5dd0ccb2449a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a92a8d7_45f542b9",
@@ -251,6 +293,30 @@
       "side": 1,
       "message": "For the deprecation yes, that turns out to be a warning becoming an error, yet, it is not required to fix all of them in one go. \nyou can disable this warning with the pragma, \nsee https://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/style-guide.md#deprecation\n\nregarding the API, in theory yes, code outside WebRTC should avoid using anything outside api/ but in practice exception list is long.\nIn practice - run try bots (including internal ones) to see if your change breaks chromium or downstream.\nBut still be more careful with changes in api, make them backward compatible.",
       "parentUuid": "b11a777a_9cdbf3ce",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "f6f204c0eef903de96a1792fdcba5dd0ccb2449a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3df22ff_74fe320d",
+        "filename": "api/rtp_packet_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-03-09T23:46:44Z",
+      "side": 1,
+      "message": "Marked resolved since the changes are narrowed and this is no longer applicable.",
+      "parentUuid": "21f3b154_a8bfa8da",
       "range": {
         "startLine": 30,
         "startChar": 0,

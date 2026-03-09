@@ -18,6 +18,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c9924f_e64242d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-03-09T23:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0283469a_38ca901c",
+      "revId": "98a1e70bed19bcf8e22290c0f709a4d6df596068",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caab59cb_9fa6b9a1",
@@ -35,6 +53,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef918669_a6c0ed80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-03-09T23:46:44Z",
+      "side": 1,
+      "message": "I did a,b,c,d and add couple TODO regarding the constructors.\n\nI\u0027ve stored the original patch in b/446955370 to get back to it changes later.\n\nNow, I want to unblock my team with these change.",
+      "parentUuid": "caab59cb_9fa6b9a1",
+      "revId": "98a1e70bed19bcf8e22290c0f709a4d6df596068",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ecfad37_89cb5aca",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-03-06T09:39:43Z",
       "side": 1,
       "message": "tldr; avoid chaning NetEQ api as part of this change.\n\nmy vision that one and only \u0027InsertPacket\u0027 should have signature\n\u0027virtual int InsertPacket(const RtpPacketReceived\u0026 packet) \u003d 0`\n\nI would prefer not to spread scope of the RtpPacketInfo as it then would become the new RTPHeader - collection of the RTP packet properties that is needed by some of the classes that choose to use it.\n\nHowever that is my personal view. I\u0027m not an owner of the audio code and neteq in particular, so change in that api better be coordinate with neteq owners.",
+      "revId": "98a1e70bed19bcf8e22290c0f709a4d6df596068",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55439eec_ad0925b7",
+        "filename": "api/neteq/neteq.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-03-09T23:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ecfad37_89cb5aca",
       "revId": "98a1e70bed19bcf8e22290c0f709a4d6df596068",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
