@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6d3ad40_a46ff1b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-10T09:30:57Z",
+      "side": 1,
+      "message": "Generally LGTM, bunch of local suggestions.",
+      "revId": "263e3d44ed0949e3ffc1fb2cfc62d9414bd66e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d1329c0_f979cd7f",
+        "filename": "api/rtp_packet_info.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-10T09:30:57Z",
+      "side": 1,
+      "message": "May be drop the word \u0027soon\u0027\nYou can\u0027t be too sure how soon it can be deprecated, and that word is not informative for the reader anyway [without checking the change history]\n```suggestion\n  // TODO: b/462514208 - The constructor will be deprecated. Use\n  // RtpPacketInfo(const RtpPacketReceived\u0026 rtp_packet).\n  RtpPacketInfo(uint32_t ssrc,\n                std::vector\u003cuint32_t\u003e csrcs,\n                uint32_t rtp_timestamp,\n                Timestamp receive_time);\n\n  // TODO: b/462514208 - The constructor will be deprecated. Use\n  // RtpPacketInfo(const RtpPacketReceived\u0026 rtp_packet).\n```",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 56
+      },
+      "revId": "263e3d44ed0949e3ffc1fb2cfc62d9414bd66e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25b27d2_1563cbf1",
+        "filename": "api/rtp_packet_info.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-10T09:30:57Z",
+      "side": 1,
+      "message": "prefer to move this friend operator\u003d\u003d into public section (it is public afterall),\n\nand then you can remove the declaration of the operator outside the class.\n(nit - you can aslo remove operator!\u003d - c++20 generates it automatically)\n\n\n```suggestion\n  RtpPacketInfo\u0026 operator\u003d(RtpPacketInfo\u0026\u0026 other) \u003d default;\n\n  friend bool operator\u003d\u003d(const RtpPacketInfo\u0026 lhs, const RtpPacketInfo\u0026 rhs);\n\n  uint32_t ssrc() const { return ssrc_; }\n  void set_ssrc(uint32_t value) { ssrc_ \u003d value; }\n\n  uint16_t sequence_number() const { return sequence_number_; }\n  void set_sequence_number(uint16_t value) { sequence_number_ \u003d value; }\n\n  const std::vector\u003cuint32_t\u003e\u0026 csrcs() const { return csrcs_; }\n  void set_csrcs(std::vector\u003cuint32_t\u003e value) { csrcs_ \u003d std::move(value); }\n\n  uint32_t rtp_timestamp() const { return rtp_timestamp_; }\n  void set_rtp_timestamp(uint32_t value) { rtp_timestamp_ \u003d value; }\n\n  Timestamp receive_time() const { return receive_time_; }\n  void set_receive_time(Timestamp value) { receive_time_ \u003d value; }\n\n  std::optional\u003cuint8_t\u003e audio_level() const { return audio_level_; }\n  RtpPacketInfo\u0026 set_audio_level(std::optional\u003cuint8_t\u003e value) {\n    audio_level_ \u003d value;\n    return *this;\n  }\n\n  const std::optional\u003cAbsoluteCaptureTime\u003e\u0026 absolute_capture_time() const {\n    return absolute_capture_time_;\n  }\n  RtpPacketInfo\u0026 set_absolute_capture_time(\n      const std::optional\u003cAbsoluteCaptureTime\u003e\u0026 value) {\n    absolute_capture_time_ \u003d value;\n    return *this;\n  }\n\n  const std::optional\u003cTimeDelta\u003e\u0026 local_capture_clock_offset() const {\n    return local_capture_clock_offset_;\n  }\n  RtpPacketInfo\u0026 set_local_capture_clock_offset(\n      std::optional\u003cTimeDelta\u003e value) {\n    local_capture_clock_offset_ \u003d value;\n    return *this;\n  }\n\n private:\n  // Fields from the RTP header:\n  // https://tools.ietf.org/html/rfc3550#section-5.1\n  uint16_t sequence_number_;\n  uint32_t ssrc_;\n  std::vector\u003cuint32_t\u003e csrcs_;\n  uint32_t rtp_timestamp_;\n\n  // Local `Clock`-based timestamp of when the packet was received.\n  Timestamp receive_time_;\n\n  // Fields from the Audio Level header extension:\n  // https://tools.ietf.org/html/rfc6464#section-3\n  std::optional\u003cuint8_t\u003e audio_level_;\n\n  // Fields from the Absolute Capture Time header extension:\n  // http://www.webrtc.org/experiments/rtp-hdrext/abs-capture-time\n  std::optional\u003cAbsoluteCaptureTime\u003e absolute_capture_time_;\n\n  // Clock offset between the local clock and the capturer\u0027s clock.\n  // Do not confuse with `AbsoluteCaptureTime::estimated_capture_clock_offset`\n  // which instead represents the clock offset between a remote sender and the\n  // capturer. The following holds:\n  //   Capture\u0027s NTP Clock \u003d Local NTP Clock + Local-Capture Clock Offset\n  std::optional\u003cTimeDelta\u003e local_capture_clock_offset_;\n};\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 1
+      },
+      "revId": "263e3d44ed0949e3ffc1fb2cfc62d9414bd66e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21dea491_8e457fc3",
+        "filename": "api/rtp_packet_info_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-10T09:30:57Z",
+      "side": 1,
+      "message": "If you want to keep this helper, prefer to put it into unnamed namespace to avoid accidental collision with same-named function somewhere else, even if currently there is no such function.\n(if adding unnamed namespace, prefer to put everyhting in this file into it, including all the TESTs)",
+      "revId": "263e3d44ed0949e3ffc1fb2cfc62d9414bd66e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ba3aa0_7ffc08d3",
+        "filename": "api/rtp_packet_info_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-10T09:30:57Z",
+      "side": 1,
+      "message": "personally I\u0027m not a fan of such helper as it forces individual tests to list all the fields, including those that do not matter.\n\nInstead tests may use RtpPacketInfo default constructor themself and set only the field relevant for that test.\n\nBut since it is a personal taste preference, I suggest, but do not insist.",
+      "revId": "263e3d44ed0949e3ffc1fb2cfc62d9414bd66e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b247f2_c981821a",
+        "filename": "api/rtp_packet_info_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-10T09:30:57Z",
+      "side": 1,
+      "message": "May be test each property individually. Otherwise failure in this test is hard to read. It could become easier to read if you\u0027ll may RtpPacketInfo printable, but still might be easier to split this one. \n```suggestion\n  RtpPacketInfo rtp_packet_info(packet);\n  EXPECT_EQ(rtp_packet_info.ssrc(), kSsrc);\n  EXPECT_EQ(rtp_packet_info.sequence_number(), kSequenceNumber);\n  EXPECT_THAT(rtp_packet_info.csrcs(), ElementsAreArray(kCsrcs));\n  EXPECT_EQ(rtp_packet_info.timestamp(), kTimestamp);\n  EXPECT_EQ(rtp_packet_info.receive_time(), kArrivalTime);\n```",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 45
+      },
+      "revId": "263e3d44ed0949e3ffc1fb2cfc62d9414bd66e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5944e488_e8b52b33",
+        "filename": "api/rtp_packet_info_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-10T09:30:57Z",
+      "side": 1,
+      "message": "SetExtensions doesn\u0027t nothing (and returns false) when extension is not registered.\nTo make this work you\u0027ll need to register the extension first (naturally, same applies to the next test too)\n```suggestion\n  RtpHeaderExtensionMap extensions;\n  extensions.Register\u003cAudioLevelExtension\u003e(5);\n  RtpPacketReceived packet(\u0026extensions);\n  packet.SetExtension\u003cAudioLevelExtension\u003e(\n      AudioLevel(/*voice_activity\u003d*/true, /*level\u003d*/kValue));\n```\n\n(id of the extension doesn\u0027t matter for this test, just need to be valid - any number in range [1, 14] would do)",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 61
+      },
+      "revId": "263e3d44ed0949e3ffc1fb2cfc62d9414bd66e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7af4259_7be98808",
+        "filename": "api/rtp_packet_info_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-10T09:30:57Z",
+      "side": 1,
+      "message": "this expect assumes RtpPacketInfo and RtpPacketReceived uses the same defaults for unset fields. Better not to rely on that and validate just the field that is subject of this test.\n```suggestion\n  EXPECT_EQ(RtpPacketInfo(packet).audio_level(), kValue);\n```",
+      "revId": "263e3d44ed0949e3ffc1fb2cfc62d9414bd66e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
