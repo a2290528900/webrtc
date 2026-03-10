@@ -64,6 +64,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02b89e3_8311c62f",
+        "filename": "api/rtp_packet_info.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-03-10T18:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a25b27d2_1563cbf1",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 1
+      },
+      "revId": "263e3d44ed0949e3ffc1fb2cfc62d9414bd66e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21dea491_8e457fc3",
@@ -100,6 +124,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c557ad04_926f5633",
+        "filename": "api/rtp_packet_info_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-03-10T18:35:02Z",
+      "side": 1,
+      "message": "Removed the helper and moved everything into anonymous namespace.",
+      "parentUuid": "21dea491_8e457fc3",
+      "revId": "263e3d44ed0949e3ffc1fb2cfc62d9414bd66e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "01b247f2_c981821a",
         "filename": "api/rtp_packet_info_unittest.cc",
         "patchSetId": 7
@@ -111,6 +153,30 @@
       "writtenOn": "2026-03-10T09:30:57Z",
       "side": 1,
       "message": "May be test each property individually. Otherwise failure in this test is hard to read. It could become easier to read if you\u0027ll may RtpPacketInfo printable, but still might be easier to split this one. \n```suggestion\n  RtpPacketInfo rtp_packet_info(packet);\n  EXPECT_EQ(rtp_packet_info.ssrc(), kSsrc);\n  EXPECT_EQ(rtp_packet_info.sequence_number(), kSequenceNumber);\n  EXPECT_THAT(rtp_packet_info.csrcs(), ElementsAreArray(kCsrcs));\n  EXPECT_EQ(rtp_packet_info.timestamp(), kTimestamp);\n  EXPECT_EQ(rtp_packet_info.receive_time(), kArrivalTime);\n```",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 45
+      },
+      "revId": "263e3d44ed0949e3ffc1fb2cfc62d9414bd66e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c48b66a6_5ffb2d5a",
+        "filename": "api/rtp_packet_info_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-03-10T18:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01b247f2_c981821a",
       "range": {
         "startLine": 289,
         "startChar": 0,
@@ -144,6 +210,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca06a2e_6f2337f6",
+        "filename": "api/rtp_packet_info_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-03-10T18:35:02Z",
+      "side": 1,
+      "message": "Thanks for the tip! Done.",
+      "parentUuid": "5944e488_e8b52b33",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 61
+      },
+      "revId": "263e3d44ed0949e3ffc1fb2cfc62d9414bd66e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7af4259_7be98808",
@@ -157,6 +247,24 @@
       "writtenOn": "2026-03-10T09:30:57Z",
       "side": 1,
       "message": "this expect assumes RtpPacketInfo and RtpPacketReceived uses the same defaults for unset fields. Better not to rely on that and validate just the field that is subject of this test.\n```suggestion\n  EXPECT_EQ(RtpPacketInfo(packet).audio_level(), kValue);\n```",
+      "revId": "263e3d44ed0949e3ffc1fb2cfc62d9414bd66e10",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "031a77e2_1a75f5b8",
+        "filename": "api/rtp_packet_info_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-03-10T18:35:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7af4259_7be98808",
       "revId": "263e3d44ed0949e3ffc1fb2cfc62d9414bd66e10",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
