@@ -22,6 +22,30 @@
       },
       "revId": "7aa71b935a455f8cb437ad6b7f83936cf533aa13",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4988a74b_dd99ffde",
+        "filename": "rtc_tools/rtc_event_log_visualizer/main.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 5578
+      },
+      "writtenOn": "2026-03-11T16:15:32Z",
+      "side": 0,
+      "message": "Yes, at least in this cl. Maybe we can remove the logging and just rely on the simulation in a follow up cl.",
+      "parentUuid": "2a5c1d39_5f12ce3f",
+      "range": {
+        "startLine": 254,
+        "startChar": 9,
+        "endLine": 254,
+        "endChar": 31
+      },
+      "revId": "7aa71b935a455f8cb437ad6b7f83936cf533aa13",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
