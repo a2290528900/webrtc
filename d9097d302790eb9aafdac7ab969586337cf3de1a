@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "715d76d3_ec1c5c21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-11T09:27:07Z",
+      "side": 1,
+      "message": "+Per as 2nd reviewer with committer rights and api/ OWNER",
+      "revId": "d9097d302790eb9aafdac7ab969586337cf3de1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013c53de_a7b35de3",
+        "filename": "api/rtp_packet_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-11T09:27:07Z",
+      "side": 1,
+      "message": "this TODO can be attached to a webrtc issue instead\n```suggestion\n  // TODO: bugs.webrtc.org/42225366 - The constructor will be deprecated. Use\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 11,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "d9097d302790eb9aafdac7ab969586337cf3de1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0a238e_14a78e48",
+        "filename": "api/rtp_packet_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-11T09:27:07Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Operator_Overloading\n\n“Prefer to define non-modifying binary operators as non-member functions. If a binary operator is defined as a class member, implicit conversions will apply to the right-hand argument, but not the left-hand one. It will confuse your users if a + b compiles but b + a doesn\u0027t.”\n\n\n```suggestion\n.h\nclass RtpPacketInfo {\n public:\n  ...\n  friend bool operator\u003d\u003d(const RtpPacketInfo\u0026, const RtpPacketInfo\u0026);\n\n.cc\nbool operator\u003d\u003d(const RtpPacketInfo\u0026, const RtpPacketInfo\u0026) \u003d default;\n```\n\nif that fails to compile for some reason, try inlining:\n```\nclass RtpPacketInfo {\n public:\n  ...\n  friend bool operator\u003d\u003d(const RtpPacketInfo\u0026, const RtpPacketInfo\u0026) \u003d default;\n```",
+      "revId": "d9097d302790eb9aafdac7ab969586337cf3de1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
