@@ -92,6 +92,24 @@
       "parentUuid": "c3ff7560_c1a8b005",
       "revId": "d9097d302790eb9aafdac7ab969586337cf3de1a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "075b1313_31b83430",
+        "filename": "api/rtp_packet_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-03-11T16:09:55Z",
+      "side": 1,
+      "message": "The argument that we could avoid double declaration wins :-) I moved friend declarartion into the public section and removed double declaration.",
+      "parentUuid": "29751cc6_7e70a981",
+      "revId": "d9097d302790eb9aafdac7ab969586337cf3de1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
