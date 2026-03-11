@@ -16,6 +16,75 @@
       "message": "Please?",
       "revId": "3e1d0174a0021917e8e56756cc724a6b3d35242a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2cabf6b_73f50d4f",
+        "filename": "modules/congestion_controller/scream/delay_based_congestion_control.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-03-11T12:25:36Z",
+      "side": 1,
+      "message": "nit: Is there a specific reason for renaming to new_? Otherwise I\u0027d prefer just rtt_sample.",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "3e1d0174a0021917e8e56756cc724a6b3d35242a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99db60c1_3586596a",
+        "filename": "modules/congestion_controller/scream/delay_based_congestion_control.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-03-11T12:25:36Z",
+      "side": 1,
+      "message": "If there is at least one packet in the feedback then max should always be \u003e\u003d min, no? Can we remove Abs()?",
+      "range": {
+        "startLine": 75,
+        "startChar": 52,
+        "endLine": 75,
+        "endChar": 57
+      },
+      "revId": "3e1d0174a0021917e8e56756cc724a6b3d35242a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71891d2d_b0da9826",
+        "filename": "modules/congestion_controller/scream/delay_based_congestion_control.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-03-11T12:25:36Z",
+      "side": 1,
+      "message": "nit: Maybe move implementation to the cc file? Otherwise add a blank line between this and the next function?",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 51
+      },
+      "revId": "3e1d0174a0021917e8e56756cc724a6b3d35242a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
