@@ -46,6 +46,30 @@
       },
       "revId": "7aa71b935a455f8cb437ad6b7f83936cf533aa13",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d8f785_c86b17e8",
+        "filename": "rtc_tools/rtc_event_log_visualizer/main.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 5150
+      },
+      "writtenOn": "2026-03-11T17:27:36Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "4988a74b_dd99ffde",
+      "range": {
+        "startLine": 254,
+        "startChar": 9,
+        "endLine": 254,
+        "endChar": 31
+      },
+      "revId": "7aa71b935a455f8cb437ad6b7f83936cf533aa13",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
