@@ -56,6 +56,24 @@
       "message": "https://google.github.io/styleguide/cppguide.html#Operator_Overloading\n\n“Prefer to define non-modifying binary operators as non-member functions. If a binary operator is defined as a class member, implicit conversions will apply to the right-hand argument, but not the left-hand one. It will confuse your users if a + b compiles but b + a doesn\u0027t.”\n\n\n```suggestion\n.h\nclass RtpPacketInfo {\n public:\n  ...\n  friend bool operator\u003d\u003d(const RtpPacketInfo\u0026, const RtpPacketInfo\u0026);\n\n.cc\nbool operator\u003d\u003d(const RtpPacketInfo\u0026, const RtpPacketInfo\u0026) \u003d default;\n```\n\nif that fails to compile for some reason, try inlining:\n```\nclass RtpPacketInfo {\n public:\n  ...\n  friend bool operator\u003d\u003d(const RtpPacketInfo\u0026, const RtpPacketInfo\u0026) \u003d default;\n```",
       "revId": "d9097d302790eb9aafdac7ab969586337cf3de1a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ff7560_c1a8b005",
+        "filename": "api/rtp_packet_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 19934
+      },
+      "writtenOn": "2026-03-11T15:48:11Z",
+      "side": 1,
+      "message": "Done.\n\nSorry, I misunderstand your previous comment regarding the friends and public section.\n\nI revert the changes but kept friend declaration in the private section. It\u0027s not part of the class interface and the friend declaration is a part of comparator implementation details. Therefore, it\u0027s not what the users of the class and comparator have to know. Unless we have a guideline that forces us to put friend declarations into public sections.",
+      "parentUuid": "4c0a238e_14a78e48",
+      "revId": "d9097d302790eb9aafdac7ab969586337cf3de1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
