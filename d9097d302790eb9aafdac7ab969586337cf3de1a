@@ -74,6 +74,24 @@
       "parentUuid": "4c0a238e_14a78e48",
       "revId": "d9097d302790eb9aafdac7ab969586337cf3de1a",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29751cc6_7e70a981",
+        "filename": "api/rtp_packet_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-11T15:57:13Z",
+      "side": 1,
+      "message": "friend declaration is another way of declaring 2-parameter operator with additional property that implementation is allowed to access private members.\n\nThe fact that implementation is allowed to access private members might be implementation detail, but existence of the comparision is part of the public api.\n\nMy suggestion was to avoid double declaration, but that is not important.\n\n(Personally I prefer to declare such comparision operator as friend within public section of the class even when it doesn\u0027t need to access to the private members.\nSuch operator easier to spot in the public section than as a free function below class declaration and below the private section)",
+      "parentUuid": "c3ff7560_c1a8b005",
+      "revId": "d9097d302790eb9aafdac7ab969586337cf3de1a",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
