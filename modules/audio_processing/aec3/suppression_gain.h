@@ -27,6 +27,7 @@
 #include "modules/audio_processing/aec3/nearend_detector.h"
 #include "modules/audio_processing/aec3/render_signal_analyzer.h"
 #include "modules/audio_processing/logging/apm_data_dumper.h"
+#include "rtc_base/gtest_prod_util.h"
 
 namespace webrtc {
 
@@ -42,6 +43,7 @@ class SuppressionGain {
   SuppressionGain& operator=(const SuppressionGain&) = delete;
 
   void GetGain(
+      const EchoCanceller3Config& config,
       ArrayView<const std::array<float, kFftLengthBy2Plus1>> nearend_spectrum,
       ArrayView<const std::array<float, kFftLengthBy2Plus1>> echo_spectrum,
       ArrayView<const std::array<float, kFftLengthBy2Plus1>>
@@ -65,8 +67,13 @@ class SuppressionGain {
   void SetInitialState(bool state);
 
  private:
-  // Computes the gain to apply for the bands beyond the first band.
+  FRIEND_TEST_ALL_PREFIXES(SuppressionGainTest, UpdateStateDependingOnConfig);
+
+  // Updates the internal state, e.g. sizes and parameters, if the config
+  // changes.
+  void UpdateStateDependingOnConfig(const EchoCanceller3Config& config);
   float UpperBandsGain(
+      const EchoCanceller3Config& config,
       ArrayView<const std::array<float, kFftLengthBy2Plus1>> echo_spectrum,
       ArrayView<const std::array<float, kFftLengthBy2Plus1>>
           comfort_noise_spectrum,
@@ -75,12 +82,17 @@ class SuppressionGain {
       const Block& render,
       const std::array<float, kFftLengthBy2Plus1>& low_band_gain) const;
 
-  void GainToNoAudibleEcho(const std::array<float, kFftLengthBy2Plus1>& nearend,
+  struct GainParameters;
+
+  void GainToNoAudibleEcho(const GainParameters& nearend_params,
+                           const GainParameters& normal_params,
+                           const std::array<float, kFftLengthBy2Plus1>& nearend,
                            const std::array<float, kFftLengthBy2Plus1>& echo,
                            const std::array<float, kFftLengthBy2Plus1>& masker,
                            std::array<float, kFftLengthBy2Plus1>* gain) const;
 
   void LowerBandGain(
+      const EchoCanceller3Config& config,
       bool stationary_with_low_power,
       const AecState& aec_state,
       ArrayView<const std::array<float, kFftLengthBy2Plus1>> suppressor_input,
@@ -89,14 +101,20 @@ class SuppressionGain {
       bool clock_drift,
       std::array<float, kFftLengthBy2Plus1>* gain);
 
-  void GetMinGain(ArrayView<const float> weighted_residual_echo,
+  void GetMinGain(const EchoCanceller3Config& config,
+                  const GainParameters& nearend_params,
+                  const GainParameters& normal_params,
+                  ArrayView<const float> weighted_residual_echo,
                   ArrayView<const float> last_nearend,
                   ArrayView<const float> last_echo,
                   bool low_noise_render,
                   bool saturated_echo,
                   ArrayView<float> min_gain) const;
 
-  void GetMaxGain(ArrayView<float> max_gain) const;
+  void GetMaxGain(float floor_first_increase,
+                  const GainParameters& nearend_params,
+                  const GainParameters& normal_params,
+                  ArrayView<float> max_gain) const;
 
   class LowNoiseRenderDetector {
    public:
@@ -121,22 +139,22 @@ class SuppressionGain {
   static std::atomic<int> instance_count_;
   std::unique_ptr<ApmDataDumper> data_dumper_;
   const Aec3Optimization optimization_;
-  const EchoCanceller3Config config_;
   const size_t num_capture_channels_;
-  const int state_change_duration_blocks_;
   std::array<float, kFftLengthBy2Plus1> last_gain_;
   std::vector<std::array<float, kFftLengthBy2Plus1>> last_nearend_;
   std::vector<std::array<float, kFftLengthBy2Plus1>> last_echo_;
   LowNoiseRenderDetector low_render_detector_;
   bool initial_state_ = true;
-  int initial_state_change_counter_ = 0;
   std::vector<aec3::MovingAverage> nearend_smoothers_;
-  const GainParameters nearend_params_;
-  const GainParameters normal_params_;
-  // Determines if the dominant nearend detector uses the unbounded residual
-  // echo spectrum.
-  const bool use_unbounded_echo_spectrum_;
   std::unique_ptr<NearendDetector> dominant_nearend_detector_;
+  bool use_subband_nearend_detection_;
+
+  std::optional<GainParameters> nearend_params_;
+  std::optional<GainParameters> normal_params_;
+  std::optional<EchoCanceller3Config::Suppressor::Tuning> last_nearend_tuning_;
+  std::optional<EchoCanceller3Config::Suppressor::Tuning> last_normal_tuning_;
+  int last_lf_band_ = -1;
+  int first_hf_band_ = -1;
 };
 
 }  // namespace webrtc

@@ -31,10 +31,15 @@ class MovingAverage {
   // result in output.
   void Average(ArrayView<const float> input, ArrayView<float> output);
 
+  size_t Size() const { return mem_len_; }
+
+  // Resets the average memory to be of the new size mem_len.
+  void ResetSize(size_t mem_len);
+
  private:
   const size_t num_elem_;
-  const size_t mem_len_;
-  const float scaling_;
+  size_t mem_len_;
+  float scaling_;
   std::vector<float> memory_;
   size_t mem_index_;
 };

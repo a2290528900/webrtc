@@ -1195,10 +1195,16 @@ TEST(EchoCanceller3, InjectedNeuralResidualEchoEstimatorIsUsed) {
       return EchoCanceller3Config();
     }
 
+    EchoCanceller3Config AdjustConfig(
+        const EchoCanceller3Config& config) const override {
+      return config;
+    }
+
     MOCK_METHOD(void, Reset, (), (override));
 
    private:
     bool residual_echo_estimate_requested_ = false;
+    EchoCanceller3Config config_;
   };
 
   constexpr int kSampleRateHz = 16000;
