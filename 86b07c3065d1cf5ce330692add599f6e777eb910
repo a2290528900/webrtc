@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed44fd7_d20c81c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-12T12:43:03Z",
+      "side": 1,
+      "message": "The added test (test for stability when the field trial is passed) wasn\u0027t properly vetted for the internal compile. Deleted it and will revisit in a future CL.",
+      "revId": "86b07c3065d1cf5ce330692add599f6e777eb910",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
