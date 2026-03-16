@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f094b8b3_97ad322c",
+        "filename": "modules/desktop_capture/win/dxgi_desktop_frame.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2026-03-16T04:54:45Z",
+      "side": 1,
+      "message": "If you cannot gurantee the release of the texture is within the same thread that creates it, you\u0027ll need to make sure Com initialization with MTA.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3670df3_5f3d727b",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2026-03-16T04:54:45Z",
+      "side": 1,
+      "message": "I feel this is a critical issue blocking the feature to be enabled. Add a TODO here pls.",
+      "range": {
+        "startLine": 826,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 54
+      },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
