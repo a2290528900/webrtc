@@ -23,7 +23,6 @@
 #include <utility>
 #include <vector>
 
-#include "api/field_trials.h"
 #include "api/field_trials_view.h"
 #include "api/rtc_event_log/rtc_event.h"
 #include "api/rtc_event_log/rtc_event_log.h"
