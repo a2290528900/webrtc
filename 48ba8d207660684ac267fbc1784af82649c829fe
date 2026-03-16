@@ -45,6 +45,30 @@
       },
       "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0513bbdc_d27ee37f",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2026-03-16T05:35:19Z",
+      "side": 1,
+      "message": "If WGC automatically throttle FrameArrived event to send frame only when there is an update of screen content., LGTM with this.",
+      "parentUuid": "d3670df3_5f3d727b",
+      "range": {
+        "startLine": 826,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 54
+      },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
