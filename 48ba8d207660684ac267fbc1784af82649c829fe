@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "013dff35_f7d0fbc6",
+        "filename": "modules/desktop_capture/win/dxgi_desktop_frame.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-16T08:29:27Z",
+      "side": 1,
+      "message": "The release of `IDirect3D11CaptureFrame` is guaranteed to happen on the same sequence as its creation. Both `ProcessFrame()` and `ProcessTexture()` are guarded by `RTC_DCHECK_RUN_ON(\u0026sequence_checker_)`.",
+      "parentUuid": "f094b8b3_97ad322c",
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3670df3_5f3d727b",
         "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
         "patchSetId": 13
