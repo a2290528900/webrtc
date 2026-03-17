@@ -183,6 +183,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17bb33cc_58476c1e",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-03-17T10:13:26Z",
+      "side": 1,
+      "message": "0hz support is an essential part that we want to maintain. It essentially avoids sending captured frames when there is no change since the last captured frame and it saves lots of resources.\n\nUsing https://henrik-and.github.io/gdm/ is one way to verify that the captured rate is ~1 FPS when capturing a static window or an empty second screen. Start moving the window and the rate should go up in the demo as a result.\n\nAs @ilnik@chromium.org states, the exact method how 0Hz is accomplished depends on the Windows version.\n\nWhat matters is that the functionality is maintained and not broken by this change.",
+      "parentUuid": "c9671f5e_e0e22429",
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3670df3_5f3d727b",
         "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
         "patchSetId": 13
