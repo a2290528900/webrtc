@@ -60,6 +60,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e880b45_86f15dd9",
+        "filename": "modules/desktop_capture/desktop_frame_texture.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-17T16:25:58Z",
+      "side": 1,
+      "message": "NIT: Typically we\u0027d expect class names and file names to match.",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982adbd1_5cc55daf",
+        "filename": "modules/desktop_capture/desktop_frame_texture.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-17T16:25:58Z",
+      "side": 1,
+      "message": "Probably worth a comment here",
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea892c8_8c21e883",
+        "filename": "modules/desktop_capture/desktop_frame_texture.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-17T16:25:58Z",
+      "side": 1,
+      "message": "I don\u0027t believe WebRTC overrides this guidance, but perhaps @ilnik@webrtc.org or someone can correct me: https://source.chromium.org/chromium/chromium/src/+/main:styleguide/c++/defining_compile_time_const.md\n\nStates that best practice here would be for this to be `static constexpr Handle kInvalidHandle \u003d foo`, based on the definition I see in the .cc file, probably worth just merging into the #if/#else blocks to do the definition.",
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f094b8b3_97ad322c",
         "filename": "modules/desktop_capture/win/dxgi_desktop_frame.cc",
         "patchSetId": 13
@@ -118,6 +175,52 @@
         "startChar": 0,
         "endLine": 44,
         "endChar": 36
+      },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a60e6e8_5aa9bea3",
+        "filename": "modules/desktop_capture/win/dxgi_desktop_frame.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-17T16:25:58Z",
+      "side": 1,
+      "message": "I think this needs the include for FrameTexture in this file as well due to the Include What You Use policy.",
+      "range": {
+        "startLine": 45,
+        "startChar": 18,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826dad21_6162934d",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-17T16:25:58Z",
+      "side": 1,
+      "message": "Given you\u0027re not logging anything, you can probably just return cursor_enabled ?",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 204,
+        "endChar": 24
       },
       "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
@@ -260,6 +363,30 @@
       "side": 1,
       "message": "It appears that it happens on newer version of windows: https://source.chromium.org/chromium/chromium/src/+/main:third_party/webrtc/modules/desktop_capture/win/wgc_capture_session.cc;l\u003d135;drc\u003d7de2447ebdf115f1437bfd5df87cc8362cd31860\n\nBut that was confirmed for non texture frames. It needs to be doublechecked if it works with textures.\n\nAlso this version then has to be a requirement to allow using textures in WGC.",
       "parentUuid": "0513bbdc_d27ee37f",
+      "range": {
+        "startLine": 826,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 54
+      },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccab2b7a_90fed0d9",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-17T16:25:58Z",
+      "side": 1,
+      "message": "+1 To Ilya\u0027s comment and unmarking resolved to ensure this isn\u0027t missed.",
+      "parentUuid": "fcac51e6_c4da5898",
       "range": {
         "startLine": 826,
         "startChar": 0,
