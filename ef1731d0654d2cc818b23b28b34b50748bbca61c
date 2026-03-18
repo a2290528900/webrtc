@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e49efca_b7ea89b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-18T07:54:04Z",
+      "side": 1,
+      "message": "Basically reasonable (I assume any returned values in the return lambda would be carried as captured variables).",
+      "revId": "ef1731d0654d2cc818b23b28b34b50748bbca61c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0743701_e15bcc82",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-18T07:54:04Z",
+      "side": 1,
+      "message": "If only one of these is going to be valid for any specific instance, should this be a std::variant? Switching on the type would seem to make the code clearer.",
+      "revId": "ef1731d0654d2cc818b23b28b34b50748bbca61c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
