@@ -33,6 +33,24 @@
       "message": "If only one of these is going to be valid for any specific instance, should this be a std::variant? Switching on the type would seem to make the code clearer.",
       "revId": "ef1731d0654d2cc818b23b28b34b50748bbca61c",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f3fa814_2a396b15",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-03-18T18:47:33Z",
+      "side": 1,
+      "message": "Great point+idea. I\u0027ll bundle that change with one of the upcoming changes. Since I\u0027m moving the class to new files I can add that change.",
+      "parentUuid": "c0743701_e15bcc82",
+      "revId": "ef1731d0654d2cc818b23b28b34b50748bbca61c",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
