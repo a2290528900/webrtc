@@ -611,6 +611,30 @@
       },
       "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3644f4f2_4c501343",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-03-18T08:54:46Z",
+      "side": 1,
+      "message": "Can you add comments which explains the flow how how 0Hz is supported under WebRtcAllowWgcUsingTexture. We now have three different paths. Is the new path OS-version dependent?",
+      "parentUuid": "4d6c5061_74e62926",
+      "range": {
+        "startLine": 826,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 54
+      },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
