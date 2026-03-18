@@ -35,6 +35,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d120d291_3657c86a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-18T06:58:16Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromium/src/+/7660639 (also mentioned by Jianlin in his patchset-level comment). The `data()` being nullptr is intentional — consumers check `texture()` first and use the GPU handle directly, falling back to `data()` only when texture is not available.",
+      "parentUuid": "88799b61_283a3d00",
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e29d74be_2af59a86",
@@ -54,6 +72,24 @@
         "endLine": 11,
         "endChar": 53
       },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "519cf9f6_aa0529a0",
+        "filename": "modules/desktop_capture/desktop_frame_texture.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-18T06:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e29d74be_2af59a86",
       "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -81,6 +117,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f33102_8109dd61",
+        "filename": "modules/desktop_capture/desktop_frame_texture.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-18T06:58:16Z",
+      "side": 1,
+      "message": "Done. This should be a leftover when I rename the class.",
+      "parentUuid": "5e880b45_86f15dd9",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "982adbd1_5cc55daf",
@@ -98,6 +158,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9108097b_ac3964ae",
+        "filename": "modules/desktop_capture/desktop_frame_texture.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-18T06:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "982adbd1_5cc55daf",
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ea892c8_8c21e883",
@@ -111,6 +189,24 @@
       "writtenOn": "2026-03-17T16:25:58Z",
       "side": 1,
       "message": "I don\u0027t believe WebRTC overrides this guidance, but perhaps @ilnik@webrtc.org or someone can correct me: https://source.chromium.org/chromium/chromium/src/+/main:styleguide/c++/defining_compile_time_const.md\n\nStates that best practice here would be for this to be `static constexpr Handle kInvalidHandle \u003d foo`, based on the definition I see in the .cc file, probably worth just merging into the #if/#else blocks to do the definition.",
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1fcfb9_310c59fc",
+        "filename": "modules/desktop_capture/desktop_frame_texture.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-18T06:58:16Z",
+      "side": 1,
+      "message": "Done. Using `nullptr` instead of `INVALID_HANDLE_VALUE` on Windows, to save an include, referring to `core_audio_utility_win`.",
+      "parentUuid": "5ea892c8_8c21e883",
       "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -203,6 +299,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b9d6ec0_dc3aa7fd",
+        "filename": "modules/desktop_capture/win/dxgi_desktop_frame.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-18T06:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a60e6e8_5aa9bea3",
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "826dad21_6162934d",
@@ -226,6 +340,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0329bbd1_dd6ceb8a",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-18T06:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "826dad21_6162934d",
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85f33bf3_a1ecd3fb",
@@ -245,6 +377,24 @@
         "endLine": 328,
         "endChar": 50
       },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec536645_dab9d14e",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-18T06:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85f33bf3_a1ecd3fb",
       "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -298,6 +448,24 @@
       "side": 1,
       "message": "0hz support is an essential part that we want to maintain. It essentially avoids sending captured frames when there is no change since the last captured frame and it saves lots of resources.\n\nUsing https://henrik-and.github.io/gdm/ is one way to verify that the captured rate is ~1 FPS when capturing a static window or an empty second screen. Start moving the window and the rate should go up in the demo as a result.\n\nAs @ilnik@chromium.org states, the exact method how 0Hz is accomplished depends on the Windows version.\n\nWhat matters is that the functionality is maintained and not broken by this change.",
       "parentUuid": "c9671f5e_e0e22429",
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41fa14e9_c249eebb",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-18T06:58:16Z",
+      "side": 1,
+      "message": "Using textures now requires `DoesWgcSkipStaticFrames()`, when WGC natively handles 0Hz by not delivering static frames.",
+      "parentUuid": "17bb33cc_58476c1e",
       "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -387,6 +555,30 @@
       "side": 1,
       "message": "+1 To Ilya\u0027s comment and unmarking resolved to ensure this isn\u0027t missed.",
       "parentUuid": "fcac51e6_c4da5898",
+      "range": {
+        "startLine": 826,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 54
+      },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc0a5c5_1d7a98c6",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-18T06:58:16Z",
+      "side": 1,
+      "message": "Added `DoesWgcSkipStaticFrames()` for using textures. \n\n\u003e But that was confirmed for non texture frames. It needs to be doublechecked if it works with textures.\n\nI don\u0027t see WGC know whether we are using textures. I have checked it on my dev machine(25H2) which works fine. @jianlin.qiu@intel.com can help doublechecking.",
+      "parentUuid": "ccab2b7a_90fed0d9",
       "range": {
         "startLine": 826,
         "startChar": 0,
