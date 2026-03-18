@@ -587,6 +587,30 @@
       },
       "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6c5061_74e62926",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 18005
+      },
+      "writtenOn": "2026-03-18T08:50:54Z",
+      "side": 1,
+      "message": "I don\u0027t see issue with 0Hz, after applying this CL onto WebRTC repo, and apply https://chromium-review.googlesource.com/c/chromium/src/+/7660639 onto Chromium repo.\n\nTested with both Window sharing and screen sharing using https://henrik-and.github.io/gdm/, with Chromium started with \"--enable-features\u003dD3D12VideoEncodeAccelerator,D3D12VideoDecoder,WebRtcAllowWgcUsingTexture,D3D12SharedImageEncode --disable-features\u003dBreakoutBoxConversionWithoutSinkSignal\"",
+      "parentUuid": "5cc0a5c5_1d7a98c6",
+      "range": {
+        "startLine": 826,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 54
+      },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
