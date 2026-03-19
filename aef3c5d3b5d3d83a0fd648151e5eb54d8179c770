@@ -22,6 +22,24 @@
       },
       "revId": "aef3c5d3b5d3d83a0fd648151e5eb54d8179c770",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcff474_0c19c222",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-19T07:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06ff7c34_a497e48e",
+      "revId": "aef3c5d3b5d3d83a0fd648151e5eb54d8179c770",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }

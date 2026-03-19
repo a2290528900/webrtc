@@ -695,6 +695,30 @@
       },
       "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffabbf26_246dc4f7",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-19T07:06:02Z",
+      "side": 1,
+      "message": "\u003e Can you add comments which explains the flow how how 0Hz is supported under WebRtcAllowWgcUsingTexture. We now have three different paths. Is the new path OS-version dependent?\n\nDone:\n```\n  // We use ProcessTexture() only when WGC supports skipping static frames\n  // (Windows 11 24H2+), so we can directly mark the whole frame as damaged\n  // without doing any content comparison.\n```\nThe non-texture paths are not affected.\n\n\u003e Did you check locally what with the WgcSkipStaticFrames() on, you don\u0027t get 30fps while capturing completely static window? It should drop to 0-1 fps.\n\nThis is exactly what I (and Jianlin, as I suppose) have confirmed.",
+      "parentUuid": "f7596c5c_fb8fe872",
+      "range": {
+        "startLine": 826,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 54
+      },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
