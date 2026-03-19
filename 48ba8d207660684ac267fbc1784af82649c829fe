@@ -229,6 +229,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9f6720_0390c7df",
+        "filename": "modules/desktop_capture/desktop_frame_texture.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 18474
+      },
+      "writtenOn": "2026-03-19T16:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d1fcfb9_310c59fc",
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f094b8b3_97ad322c",
