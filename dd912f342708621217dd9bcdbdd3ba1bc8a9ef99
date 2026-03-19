@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d41ee8_52d88382",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-03-19T09:32:30Z",
+      "side": 1,
+      "message": "What about all these methods making use of data(), are we sure they\u0027re never used with the textures? At least we should (D)CHECK data is valid before computing bad offsets from nullptr.\n\nFeels to me data organization should ideally be part of the implementor class \u0026 the methods be virtual. Perhaps add a TODO on this?",
+      "range": {
+        "startLine": 138,
+        "startChar": 23,
+        "endLine": 138,
+        "endChar": 40
+      },
+      "revId": "dd912f342708621217dd9bcdbdd3ba1bc8a9ef99",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38bff3b0_cbc522aa",
+        "filename": "modules/desktop_capture/desktop_frame_texture_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-03-19T09:32:30Z",
+      "side": 1,
+      "message": "Consider using the non-deprecated constructor and also consider providing a frame which doesn\u0027t set data() like mentioned DXGI frame doesn\u0027t.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "dd912f342708621217dd9bcdbdd3ba1bc8a9ef99",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a998123a_d0697299",
+        "filename": "modules/desktop_capture/desktop_frame_texture_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-03-19T09:32:30Z",
+      "side": 1,
+      "message": "How does this test test what happens when data() is nullptr? Maybe the comment was meant to be a todo?",
+      "range": {
+        "startLine": 90,
+        "startChar": 55,
+        "endLine": 91,
+        "endChar": 34
+      },
+      "revId": "dd912f342708621217dd9bcdbdd3ba1bc8a9ef99",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57841a7_d3768c79",
+        "filename": "modules/desktop_capture/win/dxgi_desktop_frame.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-03-19T09:32:30Z",
+      "side": 1,
+      "message": "Use non-deprecated constructor.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "dd912f342708621217dd9bcdbdd3ba1bc8a9ef99",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778b7fd8_35b79919",
+        "filename": "modules/desktop_capture/win/dxgi_desktop_frame.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 9515
+      },
+      "writtenOn": "2026-03-19T09:32:30Z",
+      "side": 1,
+      "message": "I don\u0027t see write refs to this member, use const?",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "dd912f342708621217dd9bcdbdd3ba1bc8a9ef99",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
