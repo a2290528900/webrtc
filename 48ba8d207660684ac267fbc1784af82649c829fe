@@ -719,6 +719,30 @@
       },
       "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a67c0b_2ab5aa00",
+        "filename": "modules/desktop_capture/win/wgc_capture_session.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 9944
+      },
+      "writtenOn": "2026-03-19T11:08:37Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "ffabbf26_246dc4f7",
+      "range": {
+        "startLine": 826,
+        "startChar": 0,
+        "endLine": 828,
+        "endChar": 54
+      },
+      "revId": "48ba8d207660684ac267fbc1784af82649c829fe",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
