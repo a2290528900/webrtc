@@ -34,6 +34,24 @@
       "parentUuid": "a22c3c29_a2de2c6b",
       "revId": "bf1229c0a224f2f0ae4c228887f34b518bc1f95e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8011ece6_3c4f3129",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-03-20T13:35:26Z",
+      "side": 1,
+      "message": "nearby needs to be rolled in chromium before this can land (https://crrev.com/c/7687090)",
+      "parentUuid": "63f53c33_88704723",
+      "revId": "bf1229c0a224f2f0ae4c228887f34b518bc1f95e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
