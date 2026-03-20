@@ -16,6 +16,24 @@
       "message": "Be careful with this one. It\u0027s being used as a \"load everything webrtc related\" target in internal builds. Ideally, I\u0027d like to nuke the whole thing, but that will take considerable care \u0026 feeding, I think (starting out with removing the dependencies that are using it to depend on the doubly-declared .h files).\n\nstarted a bot run to see what happens to it.",
       "revId": "bf1229c0a224f2f0ae4c228887f34b518bc1f95e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f53c33_88704723",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-03-20T04:14:28Z",
+      "side": 1,
+      "message": "bot is green alright (spent a bit of time cleaning up the target in internal builds)",
+      "parentUuid": "a22c3c29_a2de2c6b",
+      "revId": "bf1229c0a224f2f0ae4c228887f34b518bc1f95e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
