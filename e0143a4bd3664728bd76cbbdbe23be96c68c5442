@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eae1e08_48d6b15e",
+        "filename": "pc/sdp_offer_answer_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 7755
+      },
+      "writtenOn": "2026-03-20T16:45:45Z",
+      "side": 1,
+      "message": "```suggestion\n  EXPECT_THAT(transceiver-\u003esender()-\u003eGetParameters().encodings, SizeIs(3));\n```\n(maybe ::testing::SizeIs)",
+      "revId": "e0143a4bd3664728bd76cbbdbe23be96c68c5442",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
