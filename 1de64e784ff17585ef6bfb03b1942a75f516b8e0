@@ -22,6 +22,46 @@
       },
       "revId": "1de64e784ff17585ef6bfb03b1942a75f516b8e0",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f78cf4e_0c9daf65",
+        "filename": "modules/desktop_capture/desktop_frame.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-03-20T09:14:43Z",
+      "side": 1,
+      "message": "Can we add a brief comment noting that data() can be nullptr for texture-backed frames?",
+      "revId": "1de64e784ff17585ef6bfb03b1942a75f516b8e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed67784_db58979f",
+        "filename": "modules/desktop_capture/win/dxgi_desktop_frame.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 5091
+      },
+      "writtenOn": "2026-03-20T09:14:43Z",
+      "side": 1,
+      "message": "Why is WRITE needed?",
+      "range": {
+        "startLine": 76,
+        "startChar": 42,
+        "endLine": 76,
+        "endChar": 69
+      },
+      "revId": "1de64e784ff17585ef6bfb03b1942a75f516b8e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
