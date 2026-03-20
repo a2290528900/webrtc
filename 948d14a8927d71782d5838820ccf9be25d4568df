@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e2c2b8_bdffe6c6",
+        "filename": "modules/desktop_capture/desktop_frame.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-20T08:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77d41ee8_52d88382",
+      "range": {
+        "startLine": 138,
+        "startChar": 23,
+        "endLine": 138,
+        "endChar": 40
+      },
+      "revId": "948d14a8927d71782d5838820ccf9be25d4568df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc819065_ebc10fb3",
+        "filename": "modules/desktop_capture/desktop_frame_texture_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-20T08:24:56Z",
+      "side": 1,
+      "message": "Done. Removed the data pointer.",
+      "parentUuid": "38bff3b0_cbc522aa",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "948d14a8927d71782d5838820ccf9be25d4568df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd6b2886_bb5f05e8",
+        "filename": "modules/desktop_capture/desktop_frame_texture_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-20T08:24:56Z",
+      "side": 1,
+      "message": "Done. The test now actually uses a nullptr-data frame and verifies metadata operations work correctly.",
+      "parentUuid": "a998123a_d0697299",
+      "revId": "948d14a8927d71782d5838820ccf9be25d4568df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95bf5583_76764559",
+        "filename": "modules/desktop_capture/win/dxgi_desktop_frame.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-20T08:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a57841a7_d3768c79",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "948d14a8927d71782d5838820ccf9be25d4568df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90eb90c8_2ae7a887",
+        "filename": "modules/desktop_capture/win/dxgi_desktop_frame.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 20419
+      },
+      "writtenOn": "2026-03-20T08:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "778b7fd8_35b79919",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "948d14a8927d71782d5838820ccf9be25d4568df",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
