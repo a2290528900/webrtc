@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc0056d_5eed7980",
+        "filename": "modules/video_coding/video_codec_initializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-23T12:26:18Z",
+      "side": 1,
+      "message": "Should these constants (from api/video/video-codc_constants.h) be declared with a base type of size_t?",
+      "revId": "594d90271cec2da7772043528016e50bf4617372",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
