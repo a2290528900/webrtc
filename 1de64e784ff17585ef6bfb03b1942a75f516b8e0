@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a1126d4_fa217a89",
+        "filename": "modules/desktop_capture/desktop_frame.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 5634
+      },
+      "writtenOn": "2026-03-23T13:24:44Z",
+      "side": 1,
+      "message": "add absl_nullable annotation to call attention to the fact?",
+      "parentUuid": "1f78cf4e_0c9daf65",
+      "revId": "1de64e784ff17585ef6bfb03b1942a75f516b8e0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fed67784_db58979f",
         "filename": "modules/desktop_capture/win/dxgi_desktop_frame.cc",
         "patchSetId": 17
