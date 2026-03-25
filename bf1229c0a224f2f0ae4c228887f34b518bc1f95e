@@ -52,6 +52,24 @@
       "parentUuid": "63f53c33_88704723",
       "revId": "bf1229c0a224f2f0ae4c228887f34b518bc1f95e",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3279ee16_7b761185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-03-25T06:32:58Z",
+      "side": 1,
+      "message": "turns out the nearby roll is not needed\n\ncould you +1 again, i messed up the rebase :/",
+      "parentUuid": "8011ece6_3c4f3129",
+      "revId": "bf1229c0a224f2f0ae4c228887f34b518bc1f95e",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
