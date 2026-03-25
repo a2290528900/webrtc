@@ -13,8 +13,6 @@
 
 #include <vector>
 
-#include "rtc_base/gunit.h"
-
 #import "api/peerconnection/RTCIceServer+Private.h"
 #import "api/peerconnection/RTCIceServer.h"
 #import "helpers/NSString+StdString.h"

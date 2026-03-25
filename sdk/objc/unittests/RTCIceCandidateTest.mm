@@ -13,8 +13,6 @@
 
 #include <memory>
 
-#include "rtc_base/gunit.h"
-
 #import "api/peerconnection/RTCIceCandidate+Private.h"
 #import "api/peerconnection/RTCIceCandidate.h"
 #import "helpers/NSString+StdString.h"

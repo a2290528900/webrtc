@@ -12,7 +12,6 @@
 #import <XCTest/XCTest.h>
 
 #include "api/jsep.h"
-#include "rtc_base/gunit.h"
 
 #import "api/peerconnection/RTCSessionDescription+Private.h"
 #import "api/peerconnection/RTCSessionDescription.h"

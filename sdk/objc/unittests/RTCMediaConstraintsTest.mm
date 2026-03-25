@@ -13,8 +13,6 @@
 
 #include <memory>
 
-#include "rtc_base/gunit.h"
-
 #import "api/peerconnection/RTCMediaConstraints+Private.h"
 #import "api/peerconnection/RTCMediaConstraints.h"
 #import "helpers/NSString+StdString.h"

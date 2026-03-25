@@ -11,8 +11,6 @@
 #import <Foundation/Foundation.h>
 #import <OCMock/OCMock.h>
 
-#include "rtc_base/gunit.h"
-
 // Width and height don't play any role so lets use predefined values throughout
 // the tests.
 static const int kFormatWidth = 789;
