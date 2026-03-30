@@ -264,6 +264,30 @@
       },
       "revId": "4f65b2e49710e7bf0ca6decc84a3c6911cbf1fb2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92e6c6e_aff4f614",
+        "filename": "video/rtp_video_stream_receiver2.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 4009697
+      },
+      "writtenOn": "2026-03-30T04:08:51Z",
+      "side": 1,
+      "message": "You\u0027re right that RtpFrameReferenceFinder doesn\u0027t guarantee final ordering — true sort order is established in FrameBuffer. This CL is an incremental improvement: frames now have dependency information (frame_id, references) when they reach the transformer, which is closer to the spec than before. Full compliance would require moving the transform after FrameBuffer output, which involves changing the transformer interface from RtpFrameObject to EncodedFrame — a larger change that can be done as a follow-up.",
+      "parentUuid": "fd56bce0_d2597a74",
+      "range": {
+        "startLine": 981,
+        "startChar": 30,
+        "endLine": 981,
+        "endChar": 46
+      },
+      "revId": "4f65b2e49710e7bf0ca6decc84a3c6911cbf1fb2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
