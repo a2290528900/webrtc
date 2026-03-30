@@ -1,0 +1,390 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "977bf6e6_863b36d7",
+        "filename": "pc/rtp_transport.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-30T11:20:59Z",
+      "side": 1,
+      "message": "have you consider passing that boolean into RtpDemuxer itself?\n\nit might be simpler to handle it there rather than have not so trivial logic in the RtpTransport class.",
+      "range": {
+        "startLine": 344,
+        "startChar": 19,
+        "endLine": 344,
+        "endChar": 47
+      },
+      "revId": "9c93e4ea9e6270db3c6b54a4406905cb54c4475d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b114378f_791a92b9",
+        "filename": "pc/rtp_transport.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-30T11:20:59Z",
+      "side": 1,
+      "message": "consider unwind kv to use more descriptive names",
+      "range": {
+        "startLine": 347,
+        "startChar": 4,
+        "endLine": 347,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "dfb6b18c_39e18caa",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transport.cc",
+              "range": {
+                "startLine": 347,
+                "startChar": 0,
+                "endLine": 349,
+                "endChar": 0
+              },
+              "replacement": "    for (const auto\u0026 [sink, criteria] : sinks_) {\n      RtpDemuxerCriteria modified_criteria \u003d criteria;\n"
+            },
+            {
+              "path": "pc/rtp_transport.cc",
+              "range": {
+                "startLine": 352,
+                "startChar": 0,
+                "endLine": 354,
+                "endChar": 0
+              },
+              "replacement": "      rtp_demuxer_.RemoveSink(sink);\n      rtp_demuxer_.AddSink(modified_criteria, sink);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c93e4ea9e6270db3c6b54a4406905cb54c4475d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6bf8be_7f3a56dc",
+        "filename": "pc/rtp_transport.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-30T11:20:59Z",
+      "side": 1,
+      "message": "can you avoid redundant lookup here?\n\n`sinks_[sink] \u003d criteria;`\n\n(or does that require to change RtpDemuxerCriteria to be assignable?)",
+      "range": {
+        "startLine": 371,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 48
+      },
+      "revId": "9c93e4ea9e6270db3c6b54a4406905cb54c4475d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075f52db_57f0d379",
+        "filename": "pc/rtp_transport.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-30T11:20:59Z",
+      "side": 1,
+      "message": "http://go/totw/238\n“Avoid std::make_pair”",
+      "range": {
+        "startLine": 372,
+        "startChar": 16,
+        "endLine": 372,
+        "endChar": 30
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ecfc9cca_afd2e7fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transport.cc",
+              "range": {
+                "startLine": 372,
+                "startChar": 0,
+                "endLine": 373,
+                "endChar": 0
+              },
+              "replacement": "  sinks_.insert({sink, criteria});\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c93e4ea9e6270db3c6b54a4406905cb54c4475d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffccffde_80b8a577",
+        "filename": "pc/rtp_transport.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-30T11:20:59Z",
+      "side": 1,
+      "message": "http://go/totw/183\n\n“absl::flat_hash_map is a good choice of map for most situations, and should be considered the default option.”",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "50fd7bab_cfea2e58",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/rtp_transport.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/container/flat_hash_map.h\"\n"
+            },
+            {
+              "path": "pc/rtp_transport.h",
+              "range": {
+                "startLine": 172,
+                "startChar": 0,
+                "endLine": 173,
+                "endChar": 0
+              },
+              "replacement": "  absl::flat_hash_map\u003cRtpPacketSinkInterface*, RtpDemuxerCriteria\u003e sinks_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c93e4ea9e6270db3c6b54a4406905cb54c4475d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5935c4fd_47d9e2d2",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5931,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-30T11:20:59Z",
+      "side": 1,
+      "message": "consider auto capture: \u0027\u0026\u0027\n\nwith BlockingCall lambda can\u0027t escape the current scope.\n\ngo/c-readability-advice#explicit-vs-implicit-lambda-capture-clauses",
+      "range": {
+        "startLine": 5931,
+        "startChar": 7,
+        "endLine": 5931,
+        "endChar": 67
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e0fbd5c5_fa5638d4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 5931,
+                "startChar": 0,
+                "endLine": 5932,
+                "endChar": 0
+              },
+              "replacement": "      [\u0026]() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c93e4ea9e6270db3c6b54a4406905cb54c4475d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aaa400c_788f620c",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5932,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-30T11:20:59Z",
+      "side": 1,
+      "message": "please write type here",
+      "range": {
+        "startLine": 5932,
+        "startChar": 8,
+        "endLine": 5932,
+        "endChar": 12
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a6466938_85dd05c0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 5932,
+                "startChar": 0,
+                "endLine": 5933,
+                "endChar": 0
+              },
+              "replacement": "        JsepTransportController* transport_controller \u003d\n            pc_-\u003etransport_controller_n();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c93e4ea9e6270db3c6b54a4406905cb54c4475d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32ec54bc_26a6be02",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5933,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-30T11:20:59Z",
+      "side": 1,
+      "message": "`it` is not iterator.\nbut you can unwind the pair right away giving more descriptive names.",
+      "range": {
+        "startLine": 5933,
+        "startChar": 13,
+        "endLine": 5933,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f7a6f195_5f45a3a2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 5933,
+                "startChar": 0,
+                "endLine": 5935,
+                "endChar": 0
+              },
+              "replacement": "        for (const auto\u0026 [pt_demux_enabled, mid] : transports_to_update) {\n          auto rtp_transport \u003d transport_controller-\u003eGetRtpTransport(mid);\n"
+            },
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 5936,
+                "startChar": 0,
+                "endLine": 5937,
+                "endChar": 0
+              },
+              "replacement": "            rtp_transport-\u003eSetActivePayloadTypeDemuxing(pt_demux_enabled);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c93e4ea9e6270db3c6b54a4406905cb54c4475d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21501b88_599f5487",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5934,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-30T11:20:59Z",
+      "side": 1,
+      "message": "spell out the type instead of using \u0027auto\u0027 here",
+      "range": {
+        "startLine": 5934,
+        "startChar": 10,
+        "endLine": 5934,
+        "endChar": 14
+      },
+      "revId": "9c93e4ea9e6270db3c6b54a4406905cb54c4475d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635c58d0_824ef2ae",
+        "filename": "pc/sdp_offer_answer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5935,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-03-30T11:20:59Z",
+      "side": 1,
+      "message": "avoid implicit conversion too bool\nhttps://abseil.io/tips/141",
+      "range": {
+        "startLine": 5935,
+        "startChar": 14,
+        "endLine": 5935,
+        "endChar": 27
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "666fffbb_56a927e5",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "pc/sdp_offer_answer.cc",
+              "range": {
+                "startLine": 5935,
+                "startChar": 0,
+                "endLine": 5936,
+                "endChar": 0
+              },
+              "replacement": "          if (rtp_transport !\u003d nullptr) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "9c93e4ea9e6270db3c6b54a4406905cb54c4475d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
