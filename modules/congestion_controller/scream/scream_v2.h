@@ -114,6 +114,8 @@ class ScreamV2 {
   }
 
  private:
+  // Returns true if the feedback is valid and should be processed.
+  bool IsFeedbackValid(const TransportPacketsFeedback& msg) const;
   void UpdateL4SAlpha(const TransportPacketsFeedback& msg);
   void UpdateRefWindow(const TransportPacketsFeedback& msg);
   void UpdateFeedbackHoldTime(const TransportPacketsFeedback& msg);

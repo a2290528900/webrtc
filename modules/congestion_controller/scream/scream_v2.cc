@@ -87,6 +87,9 @@ void ScreamV2::OnPacketSent(DataSize data_in_flight) {
 }
 
 void ScreamV2::OnTransportPacketsFeedback(const TransportPacketsFeedback& msg) {
+  if (!IsFeedbackValid(msg)) {
+    return;
+  }
   max_data_in_flight_this_rtt_ =
       std::max(max_data_in_flight_this_rtt_, msg.data_in_flight);
 
@@ -118,6 +121,19 @@ void ScreamV2::OnTransportPacketsFeedback(const TransportPacketsFeedback& msg) {
     max_data_in_flight_prev_rtt_ = max_data_in_flight_this_rtt_;
     max_data_in_flight_this_rtt_ = DataSize::Zero();
   }
+}
+
+bool ScreamV2::IsFeedbackValid(const TransportPacketsFeedback& msg) const {
+  if (msg.ReceivedWithSendInfo().empty()) {
+    RTC_LOG(LS_WARNING) << "Received feedback without any received packets.";
+    return false;
+  }
+  if (msg.feedback_time.IsInfinite()) {
+    RTC_LOG(LS_WARNING) << "Received feedback with infinite feedback time.";
+    return false;
+  }
+
+  return true;
 }
 
 void ScreamV2::UpdateL4SAlpha(const TransportPacketsFeedback& msg) {
