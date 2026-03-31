@@ -140,6 +140,30 @@
       },
       "revId": "cf056f9e7013e02a7a3cf9529a26edf4e18a41c2",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c15e6d_cdc8bf45",
+        "filename": "video/rtp_video_stream_receiver2_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 5527
+      },
+      "writtenOn": "2026-03-31T08:09:48Z",
+      "side": 1,
+      "message": "As you are already aware of, WebRTC does not support B-frames. This means that RTP sequence number order, RTP timestamp order, decode order and presentation order are all the same. This is an assumption we use during development, so changing the RTP timestamp to be out of order I think is very fragile (I\u0027m surprised it works at all).\n\nI don\u0027t have a good solution for you unfortunately. The best I can think of is something like this:\n\n1. Send the H264 stream with the an RTP timestamp matching the decode order.\n2. Alongside the H264 stream, use a DataChannel to send a mapping from RTP timestamp to actual presentation timestamp.\n3. Let PC decode the H264 stream for you, no need to use encoded transform.\n4. PC --\u003e MediaStreamTrackProccessor --\u003e Buffer frames (use frame.metadata() to get the RTP timestamp of the frame) --\u003e Send the frame for presentation according to the mapping you got from the DataChannel.\n\nAnother solution that is Chrome specific is to add `a\u003dpacketization:\u003cH264 payload type\u003e raw`. This way you can add your own metadata inband to the frame and simply extract/remove it with encoded transform before sending the frame on its way to be decoded.",
+      "parentUuid": "09c8cd3c_8771274e",
+      "range": {
+        "startLine": 1760,
+        "startChar": 50,
+        "endLine": 1760,
+        "endChar": 58
+      },
+      "revId": "cf056f9e7013e02a7a3cf9529a26edf4e18a41c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
