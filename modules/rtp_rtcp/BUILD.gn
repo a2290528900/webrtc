@@ -435,6 +435,7 @@ rtc_library("rtp_video_header_unittest") {
     "../../api/video:video_frame_metadata",
     "../../api/video:video_frame_type",
     "../../api/video:video_rtp_headers",
+    "../../test:run_loop",
     "../../test:test_support",
     "../video_coding:codec_globals_headers",
     "//third_party/abseil-cpp/absl/container:inlined_vector",
@@ -475,6 +476,7 @@ rtc_library("mock_rtp_rtcp") {
     "../../api/units:time_delta",
     "../../api/units:timestamp",
     "../../api/video:video_bitrate_allocation",
+    "../../test:run_loop",
     "../../test:test_support",
     "//third_party/abseil-cpp/absl/strings:string_view",
   ]
@@ -503,6 +505,7 @@ if (rtc_include_tests) {
         "..:module_fec_api",
         "../../rtc_base:checks",
         "../../test:fileutils",
+        "../../test:run_loop",
         "../../test:test_support",
         "//testing/gtest",
       ]
@@ -520,6 +523,7 @@ if (rtc_include_tests) {
       "../../rtc_base:checks",
       "../../rtc_base:random",
       "../../test:fileutils",
+      "../../test:run_loop",
       "../../test:test_support",
     ]
   }
@@ -691,6 +695,7 @@ if (rtc_include_tests) {
       "../../test:mock_transport",
       "../../test:near_matcher",
       "../../test:rtp_test_utils",
+      "../../test:run_loop",
       "../../test:test_support",
       "../../test/time_controller",
       "../audio_coding:audio_coding_module_typedefs",
@@ -711,6 +716,7 @@ if (rtc_include_tests) {
       "../../api:mock_transformable_audio_frame",
       "../../api:mock_transformable_video_frame",
       "../../api/video:video_frame_metadata",
+      "../../test:run_loop",
       "../../test:test_support",
       "//third_party/abseil-cpp/absl/memory",
     ]
@@ -722,6 +728,7 @@ if (rtc_include_tests) {
     deps = [
       ":rtp_rtcp_format",
       "../../api/transport/rtp:corruption_detection_message",
+      "../../test:run_loop",
       "../../test:test_support",
     ]
   }

@@ -470,6 +470,7 @@ rtc_library("mock_libvpx_interface") {
   sources = [ "codecs/interface/mock_libvpx_interface.h" ]
   deps = [
     ":webrtc_libvpx_interface",
+    "../../test:run_loop",
     "../../test:test_support",
   ]
   if (rtc_build_libvpx) {
@@ -747,6 +748,7 @@ if (rtc_include_tests) {
       "../../api/video:video_rtp_headers",
       "../../api/video_codecs:video_codecs_api",
       "../../rtc_base:checks",
+      "../../test:run_loop",
       "../../test:test_support",
     ]
   }
@@ -795,6 +797,7 @@ if (rtc_include_tests) {
       "../../rtc_base/synchronization:mutex",
       "../../rtc_base/system:no_unique_address",
       "../../test:create_test_field_trials",
+      "../../test:run_loop",
       "../../test:test_support",
       "../../test:video_frame_writer",
       "../../test:video_test_common",
@@ -885,6 +888,7 @@ if (rtc_include_tests) {
       "../../rtc_base:timeutils",
       "../../test:create_test_field_trials",
       "../../test:fileutils",
+      "../../test:run_loop",
       "../../test:test_support",
       "../../test:video_frame_writer",
       "../../test:video_test_common",
@@ -934,6 +938,7 @@ if (rtc_include_tests) {
       "../../rtc_base:stringutils",
       "../../test:create_test_field_trials",
       "../../test:fileutils",
+      "../../test:run_loop",
       "../../test:test_flags",
       "../../test:test_support",
       "../../test:video_codec_tester",
@@ -1020,6 +1025,7 @@ if (rtc_include_tests) {
       "../../rtc_base:timeutils",
       "../../test:create_test_field_trials",
       "../../test:fileutils",
+      "../../test:run_loop",
       "../../test:test_support",
       "../../test:video_test_common",
       "../rtp_rtcp:rtp_rtcp_format",
