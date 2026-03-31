@@ -24,6 +24,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6d993e_0c373df9",
+        "filename": "video/rtp_video_stream_receiver2_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1716,
+      "author": {
+        "id": 4009697
+      },
+      "writtenOn": "2026-03-31T03:35:59Z",
+      "side": 1,
+      "message": "Done. Changed transformed_frame to std::unique_ptr\u003cTransformableVideoFrameInterface\u003e and moved the cast into the WillOnce lambda, so the assertion can call Metadata() directly without a post-hoc cast.",
+      "parentUuid": "9b8da403_5f37aca6",
+      "range": {
+        "startLine": 1716,
+        "startChar": 16,
+        "endLine": 1716,
+        "endChar": 36
+      },
+      "revId": "cf056f9e7013e02a7a3cf9529a26edf4e18a41c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6ab1d24_9a16b870",
@@ -47,6 +71,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddbc4d33_2c800a20",
+        "filename": "video/rtp_video_stream_receiver2_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 4009697
+      },
+      "writtenOn": "2026-03-31T03:35:59Z",
+      "side": 1,
+      "message": "Done. Replaced RtpGenericFrameDescriptorExtension00 with RtpDependencyDescriptorExtension using FrameDependencyStructure + DependencyDescriptor. Also changed raw_payload\u003dtrue (required for DD parsing) and added SetMarker(true) to signal a single-packet frame.",
+      "parentUuid": "e6ab1d24_9a16b870",
+      "range": {
+        "startLine": 1732,
+        "startChar": 25,
+        "endLine": 1732,
+        "endChar": 61
+      },
+      "revId": "cf056f9e7013e02a7a3cf9529a26edf4e18a41c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a0a1921_eafdb295",
@@ -60,6 +108,30 @@
       "writtenOn": "2026-03-30T08:50:55Z",
       "side": 1,
       "message": "AFAICT the encoded transform should only include frame id/dependecies if the DependecyDescriptor (DD) extension is present.\n\nIf you expect to provide frame ids/dependencies for frames not using the DD you\u0027re gonna have a bad time. Not all codecs model frame ids/dependencies the same way, so they can\u0027t be cleanly represented by the model used by the DD. VP9 for example uses \"super frames\" and inter-layer dependency flags to model spatial layers. Internally we mangle frame ids/dependencies to map it to the DD model, but that is an implementation detail noone should rely on.",
+      "range": {
+        "startLine": 1760,
+        "startChar": 50,
+        "endLine": 1760,
+        "endChar": 58
+      },
+      "revId": "cf056f9e7013e02a7a3cf9529a26edf4e18a41c2",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c8cd3c_8771274e",
+        "filename": "video/rtp_video_stream_receiver2_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1760,
+      "author": {
+        "id": 4009697
+      },
+      "writtenOn": "2026-03-31T03:35:59Z",
+      "side": 1,
+      "message": "Thanks for the context. I understand the limitations — the transform position here (after ReferenceFinder) doesn\u0027t guarantee ordering and frame_id is only reliable when DD is present. Moving transform to after  FrameBuffer output would be the right fix, but that\u0027s a significant change I don\u0027t feel confident tackling yet.\n\nMy motivation for this CL is a workaround I built for playing H.264 B-frames and AAC audio over WebRTC without patching the browser: https://github.com/shushushv/webrtc-bframe-aac/blob/main/article-en.md — for  that use case, having frame dependencies available at the transform point (even imperfectly) is enough. But I take your point that the current position isn\u0027t spec-compliant in the general case.\n\nWould you be willing to advise on what a FrameBuffer-based approach would look like, or is this CL not worth pursuing in its current form?",
+      "parentUuid": "6a0a1921_eafdb295",
       "range": {
         "startLine": 1760,
         "startChar": 50,
