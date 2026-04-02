@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c87f294_8042f21a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-02T09:34:16Z",
+      "side": 1,
+      "message": "Update description to match the change.",
+      "revId": "8570274c2decac624f2c1eca2f75fb913a8db44f",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6280c8b2_0648d64b",
