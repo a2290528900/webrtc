@@ -1693,8 +1693,12 @@ int32_t AudioDeviceMac::GetDeviceName(const AudioObjectPropertyScope scope,
     WEBRTC_CA_RETURN_ON_ERR(AudioObjectGetPropertyData(
         usedID, &propertyAddress, 0, NULL, &len, devName.data()));
 
-    SimpleStringBuilder ss(name);
-    ss.AppendFormat("default (%s)", devName.data());
+    StringBuilder ss;
+    ss << "default (" << devName.data() << ")";
+    absl::string_view sv = ss.view();
+    size_t chars_to_copy = std::min(sv.size(), name.size() - 1);
+    std::copy_n(sv.data(), chars_to_copy, name.data());
+    name[chars_to_copy] = '\0';
   } else {
     if (index < numberDevices) {
       usedID = deviceIds[index];
