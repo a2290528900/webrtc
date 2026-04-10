@@ -42,6 +42,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd0b4638_3458388d",
+        "filename": "modules/video_coding/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-04-10T13:52:09Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "3c996525_22898d1a",
+      "range": {
+        "startLine": 832,
+        "startChar": 0,
+        "endLine": 836,
+        "endChar": 7
+      },
+      "revId": "e498f61e4f36ea0ed2dc799ffd35dc486e0b62f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14959418_6a187e21",
@@ -55,6 +79,30 @@
       "writtenOn": "2026-04-10T11:55:38Z",
       "side": 1,
       "message": "The test I added fails on `ios_dbg_simulator`. From https://chromium-swarm.appspot.com/task?id\u003d778ff3e889540311\u0026o\u003dtrue\u0026w\u003dtrue\n\n```\n[04:29:49:INFO] [ RUN      ] TestVp9Impl.PostEncodeFrameDrop\n[04:29:49:INFO] (libvpx_vp9_encoder.cc:1976): Webrtc quality scaler for vp9 is enabled.\n[04:29:49:INFO] \n[04:29:49:INFO] \n[04:29:49:INFO] #\n[04:29:49:INFO] # Fatal error in: ../../test/testsupport/yuv_frame_reader.cc, line 99\n[04:29:49:INFO] # last system error: 2\n[04:29:49:INFO] # Check failed: file_ !\u003d nullptr\n[04:29:49:INFO] # Cannot open *** SIGABRT received at time\u003d1775820589 ***\n[04:29:49:INFO] PC: @        0x10650c874  (unknown)  __pthread_kill\n```\n\nMeans \"photo_1850_1110.yuv\" doesn\u0027t exist on the bot. But I added it in modules/video_coding/BUILD.gn:\n```\n    if (rtc_libvpx_build_vp9) {\n      sources +\u003d [ \"codecs/vp9/test/vp9_impl_unittest.cc\" ]\n\n      deps +\u003d [ \"../../test:video_test_support\" ]\n\n      data +\u003d [ \"../../resources/photo_1850_1110.yuv\" ]\n    }\n```\n\n@jleconte@google.com, Is this something you can help with?",
+      "range": {
+        "startLine": 358,
+        "startChar": 38,
+        "endLine": 358,
+        "endChar": 53
+      },
+      "revId": "e498f61e4f36ea0ed2dc799ffd35dc486e0b62f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d6ca7ba_51eba2d1",
+        "filename": "modules/video_coding/codecs/vp9/test/vp9_impl_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 5825
+      },
+      "writtenOn": "2026-04-10T13:52:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14959418_6a187e21",
       "range": {
         "startLine": 358,
         "startChar": 38,
