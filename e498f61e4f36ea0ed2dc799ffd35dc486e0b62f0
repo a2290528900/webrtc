@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c996525_22898d1a",
+        "filename": "modules/video_coding/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 12234
+      },
+      "writtenOn": "2026-04-10T12:07:43Z",
+      "side": 1,
+      "message": "think you need to add the resource before this is called",
+      "range": {
+        "startLine": 832,
+        "startChar": 0,
+        "endLine": 836,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f7b37ee1_bd938394",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "modules/video_coding/BUILD.gn",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "      \"../../resources/my_new_resource.yuv\",\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e498f61e4f36ea0ed2dc799ffd35dc486e0b62f0",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14959418_6a187e21",
         "filename": "modules/video_coding/codecs/vp9/test/vp9_impl_unittest.cc",
         "patchSetId": 5
