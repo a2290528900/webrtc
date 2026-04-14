@@ -1,0 +1,364 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398318f7_cd3a3179",
+        "filename": "g3doc/logging/initialization.md",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T14:40:55Z",
+      "side": 1,
+      "message": "can you please add headers including freshness one to get reminders to keep this document up to date.\n\ne.g.\n\u003c!-- go/cmark --\u003e\n\u003c!--* freshness: {owner: \u0027tommi\u0027 reviewed: \u00272026-04-14\u0027} *--\u003e\n\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/how_to_write_documentation.md",
+      "fixSuggestions": [
+        {
+          "fixId": "4b26b288_4c23e3e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "g3doc/logging/initialization.md",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "\u003c!-- go/cmark --\u003e\n\u003c!--* freshness: {owner: \u0027webrtc-infra\u0027 reviewed: \u00272024-07-19\u0027} *--\u003e\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3947bc42_109c5781",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T14:40:55Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/141\n\n“Compare pointer types to nullptr (especially if the pointed-at type is implicitly convertible to bool)”\n\nOr consider passing `config_applied` by reference\nAnother option could be to pass init_config and config_applied by `absl::optional_ref` to make the intent clearer.\n\nhttps://chromium.googlesource.com/chromium/src/+/refs/heads/main/third_party/abseil-cpp/absl/types/optional_ref.h",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1c982a40_cb7a104b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/logging.cc",
+              "range": {
+                "startLine": 92,
+                "startChar": 0,
+                "endLine": 93,
+                "endChar": 0
+              },
+              "replacement": "    if (config_applied !\u003d nullptr) {\n"
+            },
+            {
+              "path": "rtc_base/logging.cc",
+              "range": {
+                "startLine": 95,
+                "startChar": 0,
+                "endLine": 96,
+                "endChar": 0
+              },
+              "replacement": "    if (init_config !\u003d nullptr) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb6c780_58aa0181",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T14:40:55Z",
+      "side": 1,
+      "message": "consider absl::NoDestructor to avoid extra heap allocation",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3fee298f_05236036",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/logging.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#include \"absl/base/no_destructor.h\"\n"
+            },
+            {
+              "path": "rtc_base/logging.cc",
+              "range": {
+                "startLine": 91,
+                "startChar": 0,
+                "endLine": 92,
+                "endChar": 0
+              },
+              "replacement": "  static absl::NoDestructor\u003cLoggingConfig\u003e config([\u0026]() {\n"
+            },
+            {
+              "path": "rtc_base/logging.cc",
+              "range": {
+                "startLine": 96,
+                "startChar": 0,
+                "endLine": 97,
+                "endChar": 0
+              },
+              "replacement": "      return std::move(*init_config);\n"
+            },
+            {
+              "path": "rtc_base/logging.cc",
+              "range": {
+                "startLine": 98,
+                "startChar": 0,
+                "endLine": 101,
+                "endChar": 0
+              },
+              "replacement": "    return LoggingConfig();  // Default configuration\n  }());\n  return *config;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f93e1b_8553a046",
+        "filename": "rtc_base/logging.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T14:40:55Z",
+      "side": 1,
+      "message": "because this suppose to be used by external code, prefer to make it a class with setters/getters to make it easier to evolve later.\n\n\nhttps://google.github.io/styleguide/cppguide.html#Structs_vs._Classes\n\n“If ..., or struct has wide visibility and expected to evolve, then a class is more appropriate. If in doubt, make it a class.”",
+      "fixSuggestions": [
+        {
+          "fixId": "06c1b943_73429947",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/logging.h",
+              "range": {
+                "startLine": 196,
+                "startChar": 0,
+                "endLine": 197,
+                "endChar": 0
+              },
+              "replacement": "class LoggingConfig {\n public:\n"
+            },
+            {
+              "path": "rtc_base/logging.h",
+              "range": {
+                "startLine": 204,
+                "startChar": 0,
+                "endLine": 212,
+                "endChar": 0
+              },
+              "replacement": "  LoggingSeverity min_severity() const { return min_severity_; }\n  void set_min_severity(LoggingSeverity severity) { min_severity_ \u003d severity; }\n\n  LoggingSeverity debug_severity() const { return debug_severity_; }\n  void set_debug_severity(LoggingSeverity severity) {\n    debug_severity_ \u003d severity;\n  }\n\n  bool log_thread() const { return log_thread_; }\n  void set_log_thread(bool log_thread) { log_thread_ \u003d log_thread; }\n\n  bool log_timestamp() const { return log_timestamp_; }\n  void set_log_timestamp(bool log_timestamp) { log_timestamp_ \u003d log_timestamp; }\n\n  bool log_queue_name() const { return log_queue_name_; }\n  void set_log_queue_name(bool log_queue_name) {\n    log_queue_name_ \u003d log_queue_name;\n  }\n\n  bool log_to_stderr() const { return log_to_stderr_; }\n  void set_log_to_stderr(bool log_to_stderr) { log_to_stderr_ \u003d log_to_stderr; }\n\n  absl::string_view log_prefix() const { return log_prefix_; }\n  void set_log_prefix(absl::string_view_prefix) {\n    log_prefix_ \u003d std::string(log_prefix);\n  }\n\n  void AddSink(std::unique_ptr\u003cLogSink\u003e sink) { sinks_.push_back(std::move(sink)); }\n  std::span\u003cconst std::unique_ptr\u003cLogSink\u003e\u003e sinks() const { return sinks_; }\n\n private:\n  LoggingSeverity min_severity_ \u003d LS_INFO;\n  LoggingSeverity debug_severity_ \u003d LS_INFO;\n  bool log_thread_ \u003d false;\n  bool log_timestamp_ \u003d false;\n  bool log_queue_name_ \u003d false;\n  bool log_to_stderr_ \u003d true;\n  std::string log_prefix_;\n  std::vector\u003cstd::unique_ptr\u003cLogSink\u003e\u003e sinks_;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a952fda_ba0a2054",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T14:40:55Z",
+      "side": 1,
+      "message": "what does this test verifies?",
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca5bb893_8fffdf7e",
+        "filename": "test/test_main_lib.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T14:40:55Z",
+      "side": 1,
+      "message": "why use env var to skip logging initialization?\nConsider adding an absl flag, or test-specific global boolean value.\n\n(note that there is absl::SetFlag function)",
+      "fixSuggestions": [
+        {
+          "fixId": "36556d07_e6b94a38",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/test_main_lib.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "ABSL_FLAG(bool,\n          skip_logging_init,\n          false,\n          \"If true, TestMainImpl will not perform logging initialization. \"\n          \"This is used by tests that need to verify explicit logging \"\n          \"initialization behavior in an isolated process.\");\n\n"
+            },
+            {
+              "path": "test/test_main_lib.cc",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "    // The --skip_logging_init flag is specifically here to support tests for\n    // logging initialization. It is important that TestMainImpl doesn\u0027t do\n    // its own initialization when this flag is set, to allow tests to verify\n    // explicit initialization behavior.\n    if (!absl::GetFlag(FLAGS_skip_logging_init)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a5c823_42f87c9c",
+        "filename": "test/test_main_lib.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T14:40:55Z",
+      "side": 1,
+      "message": "https://abseil.io/tips/141\n\n“Compare pointer types to nullptr”",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "a2dcd336_9e1071fc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/test_main_lib.cc",
+              "range": {
+                "startLine": 147,
+                "startChar": 0,
+                "endLine": 148,
+                "endChar": 0
+              },
+              "replacement": "    if (skip_logging_init_env !\u003d nullptr \u0026\u0026\n        std::string(skip_logging_init_env) \u003d\u003d \"1\") {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39431e81_f06fc1aa",
+        "filename": "test/test_main_lib.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T14:40:55Z",
+      "side": 1,
+      "message": "prefer to avoid double negation\n\nhttps://testing.googleblog.com/2023/10/improve-readability-with-positive.html",
+      "fixSuggestions": [
+        {
+          "fixId": "c81972f2_5b80907b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/test_main_lib.cc",
+              "range": {
+                "startLine": 145,
+                "startChar": 0,
+                "endLine": 146,
+                "endChar": 0
+              },
+              "replacement": "    bool do_logging_init \u003d true;\n"
+            },
+            {
+              "path": "test/test_main_lib.cc",
+              "range": {
+                "startLine": 148,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "      do_logging_init \u003d false;\n"
+            },
+            {
+              "path": "test/test_main_lib.cc",
+              "range": {
+                "startLine": 151,
+                "startChar": 0,
+                "endLine": 152,
+                "endChar": 0
+              },
+              "replacement": "    if (do_logging_init) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

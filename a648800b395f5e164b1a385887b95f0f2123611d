@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "579bd079_37769418",
+        "filename": "g3doc/logging/.style.mdformat",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-14T14:40:55Z",
+      "side": 0,
+      "message": "what is this empty file?",
+      "revId": "a648800b395f5e164b1a385887b95f0f2123611d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
