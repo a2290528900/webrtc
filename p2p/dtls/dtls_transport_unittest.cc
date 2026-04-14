@@ -585,7 +585,7 @@ class DtlsTransportInternalImplTestBase {
     Negotiate(client1_server);
     EXPECT_TRUE(client1_.Connect(&client2_, false));
 
-    EXPECT_THAT(webrtc::WaitUntil(
+    EXPECT_THAT(WaitUntil(
                     [&] {
                       return client1_.dtls_transport()->writable() &&
                              client2_.dtls_transport()->writable();
@@ -643,11 +643,11 @@ class DtlsTransportInternalImplTestBase {
     RTC_LOG(LS_INFO) << "Expect packets, size=" << size;
     client2_.ExpectPackets(size);
     client1_.SendPackets(size, count, srtp);
-    EXPECT_THAT(webrtc::WaitUntil([&] { return client2_.NumPacketsReceived(); },
-                                  Eq(count),
-                                  {.timeout = TimeDelta::Millis(kTimeout),
-                                   .clock = &time_controller_}),
-                IsRtcOk());
+    EXPECT_THAT(
+        WaitUntil([&] { return client2_.NumPacketsReceived(); }, Eq(count),
+                  {.timeout = TimeDelta::Millis(kTimeout),
+                   .clock = &time_controller_}),
+        IsRtcOk());
   }
 
   int client1_recv_packets = 0;
@@ -730,9 +730,9 @@ class DtlsTransportInternalImplTestBase {
 
   template <typename Fn>
   bool WaitUntil(Fn func) {
-    return webrtc::WaitUntil(func, IsTrue(),
-                             {.timeout = TimeDelta::Millis(kTimeout),
-                              .clock = &time_controller_})
+    return WaitUntil(func, IsTrue(),
+                     {.timeout = TimeDelta::Millis(kTimeout),
+                      .clock = &time_controller_})
         .ok();
   }
 
@@ -789,11 +789,10 @@ TEST_F(DtlsTransportInternalImplTest, TestSendPacketWithOptions) {
 
   // Wait for the packet to be received by client2 to ensure it was sent.
   client2_.ExpectPackets(size);
-  EXPECT_THAT(
-      webrtc::WaitUntil(
-          [&] { return client2_.NumPacketsReceived(); }, Eq(1u),
-          {.timeout = TimeDelta::Millis(kTimeout), .clock = &time_controller_}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return client2_.NumPacketsReceived(); }, Eq(1u),
+                        {.timeout = TimeDelta::Millis(kTimeout),
+                         .clock = &time_controller_}),
+              IsRtcOk());
 
   // Now check the sent packet info on client1.
   EXPECT_EQ(kFakePacketId, client1_.sent_packet().packet_id);
@@ -821,11 +820,10 @@ TEST_F(DtlsTransportInternalImplTest, TestSendSrtpBypassPacketWithOptions) {
 
   // Wait for the packet to be received by client2 to ensure it was sent.
   client2_.ExpectPackets(size);
-  EXPECT_THAT(
-      webrtc::WaitUntil(
-          [&] { return client2_.NumPacketsReceived(); }, Eq(1u),
-          {.timeout = TimeDelta::Millis(kTimeout), .clock = &time_controller_}),
-      IsRtcOk());
+  EXPECT_THAT(WaitUntil([&] { return client2_.NumPacketsReceived(); }, Eq(1u),
+                        {.timeout = TimeDelta::Millis(kTimeout),
+                         .clock = &time_controller_}),
+              IsRtcOk());
 
   // Now check the sent packet info on client1.
   EXPECT_EQ(kFakePacketId, client1_.sent_packet().packet_id);
@@ -1574,6 +1572,31 @@ TEST_F(DtlsTransportInternalImplTest, TestCertificatesAfterConnect) {
   ASSERT_EQ(1u, remote_cert2->GetSize());
   ASSERT_EQ(remote_cert2->Get(0).ToPEMString(),
             certificate1->GetSSLCertificate().ToPEMString());
+}
+
+TEST_F(DtlsTransportInternalImplTest, TestImplicitRoleDetection) {
+  PrepareDtls(KT_DEFAULT);
+
+  client1_.SetupTransports(env_, ICEROLE_CONTROLLING);
+  client2_.SetupTransports(env_, ICEROLE_CONTROLLED);
+
+  client2_.dtls_transport()->SetDtlsRole(SSL_CLIENT);
+
+  SetRemoteFingerprintFromCert(client2_.dtls_transport(),
+                               client1_.certificate());
+
+  client2_.Connect(&client1_, false);
+
+  EXPECT_THAT(
+      WaitUntil(
+          [&] {
+            SSLRole role;
+            return client1_.dtls_transport()->GetDtlsRole(&role) &&
+                   role == SSL_SERVER;
+          },
+          IsTrue(),
+          {.timeout = TimeDelta::Millis(kTimeout), .clock = &time_controller_}),
+      IsRtcOk());
 }
 
 // Test that packets are retransmitted according to the expected schedule.
