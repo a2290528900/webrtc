@@ -1,0 +1,49 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619c5364_a62c8e0f",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-15T12:31:14Z",
+      "side": 1,
+      "message": "LoggingConfig has non-trivial destuctor, so wrap it into absl::NoDestructor not to call it on program exit",
+      "fixSuggestions": [
+        {
+          "fixId": "fbbf683a_f57b2160",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/logging.cc",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "\n#include \"absl/base/no_destructor.h\"\n\n"
+            },
+            {
+              "path": "rtc_base/logging.cc",
+              "range": {
+                "startLine": 620,
+                "startChar": 0,
+                "endLine": 622,
+                "endChar": 0
+              },
+              "replacement": "  static const absl::NoDestructor\u003cLoggingConfig\u003e config;\n  return *config;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d79e190d6d7b68bbd70e7c346cddbbf0bb365ea7",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}
