@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f775a4ff_1d2f8c4e",
+        "filename": "g3doc/logging/initialization.md",
+        "patchSetId": 28
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-15T14:04:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a11e37cc_f1040dcb",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "d9be5762b831fa736756c44526c3a38d93b67cc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1d7fb77b_c4603452",
         "filename": "rtc_base/DEPS",
         "patchSetId": 28
@@ -37,6 +61,24 @@
       "writtenOn": "2026-04-15T09:28:44Z",
       "side": 1,
       "message": "maybe add it to the webrtc root DEPS\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/abseil-in-webrtc.md\n“if you find yourself in need of something that isn’t in either subset, please add it to the allowed subset in this doc in the same CL that adds the first use.”",
+      "revId": "d9be5762b831fa736756c44526c3a38d93b67cc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f511f969_ffb7a126",
+        "filename": "rtc_base/DEPS",
+        "patchSetId": 28
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-15T14:04:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d7fb77b_c4603452",
       "revId": "d9be5762b831fa736756c44526c3a38d93b67cc1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -127,6 +169,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb3073f_27fee4cd",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-15T14:04:51Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "d81f7bd7_ea420652",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "d9be5762b831fa736756c44526c3a38d93b67cc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43246a9d_41dafb52",
@@ -164,6 +230,30 @@
           ]
         }
       ],
+      "revId": "d9be5762b831fa736756c44526c3a38d93b67cc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b06f7ff_79def988",
+        "filename": "test/test_main_lib.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-15T14:04:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43246a9d_41dafb52",
+      "range": {
+        "startLine": 141,
+        "startChar": 11,
+        "endLine": 141,
+        "endChar": 35
+      },
       "revId": "d9be5762b831fa736756c44526c3a38d93b67cc1",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
