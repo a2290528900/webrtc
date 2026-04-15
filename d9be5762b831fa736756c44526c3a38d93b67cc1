@@ -1,0 +1,171 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11e37cc_f1040dcb",
+        "filename": "g3doc/logging/initialization.md",
+        "patchSetId": 28
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-15T09:28:44Z",
+      "side": 1,
+      "message": "can you please update the example now that LoggingConfig is a class",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "d9be5762b831fa736756c44526c3a38d93b67cc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7fb77b_c4603452",
+        "filename": "rtc_base/DEPS",
+        "patchSetId": 28
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-15T09:28:44Z",
+      "side": 1,
+      "message": "maybe add it to the webrtc root DEPS\n\nhttps://webrtc.googlesource.com/src/+/refs/heads/main/g3doc/abseil-in-webrtc.md\n“if you find yourself in need of something that isn’t in either subset, please add it to the allowed subset in this doc in the same CL that adds the first use.”",
+      "revId": "d9be5762b831fa736756c44526c3a38d93b67cc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9903e81_2c3c4ebe",
+        "filename": "rtc_base/logging.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-15T09:28:44Z",
+      "side": 1,
+      "message": "it seems definitions of the these 2 functions are absent when RTC_LOG_ENABLED is 0\nHave you checked webrtc still links in that mode?",
+      "fixSuggestions": [
+        {
+          "fixId": "3ccbf732_88033093",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/logging.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#if RTC_LOG_ENABLED()\n"
+            },
+            {
+              "path": "rtc_base/logging.h",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "#else\ninline bool InitializeLogging(LoggingConfig config) { return false; }\ninline const LoggingConfig\u0026 GetLoggingConfig() {\n  static const LoggingConfig config;\n  return config;\n}\n#endif\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d9be5762b831fa736756c44526c3a38d93b67cc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81f7bd7_ea420652",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-15T09:28:44Z",
+      "side": 1,
+      "message": "I do not think you need both #include \u003cstdlib.h\u003e and #include \u003ccstdlib\u003e.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e8e1db75_4752b22b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "rtc_base/logging_unittest.cc",
+              "range": {
+                "startLine": 15,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d9be5762b831fa736756c44526c3a38d93b67cc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43246a9d_41dafb52",
+        "filename": "test/test_main_lib.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-15T09:28:44Z",
+      "side": 1,
+      "message": "you haven\u0027t added this flag in the end.\nCan you please update the comment to match the code",
+      "range": {
+        "startLine": 141,
+        "startChar": 11,
+        "endLine": 141,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b94ecc79_bf8ba0bd",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/test_main_lib.cc",
+              "range": {
+                "startLine": 141,
+                "startChar": 0,
+                "endLine": 145,
+                "endChar": 0
+              },
+              "replacement": "    // The WEBRTC_TEST_SKIP_LOGGING_INIT env var is specifically here to\n    // support tests for logging initialization. It is important that\n    // TestMainImpl doesn\u0027t do its own initialization when this env var is set,\n    // to allow tests to verify explicit\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d9be5762b831fa736756c44526c3a38d93b67cc1",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    }
+  ]
+}

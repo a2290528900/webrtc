@@ -385,6 +385,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa4d312_c3246557",
+        "filename": "test/test_main_lib.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5019
+      },
+      "writtenOn": "2026-04-15T09:28:44Z",
+      "side": 1,
+      "message": "I wish there would be a less hacky way to test this logic... but haven\u0027t got any other ideas.\n[a more robust way might be to have tiny test file, one per test and a python script that runs such files with right flags, similar to go/nocompile kind of tests, but simpler]\n\nI\u0027m a bit worried this tests would break more often due to odd environments rather than due to issues in code under test.",
+      "parentUuid": "3a5fe3d6_4ad99b46",
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24a5c823_42f87c9c",
