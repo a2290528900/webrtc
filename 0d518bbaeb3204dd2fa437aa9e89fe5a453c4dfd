@@ -36,6 +36,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83125e8_c4d24106",
+        "filename": "g3doc/logging/initialization.md",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-15T08:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "398318f7_cd3a3179",
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3947bc42_109c5781",
@@ -83,6 +101,30 @@
           ]
         }
       ],
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "963ec36f_c5ecd85a",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-15T08:21:33Z",
+      "side": 1,
+      "message": "now passed by reference and checking for nullptr.",
+      "parentUuid": "3947bc42_109c5781",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 22
+      },
       "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -158,6 +200,30 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98719df0_f7cf0db0",
+        "filename": "rtc_base/logging.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-15T08:21:33Z",
+      "side": 1,
+      "message": "Neat - didn\u0027t know about absl::NoDestructor. Done.",
+      "parentUuid": "edb6c780_58aa0181",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 6
+      },
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1f93e1b_8553a046",
@@ -203,6 +269,24 @@
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b38c389_00696331",
+        "filename": "rtc_base/logging.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-15T08:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1f93e1b_8553a046",
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a952fda_ba0a2054",
@@ -216,6 +300,24 @@
       "writtenOn": "2026-04-14T14:40:55Z",
       "side": 1,
       "message": "what does this test verifies?",
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "188c29ce_e90524b5",
+        "filename": "rtc_base/logging_unittest.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-15T08:21:33Z",
+      "side": 1,
+      "message": "Removed now since it\u0027s not useful. I used it in earlier iterations but the code has been simplified since and this test isn\u0027t needed.",
+      "parentUuid": "8a952fda_ba0a2054",
       "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -267,6 +369,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a5fe3d6_4ad99b46",
+        "filename": "test/test_main_lib.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-15T08:21:33Z",
+      "side": 1,
+      "message": "The flags are unfortunately don\u0027t make it to the child process, so the environment variable is a workaround for that limitation.",
+      "parentUuid": "ca5bb893_8fffdf7e",
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24a5c823_42f87c9c",
         "filename": "test/test_main_lib.cc",
         "patchSetId": 26
@@ -302,6 +422,30 @@
           ]
         }
       ],
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94cbfbbe_cf817ee6",
+        "filename": "test/test_main_lib.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-15T08:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a5c823_42f87c9c",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 29
+      },
       "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     },
@@ -357,6 +501,24 @@
           ]
         }
       ],
+      "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb6fe49_30a223d3",
+        "filename": "test/test_main_lib.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-15T08:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39431e81_f06fc1aa",
       "revId": "0d518bbaeb3204dd2fa437aa9e89fe5a453c4dfd",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }

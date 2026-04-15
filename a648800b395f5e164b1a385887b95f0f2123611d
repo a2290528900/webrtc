@@ -16,6 +16,24 @@
       "message": "what is this empty file?",
       "revId": "a648800b395f5e164b1a385887b95f0f2123611d",
       "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffec7059_c159e7fb",
+        "filename": "g3doc/logging/.style.mdformat",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5508
+      },
+      "writtenOn": "2026-04-15T08:21:33Z",
+      "side": 0,
+      "message": "It\u0027s not needed anymore so I\u0027ll remove it. Last week it was just here to make sure that `initialization.md` would be formatted by `git cl format`",
+      "parentUuid": "579bd079_37769418",
+      "revId": "a648800b395f5e164b1a385887b95f0f2123611d",
+      "serverId": "58829da1-049c-39fb-b951-ebdcd0984767"
     }
   ]
 }
