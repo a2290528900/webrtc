@@ -77,7 +77,10 @@ AndroidVideoTrackSource::AndroidVideoTrackSource(Thread* signaling_thread,
       signaling_thread_(signaling_thread),
       is_screencast_(is_screencast),
       align_timestamps_(align_timestamps),
-      safety_(PendingTaskSafetyFlag::Create()) {
+      safety_(PendingTaskSafetyFlag::CreateAttachedToTaskQueue(
+          /*alive=*/true,
+          signaling_thread)) {
+  RTC_DCHECK(signaling_thread_);
   RTC_LOG(LS_INFO) << "AndroidVideoTrackSource ctor";
 }
 AndroidVideoTrackSource::~AndroidVideoTrackSource() = default;
@@ -97,7 +100,7 @@ void AndroidVideoTrackSource::SetState(JNIEnv* env, jboolean j_is_live) {
       FireOnChanged();
     } else {
       signaling_thread_->PostTask(
-          SafeTask(safety_, [this] { FireOnChanged(); }));
+          SafeTask(safety_.flag(), [this] { FireOnChanged(); }));
     }
   }
 }
